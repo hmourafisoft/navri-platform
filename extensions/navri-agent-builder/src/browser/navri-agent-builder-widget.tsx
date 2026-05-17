@@ -37,8 +37,24 @@ export class NavriAgentBuilderWidget extends ReactWidget {
         this.addClass('navri-builder-container');
         this.agents = this.service.loadAgents();
         this.update();
-        // Enriquece catálogo de MCPs com dados reais do backend (async, sem bloquear render)
-        this.service.refreshMcpsFromApi().then(() => this.update()).catch(() => { /* fallback local */ });
+        // Enriquece catálogo de MCPs e agentes com dados reais do backend (async, sem bloquear render)
+        Promise.all([
+            this.service.refreshMcpsFromApi(),
+            this.service.refreshAgentesFromApi(),
+        ]).then(() => {
+            // Merge backend agents: backend sobrescreve locais com mesmo id; novos são adicionados
+            const backendAgents = this.service.getBackendAgents();
+            if (backendAgents.length > 0) {
+                const localById = new Map(this.agents.map(a => [a.id, a]));
+                for (const ba of backendAgents) {
+                    if (!localById.has(ba.id)) {
+                        localById.set(ba.id, ba);
+                    }
+                }
+                this.agents = Array.from(localById.values());
+            }
+            this.update();
+        }).catch(() => { /* fallback local */ });
     }
 
     protected saveAgent(agent: NavriAgentDefinition): void {

@@ -984,6 +984,7 @@ let NavriAgentBuilderService = class NavriAgentBuilderService {
         this.controlPlaneClient = new navri_control_plane_1.LocalNavriControlPlaneClient(navri_local_catalog_1.LOCAL_CATALOG);
         // Catálogo mutável — começa com dados locais, enriquecido pela API
         this._catalog = Object.assign({}, navri_local_catalog_1.LOCAL_CATALOG, { mcps: [...navri_local_catalog_1.LOCAL_CATALOG.mcps] });
+        this._backendAgents = [];
     }
     getDeploymentMode() {
         return DEPLOYMENT_MODE;
@@ -1017,6 +1018,42 @@ let NavriAgentBuilderService = class NavriAgentBuilderService {
             this._catalog = Object.assign({}, this._catalog, { mcps: Array.from(localById.values()) });
         } catch (_a) {
             // Falha silenciosa — catálogo local permanece ativo
+        }
+    }
+    getBackendAgents() {
+        return this._backendAgents;
+    }
+    async refreshAgentesFromApi() {
+        try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), _TIMEOUT_BUILDER);
+            const res = await fetch(`${_API_BASE_BUILDER}/api/agentes/ativos`, { signal: controller.signal });
+            clearTimeout(timer);
+            if (!res.ok) return;
+            const data = await res.json();
+            const agentes = data.entidade || data.Entidade || [];
+            if (!Array.isArray(agentes) || agentes.length === 0) return;
+            this._backendAgents = agentes.map(a => {
+                const codAge        = a.codAge        || a.CodAge        || '';
+                const nomAge        = a.nomAge        || a.NomAge        || '';
+                const desAge        = a.desAge        || a.DesAge        || '';
+                const txtDominioAge = a.txtDominioAge || a.TxtDominioAge || 'propostas';
+                const txtSkillsAge  = a.txtSkillsAge  || a.TxtSkillsAge  || '';
+                const txtMcpsAge    = a.txtMcpsAge    || a.TxtMcpsAge    || '';
+                const codModeloAge  = a.codModeloAge  || a.CodModeloAge  || 'mock';
+                const dthInclusao   = a.dthInclusaoAge || a.DthInclusaoAge || new Date().toISOString();
+                const dthAlteracao  = a.dthAlteracaoAge || a.DthAlteracaoAge || dthInclusao;
+                return {
+                    id: codAge, name: nomAge, description: desAge, objective: '',
+                    businessDomain: txtDominioAge, templateId: undefined,
+                    skills: txtSkillsAge ? txtSkillsAge.split(',').map(s => s.trim()).filter(Boolean) : [],
+                    mcps:   txtMcpsAge   ? txtMcpsAge.split(',').map(s => s.trim()).filter(Boolean)   : [],
+                    dataProducts: [], workflow: [], status: 'published',
+                    llmProvider: codModeloAge, createdAt: dthInclusao, updatedAt: dthAlteracao,
+                };
+            });
+        } catch (_a) {
+            // Falha silenciosa
         }
     }
     // ─── Agent Persistence ───────────────────────────────────────────────────
@@ -1170,8 +1207,21 @@ let NavriAgentBuilderWidget = NavriAgentBuilderWidget_1 = class NavriAgentBuilde
         this.addClass('navri-builder-container');
         this.agents = this.service.loadAgents();
         this.update();
-        // Enriquece catálogo de MCPs com dados reais do backend (async, sem bloquear render)
-        this.service.refreshMcpsFromApi().then(() => this.update()).catch(() => {});
+        // Enriquece catálogo de MCPs e agentes com dados reais do backend (async, sem bloquear render)
+        Promise.all([
+            this.service.refreshMcpsFromApi(),
+            this.service.refreshAgentesFromApi(),
+        ]).then(() => {
+            const backendAgents = this.service.getBackendAgents();
+            if (backendAgents.length > 0) {
+                const localById = new Map(this.agents.map(a => [a.id, a]));
+                for (const ba of backendAgents) {
+                    if (!localById.has(ba.id)) { localById.set(ba.id, ba); }
+                }
+                this.agents = Array.from(localById.values());
+            }
+            this.update();
+        }).catch(() => {});
     }
     saveAgent(agent) {
         const idx = this.agents.findIndex(a => a.id === agent.id);

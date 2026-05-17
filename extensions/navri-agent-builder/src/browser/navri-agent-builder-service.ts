@@ -39,6 +39,63 @@ export class NavriAgentBuilderService {
         return this.controlPlaneClient;
     }
 
+    // Agentes vindos do backend (não persistidos no localStorage)
+    private _backendAgents: NavriAgentDefinition[] = [];
+
+    getBackendAgents(): NavriAgentDefinition[] {
+        return this._backendAgents;
+    }
+
+    /**
+     * Busca agentes ativos do backend e armazena em _backendAgents.
+     * Chamado pelo widget no init — falha silenciosa.
+     */
+    async refreshAgentesFromApi(): Promise<void> {
+        try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+            const res = await fetch(`${API_BASE}/api/agentes/ativos`, { signal: controller.signal });
+            clearTimeout(timer);
+
+            if (!res.ok) return;
+
+            const data = await res.json();
+            const agentes: any[] = data.entidade ?? data.Entidade ?? [];
+            if (!Array.isArray(agentes) || agentes.length === 0) return;
+
+            this._backendAgents = agentes.map(a => {
+                const codAge        = a.codAge        ?? a.CodAge        ?? '';
+                const nomAge        = a.nomAge        ?? a.NomAge        ?? '';
+                const desAge        = a.desAge        ?? a.DesAge        ?? '';
+                const txtDominioAge = a.txtDominioAge ?? a.TxtDominioAge ?? 'propostas';
+                const txtSkillsAge  = a.txtSkillsAge  ?? a.TxtSkillsAge  ?? '';
+                const txtMcpsAge    = a.txtMcpsAge    ?? a.TxtMcpsAge    ?? '';
+                const codModeloAge  = a.codModeloAge  ?? a.CodModeloAge  ?? 'mock';
+                const dthInclusao   = a.dthInclusaoAge ?? a.DthInclusaoAge ?? new Date().toISOString();
+                const dthAlteracao  = a.dthAlteracaoAge ?? a.DthAlteracaoAge ?? dthInclusao;
+
+                return {
+                    id:             codAge,
+                    name:           nomAge,
+                    description:    desAge,
+                    objective:      '',
+                    businessDomain: txtDominioAge,
+                    templateId:     undefined,
+                    skills:         txtSkillsAge ? txtSkillsAge.split(',').map((s: string) => s.trim()).filter(Boolean) : [],
+                    mcps:           txtMcpsAge   ? txtMcpsAge.split(',').map((s: string) => s.trim()).filter(Boolean)   : [],
+                    dataProducts:   [],
+                    workflow:       [],
+                    status:         'published' as const,
+                    llmProvider:    codModeloAge,
+                    createdAt:      dthInclusao,
+                    updatedAt:      dthAlteracao,
+                } as NavriAgentDefinition;
+            });
+        } catch {
+            // Falha silenciosa
+        }
+    }
+
     /**
      * Busca MCPs ativos do backend e faz merge no catálogo local.
      * MCPs do backend sobrescrevem entradas locais com o mesmo id (codMcp).
