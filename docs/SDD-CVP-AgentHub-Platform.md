@@ -211,9 +211,10 @@ POST /api/agent-hub/chat/{agentId}
 
 **Tabelas novas:**
 ```sql
-TB_USUARIO_AGENTE    -- quem tem acesso a qual agente
-TB_GRUPO_AGENTE      -- grupos de acesso
-TB_APROVACAO_AGENTE  -- histórico de aprovações
+TB_USUARIO_AGENTE    -- quem tem acesso a qual agente (uso/execução)
+TB_GRUPO_AGENTE      -- grupos de acesso (ex: "squad-propostas", "ti-governanca")
+TB_GRUPO_USUARIO     -- membros de cada grupo
+TB_APROVACAO_AGENTE  -- histórico de aprovações com comentários
 ```
 
 **Perfis:**
@@ -224,11 +225,28 @@ TB_APROVACAO_AGENTE  -- histórico de aprovações
 | `operador` | Acionar agentes manualmente |
 | `admin` | Tudo |
 
+**Controle de download de agentes (MCP Updater):**
+O `mcp-updater.js` que roda no startup do Theia desktop consulta a API antes de baixar cada MCP/agente. A API valida se o usuário/máquina tem permissão para aquele agente com base nos grupos:
+
+```
+GET /api/agentes/ativos
+    → API verifica: usuário autenticado pertence a algum grupo com acesso?
+        → retorna apenas agentes que esse usuário/grupo pode baixar e usar
+        → agentes sem permissão não aparecem no desktop
+```
+
+Isso garante que:
+- Um analista do squad de propostas só baixa agentes do seu domínio
+- Um agente confidencial (ex: compliance) só aparece para o grupo autorizado
+- O time de TI/governança vê todos
+
 **Entregáveis:**
 - [ ] Tabelas de governança no banco
 - [ ] Endpoints de aprovação (`PUT /api/agentes/{id}/aprovar`)
 - [ ] Portal de aprovação no CVP Sentinela Front
 - [ ] Middleware de autorização por agente na API
+- [ ] `GET /api/agentes/ativos` filtrado por grupo do usuário autenticado
+- [ ] Autenticação no `mcp-updater.js` (token do usuário logado no Theia)
 
 ---
 
@@ -265,6 +283,9 @@ TB_EXECUCAO_AGENTE
     TXT_OUTPUT         VARCHAR(MAX)   -- resposta final
     STA_EXECUCAO       VARCHAR(1)     -- S=sucesso, E=erro, C=cancelado
     IDT_USUARIO        INT NULL       -- se acionado por usuário
+    TXT_TERMINAL       VARCHAR(200)   -- identificador do terminal/sessão de origem
+                                      -- ex: "desktop:usuario@maquina", "api:chat-session-xyz"
+                                      -- permite rastrear ONDE cada execução foi originada
 ```
 
 ```sql
@@ -280,6 +301,12 @@ TB_STEP_EXECUCAO
     NUM_DURACAO_MS     INT
 ```
 
+**Rastreabilidade por terminal:**
+Cada execução registra `TXT_TERMINAL` — a origem da chamada. Isso permite ao time de governança responder:
+- *"Quais agentes foram usados neste desktop hoje?"*
+- *"Qual sessão de chat originou esta execução?"*
+- *"Quem acionou o agente de aportes às 14h?"*
+
 #### Spec 4.2 — Dashboard de Observabilidade
 
 **No CVP Sentinela Front:**
@@ -287,6 +314,8 @@ TB_STEP_EXECUCAO
 - Drill-down em cada execução mostrando o trace step a step
 - Métricas: execuções por dia, taxa de sucesso, duração média
 - Alertas de falha
+- **Filtro por terminal/sessão** — ver tudo que aconteceu em um desktop específico
+- **Filtro por usuário** — ver todas as execuções iniciadas por uma pessoa
 
 ---
 
@@ -352,12 +381,13 @@ cvp_agent.TB_MCP
 
 | Fase | Tabela | Propósito |
 |---|---|---|
-| 2 | `TB_EXECUCAO_AGENTE` | Registro de cada execução |
-| 2 | `TB_STEP_EXECUCAO` | Trace step a step |
-| 2 | `TB_TRIGGER_AGENTE` | Configuração de triggers |
-| 3 | `TB_APROVACAO_AGENTE` | Histórico de aprovações |
-| 3 | `TB_USUARIO_AGENTE` | Controle de acesso por agente |
-| 3 | `TB_GRUPO_AGENTE` | Grupos de usuários |
+| 2 | `TB_EXECUCAO_AGENTE` | Registro de cada execução (inclui TXT_TERMINAL para rastreio por origem) |
+| 2 | `TB_STEP_EXECUCAO` | Trace step a step por execução |
+| 2 | `TB_TRIGGER_AGENTE` | Configuração de triggers por agente |
+| 3 | `TB_APROVACAO_AGENTE` | Histórico de aprovações com comentários |
+| 3 | `TB_USUARIO_AGENTE` | Controle de acesso — quem usa qual agente |
+| 3 | `TB_GRUPO_AGENTE` | Grupos de acesso (squads, times) |
+| 3 | `TB_GRUPO_USUARIO` | Membros de cada grupo |
 
 ---
 
