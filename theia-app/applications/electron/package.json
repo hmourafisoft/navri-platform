@@ -26,7 +26,8 @@
         "applicationName": "CVP AgentHub",
         "reloadOnReconnect": true,
         "preferences": {
-          "toolbar.showToolbar": true
+          "toolbar.showToolbar": true,
+          "updates.checkForUpdates": false
         },
         "electron": {
           "showWindowEarly": false,

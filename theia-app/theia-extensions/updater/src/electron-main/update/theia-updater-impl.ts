@@ -41,7 +41,7 @@ export class TheiaUpdaterImpl implements TheiaUpdater, ElectronMainApplicationCo
 
     protected clients: Array<TheiaUpdaterClient> = [];
     protected settings: UpdaterSettings = {
-        checkForUpdates: true,
+        checkForUpdates: false, // CVP: auto-update desabilitado — plataforma corporativa gerenciada
         checkInterval: 60,
         channel: 'stable'
     };
@@ -115,17 +115,7 @@ export class TheiaUpdaterImpl implements TheiaUpdater, ElectronMainApplicationCo
         this.cancellationToken = new CancellationToken();
         autoUpdater.downloadUpdate(this.cancellationToken);
 
-        // record download stat, ignore errors
-        fs.mkdtemp(path.join(os.tmpdir(), 'updater-'))
-            .then(tmpDir => {
-                const file = fs.createWriteStream(path.join(tmpDir, 'update'));
-                http.get('https://www.eclipse.org/downloads/download.php?file=/theia/update&r=1', response => {
-                    response.pipe(file);
-                    file.on('finish', () => {
-                        file.close();
-                    });
-                });
-            });
+        // CVP: phone-home removido — sem telemetria externa
     }
 
     onStart(application: ElectronMainApplication): void {
