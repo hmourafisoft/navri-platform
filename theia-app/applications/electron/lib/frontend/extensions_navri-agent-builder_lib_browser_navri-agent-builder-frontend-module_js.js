@@ -977,20 +977,47 @@ const navri_control_plane_1 = __webpack_require__(/*! ../common/navri-control-pl
 const navri_local_catalog_1 = __webpack_require__(/*! ./navri-local-catalog */ "../../../extensions/navri-agent-builder/lib/browser/navri-local-catalog.js");
 const AGENTS_STORAGE_KEY = 'navri:agent-definitions:v1';
 const DEPLOYMENT_MODE = 'local_only';
+const _API_BASE_BUILDER = 'http://localhost:5000';
+const _TIMEOUT_BUILDER = 4000;
 let NavriAgentBuilderService = class NavriAgentBuilderService {
     constructor() {
-        // MVP: always use local client.
-        // Phase 2: instantiate HttpNavriControlPlaneClient when mode = control_plane_enabled.
         this.controlPlaneClient = new navri_control_plane_1.LocalNavriControlPlaneClient(navri_local_catalog_1.LOCAL_CATALOG);
+        // Catálogo mutável — começa com dados locais, enriquecido pela API
+        this._catalog = Object.assign({}, navri_local_catalog_1.LOCAL_CATALOG, { mcps: [...navri_local_catalog_1.LOCAL_CATALOG.mcps] });
     }
     getDeploymentMode() {
         return DEPLOYMENT_MODE;
     }
     getCatalog() {
-        return navri_local_catalog_1.LOCAL_CATALOG;
+        return this._catalog;
     }
     getControlPlaneClient() {
         return this.controlPlaneClient;
+    }
+    async refreshMcpsFromApi() {
+        try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), _TIMEOUT_BUILDER);
+            const res = await fetch(`${_API_BASE_BUILDER}/api/mcps/ativos`, { signal: controller.signal });
+            clearTimeout(timer);
+            if (!res.ok) return;
+            const data = await res.json();
+            const mcps = data.entidade || data.Entidade || [];
+            if (!Array.isArray(mcps) || mcps.length === 0) return;
+            const apiMcps = mcps.map(m => ({
+                id:           m.codMcp        || m.CodMcp        || String(m.idMcp || m.IdMcp || ''),
+                name:         m.nomMcp        || m.NomMcp        || '',
+                description:  m.desMcp        || m.DesMcp        || '',
+                endpoint:     m.txtArgsMcp    || m.TxtArgsMcp    || m.txtCommandMcp || m.TxtCommandMcp || '',
+                status:       (m.staMcp || m.StaMcp) === 'A' ? 'connected' : 'disconnected',
+                capabilities: (m.txtCapabilitiesMcp || m.TxtCapabilitiesMcp || '').split(',').map(s => s.trim()).filter(Boolean),
+            }));
+            const localById = new Map(this._catalog.mcps.map(m => [m.id, m]));
+            for (const apiMcp of apiMcps) { localById.set(apiMcp.id, apiMcp); }
+            this._catalog = Object.assign({}, this._catalog, { mcps: Array.from(localById.values()) });
+        } catch (_a) {
+            // Falha silenciosa — catálogo local permanece ativo
+        }
     }
     // ─── Agent Persistence ───────────────────────────────────────────────────
     loadAgents() {
@@ -1143,6 +1170,8 @@ let NavriAgentBuilderWidget = NavriAgentBuilderWidget_1 = class NavriAgentBuilde
         this.addClass('navri-builder-container');
         this.agents = this.service.loadAgents();
         this.update();
+        // Enriquece catálogo de MCPs com dados reais do backend (async, sem bloquear render)
+        this.service.refreshMcpsFromApi().then(() => this.update()).catch(() => {});
     }
     saveAgent(agent) {
         const idx = this.agents.findIndex(a => a.id === agent.id);

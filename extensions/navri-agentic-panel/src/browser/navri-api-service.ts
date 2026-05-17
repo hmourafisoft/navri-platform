@@ -4,8 +4,8 @@ import {
     LicenseStatus, HeartbeatResult, DiscoveryResult
 } from '../common/navri-types';
 
-const API_BASE = 'http://localhost:5080/api';
-const TIMEOUT_MS = 3000;
+const API_BASE = 'http://localhost:5000';
+const TIMEOUT_MS = 4000;
 
 @injectable()
 export class NavriApiService {
@@ -20,7 +20,8 @@ export class NavriApiService {
         try {
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
-            const response = await fetch(`${API_BASE}/health`, { signal: controller.signal });
+            // Usa /api/mcps/ativos como proxy de health — não há endpoint /health dedicado
+            const response = await fetch(`${API_BASE}/api/mcps/ativos`, { signal: controller.signal });
             clearTimeout(timer);
             this._apiOnline = response.ok;
         } catch {
@@ -30,77 +31,83 @@ export class NavriApiService {
     }
 
     async getLicenseStatus(): Promise<LicenseStatus> {
-        if (!this._apiOnline) return this.mockLicense();
-        try {
-            const res = await fetch(`${API_BASE}/license/validate`, { method: 'POST' });
-            return res.json() as Promise<LicenseStatus>;
-        } catch {
-            return this.mockLicense();
-        }
+        return this.mockLicense();
     }
 
     async validateLicense(): Promise<LicenseStatus> {
-        try {
-            const res = await fetch(`${API_BASE}/license/validate`, { method: 'POST' });
-            this._apiOnline = true;
-            return res.json() as Promise<LicenseStatus>;
-        } catch {
-            this._apiOnline = false;
-            return this.mockLicense();
-        }
+        return this.mockLicense();
     }
 
     async sendHeartbeat(): Promise<HeartbeatResult> {
-        if (!this._apiOnline) return this.mockHeartbeat();
-        try {
-            const res = await fetch(`${API_BASE}/heartbeat`, { method: 'POST' });
-            return res.json() as Promise<HeartbeatResult>;
-        } catch {
-            return this.mockHeartbeat();
-        }
+        return this.mockHeartbeat();
     }
 
     async getAgents(): Promise<NavriAgent[]> {
-        if (!this._apiOnline) return this.mockAgents();
         try {
-            const res = await fetch(`${API_BASE}/agents`);
-            return res.json() as Promise<NavriAgent[]>;
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+            const res = await fetch(`${API_BASE}/api/agentes/ativos`, { signal: controller.signal });
+            clearTimeout(timer);
+
+            if (!res.ok) return this.mockAgents();
+
+            const data = await res.json();
+            this._apiOnline = true;
+
+            const agentes: any[] = data.entidade ?? data.Entidade ?? [];
+            if (!Array.isArray(agentes) || agentes.length === 0) return this.mockAgents();
+
+            return agentes.map(a => ({
+                id:          String(a.idAge   ?? a.IdAge   ?? ''),
+                name:        a.nomAge  ?? a.NomAge  ?? '',
+                description: a.desAge  ?? a.DesAge  ?? '',
+                status:      (a.staAge ?? a.StaAge) === 'A' ? 'active' : 'idle',
+                skills:      [],
+            }));
         } catch {
+            this._apiOnline = false;
             return this.mockAgents();
         }
     }
 
     async getSkills(): Promise<NavriSkill[]> {
-        if (!this._apiOnline) return this.mockSkills();
-        try {
-            const res = await fetch(`${API_BASE}/skills`);
-            return res.json() as Promise<NavriSkill[]>;
-        } catch {
-            return this.mockSkills();
-        }
+        // Skills ainda não têm endpoint próprio no backend — retorna catálogo local
+        return this.mockSkills();
     }
 
     async getMCPs(): Promise<NavriMCP[]> {
-        if (!this._apiOnline) return this.mockMCPs();
         try {
-            const res = await fetch(`${API_BASE}/mcps`);
-            return res.json() as Promise<NavriMCP[]>;
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+            const res = await fetch(`${API_BASE}/api/mcps/ativos`, { signal: controller.signal });
+            clearTimeout(timer);
+
+            if (!res.ok) return this.mockMCPs();
+
+            const data = await res.json();
+            this._apiOnline = true;
+
+            const mcps: any[] = data.entidade ?? data.Entidade ?? [];
+            if (!Array.isArray(mcps) || mcps.length === 0) return this.mockMCPs();
+
+            return mcps.map(m => ({
+                id:       String(m.idMcp  ?? m.IdMcp  ?? ''),
+                name:     m.nomMcp ?? m.NomMcp ?? '',
+                endpoint: m.txtArgsMcp ?? m.TxtArgsMcp ?? m.txtCommandMcp ?? m.TxtCommandMcp ?? '',
+                status:   (m.staMcp ?? m.StaMcp) === 'A' ? 'connected' : 'disconnected',
+                protocol: 'MCP 1.0',
+            }));
         } catch {
+            this._apiOnline = false;
             return this.mockMCPs();
         }
     }
 
     async runDataDiscovery(): Promise<DiscoveryResult> {
-        if (!this._apiOnline) return this.mockDiscovery();
-        try {
-            const res = await fetch(`${API_BASE}/data-discovery/search`, { method: 'POST' });
-            return res.json() as Promise<DiscoveryResult>;
-        } catch {
-            return this.mockDiscovery();
-        }
+        return this.mockDiscovery();
     }
 
-    // ─── Mock data (API offline) ────────────────────────────────────────────
+    // ─── Fallback mock (API offline) ───────────────────────────────────────────
 
     private mockLicense(): LicenseStatus {
         return {

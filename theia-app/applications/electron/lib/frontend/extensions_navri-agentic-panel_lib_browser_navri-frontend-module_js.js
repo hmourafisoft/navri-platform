@@ -359,8 +359,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.NavriApiService = void 0;
 const inversify_1 = __webpack_require__(/*! @theia/core/shared/inversify */ "../../node_modules/@theia/core/shared/inversify/index.js");
-const API_BASE = 'http://localhost:5080/api';
-const TIMEOUT_MS = 3000;
+const API_BASE = 'http://localhost:5000';
+const TIMEOUT_MS = 4000;
 let NavriApiService = class NavriApiService {
     constructor() {
         this._apiOnline = false;
@@ -372,7 +372,7 @@ let NavriApiService = class NavriApiService {
         try {
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
-            const response = await fetch(`${API_BASE}/health`, { signal: controller.signal });
+            const response = await fetch(`${API_BASE}/api/mcps/ativos`, { signal: controller.signal });
             clearTimeout(timer);
             this._apiOnline = response.ok;
         }
@@ -382,81 +382,67 @@ let NavriApiService = class NavriApiService {
         return this._apiOnline;
     }
     async getLicenseStatus() {
-        if (!this._apiOnline)
-            return this.mockLicense();
-        try {
-            const res = await fetch(`${API_BASE}/license/validate`, { method: 'POST' });
-            return res.json();
-        }
-        catch (_a) {
-            return this.mockLicense();
-        }
+        return this.mockLicense();
     }
     async validateLicense() {
+        return this.mockLicense();
+    }
+    async sendHeartbeat() {
+        return this.mockHeartbeat();
+    }
+    async getAgents() {
         try {
-            const res = await fetch(`${API_BASE}/license/validate`, { method: 'POST' });
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+            const res = await fetch(`${API_BASE}/api/agentes/ativos`, { signal: controller.signal });
+            clearTimeout(timer);
+            if (!res.ok) return this.mockAgents();
+            const data = await res.json();
             this._apiOnline = true;
-            return res.json();
+            const agentes = data.entidade || data.Entidade || [];
+            if (!Array.isArray(agentes) || agentes.length === 0) return this.mockAgents();
+            return agentes.map(a => ({
+                id:          String(a.idAge  || a.IdAge  || ''),
+                name:        a.nomAge || a.NomAge || '',
+                description: a.desAge || a.DesAge || '',
+                status:      (a.staAge || a.StaAge) === 'A' ? 'active' : 'idle',
+                skills:      [],
+            }));
         }
         catch (_a) {
             this._apiOnline = false;
-            return this.mockLicense();
-        }
-    }
-    async sendHeartbeat() {
-        if (!this._apiOnline)
-            return this.mockHeartbeat();
-        try {
-            const res = await fetch(`${API_BASE}/heartbeat`, { method: 'POST' });
-            return res.json();
-        }
-        catch (_a) {
-            return this.mockHeartbeat();
-        }
-    }
-    async getAgents() {
-        if (!this._apiOnline)
-            return this.mockAgents();
-        try {
-            const res = await fetch(`${API_BASE}/agents`);
-            return res.json();
-        }
-        catch (_a) {
             return this.mockAgents();
         }
     }
     async getSkills() {
-        if (!this._apiOnline)
-            return this.mockSkills();
-        try {
-            const res = await fetch(`${API_BASE}/skills`);
-            return res.json();
-        }
-        catch (_a) {
-            return this.mockSkills();
-        }
+        return this.mockSkills();
     }
     async getMCPs() {
-        if (!this._apiOnline)
-            return this.mockMCPs();
         try {
-            const res = await fetch(`${API_BASE}/mcps`);
-            return res.json();
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+            const res = await fetch(`${API_BASE}/api/mcps/ativos`, { signal: controller.signal });
+            clearTimeout(timer);
+            if (!res.ok) return this.mockMCPs();
+            const data = await res.json();
+            this._apiOnline = true;
+            const mcps = data.entidade || data.Entidade || [];
+            if (!Array.isArray(mcps) || mcps.length === 0) return this.mockMCPs();
+            return mcps.map(m => ({
+                id:       String(m.idMcp  || m.IdMcp  || ''),
+                name:     m.nomMcp || m.NomMcp || '',
+                endpoint: m.txtArgsMcp || m.TxtArgsMcp || m.txtCommandMcp || m.TxtCommandMcp || '',
+                status:   (m.staMcp || m.StaMcp) === 'A' ? 'connected' : 'disconnected',
+                protocol: 'MCP 1.0',
+            }));
         }
         catch (_a) {
+            this._apiOnline = false;
             return this.mockMCPs();
         }
     }
     async runDataDiscovery() {
-        if (!this._apiOnline)
-            return this.mockDiscovery();
-        try {
-            const res = await fetch(`${API_BASE}/data-discovery/search`, { method: 'POST' });
-            return res.json();
-        }
-        catch (_a) {
-            return this.mockDiscovery();
-        }
+        return this.mockDiscovery();
     }
     // ─── Mock data (API offline) ────────────────────────────────────────────
     mockLicense() {
@@ -764,7 +750,7 @@ let NavriPanelWidget = NavriPanelWidget_1 = class NavriPanelWidget extends react
             React.createElement("div", { className: 'navri-footer' },
                 React.createElement("span", { className: `navri-api-dot navri-api-dot-${this.api.apiOnline ? 'online' : 'offline'}` }),
                 this.api.apiOnline ? 'API conectada' : 'API offline',
-                " \u00B7 localhost:5080")));
+                " \u00B7 localhost:5000")));
     }
     renderLicenseBadge() {
         if (!this.license)

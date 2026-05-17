@@ -37,6 +37,8 @@ export class NavriAgentBuilderWidget extends ReactWidget {
         this.addClass('navri-builder-container');
         this.agents = this.service.loadAgents();
         this.update();
+        // Enriquece catálogo de MCPs com dados reais do backend (async, sem bloquear render)
+        this.service.refreshMcpsFromApi().then(() => this.update()).catch(() => { /* fallback local */ });
     }
 
     protected saveAgent(agent: NavriAgentDefinition): void {

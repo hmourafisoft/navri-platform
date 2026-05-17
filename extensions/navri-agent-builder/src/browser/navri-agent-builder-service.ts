@@ -2,6 +2,7 @@ import { injectable } from '@theia/core/shared/inversify';
 import {
     NavriAgentDefinition,
     NavriLocalCatalog,
+    NavriMCPCatalogItem,
     DeploymentMode,
 } from '../common/navri-agent-builder-types';
 import {
@@ -12,15 +13,17 @@ import { LOCAL_CATALOG } from './navri-local-catalog';
 
 const AGENTS_STORAGE_KEY = 'navri:agent-definitions:v1';
 const DEPLOYMENT_MODE: DeploymentMode = 'local_only';
+const API_BASE = 'http://localhost:5000';
+const TIMEOUT_MS = 4000;
 
 @injectable()
 export class NavriAgentBuilderService {
 
     private controlPlaneClient: INavriControlPlaneClient;
+    // Catálogo mutável — começa com dados locais, pode ser enriquecido pela API
+    private _catalog: NavriLocalCatalog = { ...LOCAL_CATALOG, mcps: [...LOCAL_CATALOG.mcps] };
 
     constructor() {
-        // MVP: always use local client.
-        // Phase 2: instantiate HttpNavriControlPlaneClient when mode = control_plane_enabled.
         this.controlPlaneClient = new LocalNavriControlPlaneClient(LOCAL_CATALOG);
     }
 
@@ -29,11 +32,55 @@ export class NavriAgentBuilderService {
     }
 
     getCatalog(): NavriLocalCatalog {
-        return LOCAL_CATALOG;
+        return this._catalog;
     }
 
     getControlPlaneClient(): INavriControlPlaneClient {
         return this.controlPlaneClient;
+    }
+
+    /**
+     * Busca MCPs ativos do backend e faz merge no catálogo local.
+     * MCPs do backend sobrescrevem entradas locais com o mesmo id (codMcp).
+     * Chamado pelo widget no componentDidMount — falha silenciosa.
+     */
+    async refreshMcpsFromApi(): Promise<void> {
+        try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+            const res = await fetch(`${API_BASE}/api/mcps/ativos`, { signal: controller.signal });
+            clearTimeout(timer);
+
+            if (!res.ok) return;
+
+            const data = await res.json();
+            const mcps: any[] = data.entidade ?? data.Entidade ?? [];
+            if (!Array.isArray(mcps) || mcps.length === 0) return;
+
+            const apiMcps: NavriMCPCatalogItem[] = mcps.map(m => ({
+                id:           m.codMcp        ?? m.CodMcp        ?? String(m.idMcp ?? m.IdMcp ?? ''),
+                name:         m.nomMcp        ?? m.NomMcp        ?? '',
+                description:  m.desMcp        ?? m.DesMcp        ?? '',
+                endpoint:     m.txtArgsMcp    ?? m.TxtArgsMcp    ?? m.txtCommandMcp ?? m.TxtCommandMcp ?? '',
+                status:       (m.staMcp ?? m.StaMcp) === 'A' ? 'connected' : 'disconnected',
+                capabilities: this._parseCapabilities(m.txtCapabilitiesMcp ?? m.TxtCapabilitiesMcp),
+            }));
+
+            // Merge: API sobrescreve locais com mesmo id; novos são adicionados ao final
+            const localById = new Map(this._catalog.mcps.map(m => [m.id, m]));
+            for (const apiMcp of apiMcps) {
+                localById.set(apiMcp.id, apiMcp);
+            }
+            this._catalog = { ...this._catalog, mcps: Array.from(localById.values()) };
+
+        } catch {
+            // Falha silenciosa — catálogo local permanece ativo
+        }
+    }
+
+    private _parseCapabilities(raw: string | null | undefined): string[] {
+        if (!raw) return [];
+        return raw.split(',').map((s: string) => s.trim()).filter(Boolean);
     }
 
     // ─── Agent Persistence ───────────────────────────────────────────────────
@@ -56,18 +103,17 @@ export class NavriAgentBuilderService {
     }
 
     // ─── API Sync (Phase 2) ──────────────────────────────────────────────────
-    // When deploymentMode = control_plane_enabled, these will push to the backend.
 
     async pushAgentToBackend(_agent: NavriAgentDefinition): Promise<void> {
         if (DEPLOYMENT_MODE === 'local_only') return;
-        // TODO: POST http://localhost:5080/api/agents
+        // TODO: POST http://localhost:5000/api/agentes
     }
 
     async submitForApproval(_agentId: string): Promise<void> {
         if (DEPLOYMENT_MODE === 'local_only') {
             // In local mode, approval is simulated — mark as pending locally.
         }
-        // TODO: POST http://localhost:5080/api/agents/:id/submit-approval
+        // TODO: POST http://localhost:5000/api/agentes/:id/submit-approval
     }
 
     // ─── Default agents (first run) ──────────────────────────────────────────
