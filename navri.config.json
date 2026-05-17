@@ -1,0 +1,29 @@
+{
+  "deploymentMode": "local_only",
+  "controlPlane": {
+    "enabled": false,
+    "baseUrl": "",
+    "licenseKey": ""
+  },
+  "localApi": {
+    "baseUrl": "http://localhost:5080"
+  },
+  "llm": {
+    "defaultProvider": "mock",
+    "providers": []
+  },
+  "pilotConfig": {
+    "client": "CVP",
+    "environment": "pilot",
+    "features": {
+      "agentBuilder": true,
+      "dataDiscovery": false,
+      "governance": false,
+      "marketplace": false
+    }
+  },
+  "telemetry": {
+    "mode": "offline_grace",
+    "gracePeriodDays": 30
+  }
+}

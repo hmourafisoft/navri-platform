@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "title": "ola",
+  "pinnedAgentId": "Architect",
+  "saveDate": 1778948998716,
+  "model": {
+    "sessionId": "5f783896-aa3a-406b-958c-bfbbe867cfd1",
+    "location": "panel",
+    "hierarchy": {
+      "rootBranchId": "83906c93-61e6-4e39-8143-33866533ebee",
+      "branches": {
+        "83906c93-61e6-4e39-8143-33866533ebee": {
+          "id": "83906c93-61e6-4e39-8143-33866533ebee",
+          "items": [
+            {
+              "requestId": "66fd172d-d700-421b-a20a-629afcbd9132"
+            }
+          ],
+          "activeBranchIndex": 0
+        }
+      }
+    },
+    "requests": [
+      {
+        "id": "66fd172d-d700-421b-a20a-629afcbd9132",
+        "text": "ola",
+        "agentId": "Architect",
+        "parsedRequest": {
+          "parts": [
+            {
+              "kind": "text",
+              "range": {
+                "start": 0,
+                "endExclusive": 3
+              },
+              "text": "ola"
+            }
+          ],
+          "toolRequests": [],
+          "variables": []
+        },
+        "genericCapabilitySelections": {
+          "agentDelegation": [
+            "ClaudeCode",
+            "Architect"
+          ]
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "5591e109-24ae-47a1-b36d-e3cb9a41c95e",
+        "requestId": "66fd172d-d700-421b-a20a-629afcbd9132",
+        "isComplete": true,
+        "isError": false,
+        "promptVariantId": "architect-system-plan",
+        "isPromptVariantEdited": false,
+        "tokenUsage": {
+          "inputTokens": 4315,
+          "outputTokens": 78
+        },
+        "content": [
+          {
+            "kind": "markdownContent",
+            "data": {
+              "content": "Olá! 👋 Como posso ajudar você hoje?\n\nSe você tem alguma feature, correção de bug ou refatoração que precisa implementar, é só me contar! Posso explorar o código, entender os padrões do projeto e criar um plano detalhado para você. 😊"
+            },
+            "fallbackMessage": "Olá! 👋 Como posso ajudar você hoje?\n\nSe você tem alguma feature, correção de bug ou refatoração que precisa implementar, é só me contar! Posso explorar o código, entender os padrões do projeto e criar um plano detalhado para você. 😊"
+          }
+        ]
+      }
+    ]
+  }
+}

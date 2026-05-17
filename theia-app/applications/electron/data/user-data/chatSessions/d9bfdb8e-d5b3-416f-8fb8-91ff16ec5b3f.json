@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "title": "ola!",
+  "pinnedAgentId": "Architect",
+  "saveDate": 1778948509106,
+  "model": {
+    "sessionId": "d9bfdb8e-d5b3-416f-8fb8-91ff16ec5b3f",
+    "location": "panel",
+    "hierarchy": {
+      "rootBranchId": "2de7002f-5c07-4cc5-a2d9-dfc6d0e6ef89",
+      "branches": {
+        "2de7002f-5c07-4cc5-a2d9-dfc6d0e6ef89": {
+          "id": "2de7002f-5c07-4cc5-a2d9-dfc6d0e6ef89",
+          "items": [
+            {
+              "requestId": "a59a01e5-2203-4fb8-bb67-87d708ff56df"
+            }
+          ],
+          "activeBranchIndex": 0
+        }
+      }
+    },
+    "requests": [
+      {
+        "id": "a59a01e5-2203-4fb8-bb67-87d708ff56df",
+        "text": "ola!",
+        "agentId": "Architect",
+        "parsedRequest": {
+          "parts": [
+            {
+              "kind": "text",
+              "range": {
+                "start": 0,
+                "endExclusive": 4
+              },
+              "text": "ola!"
+            }
+          ],
+          "toolRequests": [],
+          "variables": []
+        },
+        "genericCapabilitySelections": {
+          "agentDelegation": [
+            "ClaudeCode",
+            "Architect"
+          ]
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "f6512cfc-ce72-46f3-839a-e22d3b083a1f",
+        "requestId": "a59a01e5-2203-4fb8-bb67-87d708ff56df",
+        "isComplete": true,
+        "isError": true,
+        "errorMessage": "404 {\"error\":{\"code\":\"api_not_supported\",\"message\":\"Requested API is currently not supported\",\"details\":\"Requested API is currently not supported\"}}",
+        "promptVariantId": "architect-system-plan",
+        "isPromptVariantEdited": false,
+        "content": [
+          {
+            "kind": "error",
+            "data": {
+              "message": "404 {\"error\":{\"code\":\"api_not_supported\",\"message\":\"Requested API is currently not supported\",\"details\":\"Requested API is currently not supported\"}}",
+              "stack": "Error: 404 {\"error\":{\"code\":\"api_not_supported\",\"message\":\"Requested API is currently not supported\",\"details\":\"Requested API is currently not supported\"}}\n    at APIError.generate (C:\\repo\\Agentic-Workspace\\navri-agentic-workspace-main\\theia-app\\applications\\electron\\lib\\backend\\vendors-node_modules_drivelist_build_Release_drivelist_node-node_modules_stroncium_procfs_lib-8cb362.js:427336:20)\n    at Anthropic.makeStatusError (C:\\repo\\Agentic-Workspace\\navri-agentic-workspace-main\\theia-app\\applications\\electron\\lib\\backend\\vendors-node_modules_drivelist_build_Release_drivelist_node-node_modules_stroncium_procfs_lib-8cb362.js:426798:32)\n    at Anthropic.makeRequest (C:\\repo\\Agentic-Workspace\\navri-agentic-workspace-main\\theia-app\\applications\\electron\\lib\\backend\\vendors-node_modules_drivelist_build_Release_drivelist_node-node_modules_stroncium_procfs_lib-8cb362.js:426952:30)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

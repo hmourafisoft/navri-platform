@@ -1,0 +1,393 @@
+{
+  "version": 1,
+  "title": "@Architect",
+  "pinnedAgentId": "Architect",
+  "saveDate": 1778947786868,
+  "model": {
+    "sessionId": "0b21b91c-9485-46b7-91fb-e45e4dd02d9a",
+    "location": "panel",
+    "hierarchy": {
+      "rootBranchId": "e702f18d-34f2-47f8-9bad-e943d11b1176",
+      "branches": {
+        "2343961a-fc4c-4dd4-beac-d7f3de3b7853": {
+          "id": "2343961a-fc4c-4dd4-beac-d7f3de3b7853",
+          "items": [
+            {
+              "requestId": "3d1e41ec-2bb8-4f12-a463-2add3205ffaa"
+            }
+          ],
+          "activeBranchIndex": 0
+        },
+        "3381190d-98f6-4194-8739-b706e9e4225f": {
+          "id": "3381190d-98f6-4194-8739-b706e9e4225f",
+          "items": [
+            {
+              "requestId": "7184461b-7373-46f1-89dc-4f84f2ff7e96"
+            }
+          ],
+          "activeBranchIndex": 0
+        },
+        "5cac411c-ef96-492d-b3a1-c2b2d95088eb": {
+          "id": "5cac411c-ef96-492d-b3a1-c2b2d95088eb",
+          "items": [
+            {
+              "requestId": "1fbdb53b-e6c2-41f0-beeb-ad0504144b11",
+              "nextBranchId": "3381190d-98f6-4194-8739-b706e9e4225f"
+            }
+          ],
+          "activeBranchIndex": 0
+        },
+        "004fa54d-f5b0-45ae-b0cf-1b161dff1185": {
+          "id": "004fa54d-f5b0-45ae-b0cf-1b161dff1185",
+          "items": [
+            {
+              "requestId": "7b54ff2f-6378-4d53-a5d3-50829b58a945",
+              "nextBranchId": "5cac411c-ef96-492d-b3a1-c2b2d95088eb"
+            }
+          ],
+          "activeBranchIndex": 0
+        },
+        "e702f18d-34f2-47f8-9bad-e943d11b1176": {
+          "id": "e702f18d-34f2-47f8-9bad-e943d11b1176",
+          "items": [
+            {
+              "requestId": "439b2dab-3559-4580-90c7-0a4168015cee"
+            },
+            {
+              "requestId": "7ee4e307-34f5-4867-bbc0-b1dfbe04f3da",
+              "nextBranchId": "2343961a-fc4c-4dd4-beac-d7f3de3b7853"
+            },
+            {
+              "requestId": "ffd1bd32-9df7-4107-896c-a36df877f5a3"
+            },
+            {
+              "requestId": "7ca63f32-ce9a-4dd7-b275-560aba94aafb",
+              "nextBranchId": "004fa54d-f5b0-45ae-b0cf-1b161dff1185"
+            }
+          ],
+          "activeBranchIndex": 3
+        }
+      }
+    },
+    "requests": [
+      {
+        "id": "439b2dab-3559-4580-90c7-0a4168015cee",
+        "text": "@Architect",
+        "agentId": "Architect",
+        "parsedRequest": {
+          "parts": [
+            {
+              "kind": "agent",
+              "range": {
+                "start": 0,
+                "endExclusive": 10
+              },
+              "agentId": "Architect",
+              "agentName": "Architect"
+            }
+          ],
+          "toolRequests": [],
+          "variables": []
+        }
+      },
+      {
+        "id": "7ee4e307-34f5-4867-bbc0-b1dfbe04f3da",
+        "text": "@Architect",
+        "agentId": "Architect",
+        "parsedRequest": {
+          "parts": [
+            {
+              "kind": "agent",
+              "range": {
+                "start": 0,
+                "endExclusive": 10
+              },
+              "agentId": "Architect",
+              "agentName": "Architect"
+            }
+          ],
+          "toolRequests": [],
+          "variables": []
+        }
+      },
+      {
+        "id": "3d1e41ec-2bb8-4f12-a463-2add3205ffaa",
+        "text": "ola",
+        "agentId": "Architect",
+        "parsedRequest": {
+          "parts": [
+            {
+              "kind": "text",
+              "range": {
+                "start": 0,
+                "endExclusive": 3
+              },
+              "text": "ola"
+            }
+          ],
+          "toolRequests": [],
+          "variables": []
+        },
+        "genericCapabilitySelections": {
+          "agentDelegation": [
+            "ClaudeCode"
+          ]
+        }
+      },
+      {
+        "id": "ffd1bd32-9df7-4107-896c-a36df877f5a3",
+        "text": "@Architect",
+        "agentId": "Architect",
+        "parsedRequest": {
+          "parts": [
+            {
+              "kind": "agent",
+              "range": {
+                "start": 0,
+                "endExclusive": 10
+              },
+              "agentId": "Architect",
+              "agentName": "Architect"
+            }
+          ],
+          "toolRequests": [],
+          "variables": []
+        }
+      },
+      {
+        "id": "7ca63f32-ce9a-4dd7-b275-560aba94aafb",
+        "text": "@Architect",
+        "agentId": "Architect",
+        "parsedRequest": {
+          "parts": [
+            {
+              "kind": "agent",
+              "range": {
+                "start": 0,
+                "endExclusive": 10
+              },
+              "agentId": "Architect",
+              "agentName": "Architect"
+            }
+          ],
+          "toolRequests": [],
+          "variables": []
+        }
+      },
+      {
+        "id": "7b54ff2f-6378-4d53-a5d3-50829b58a945",
+        "text": "ola",
+        "agentId": "Architect",
+        "parsedRequest": {
+          "parts": [
+            {
+              "kind": "text",
+              "range": {
+                "start": 0,
+                "endExclusive": 3
+              },
+              "text": "ola"
+            }
+          ],
+          "toolRequests": [],
+          "variables": []
+        },
+        "genericCapabilitySelections": {
+          "agentDelegation": [
+            "ClaudeCode",
+            "Architect"
+          ]
+        }
+      },
+      {
+        "id": "1fbdb53b-e6c2-41f0-beeb-ad0504144b11",
+        "text": "ola",
+        "agentId": "Architect",
+        "parsedRequest": {
+          "parts": [
+            {
+              "kind": "text",
+              "range": {
+                "start": 0,
+                "endExclusive": 3
+              },
+              "text": "ola"
+            }
+          ],
+          "toolRequests": [],
+          "variables": []
+        },
+        "genericCapabilitySelections": {
+          "agentDelegation": [
+            "ClaudeCode",
+            "Architect"
+          ]
+        }
+      },
+      {
+        "id": "7184461b-7373-46f1-89dc-4f84f2ff7e96",
+        "text": "ola ",
+        "agentId": "Architect",
+        "parsedRequest": {
+          "parts": [
+            {
+              "kind": "text",
+              "range": {
+                "start": 0,
+                "endExclusive": 4
+              },
+              "text": "ola "
+            }
+          ],
+          "toolRequests": [],
+          "variables": []
+        },
+        "genericCapabilitySelections": {
+          "agentDelegation": [
+            "ClaudeCode",
+            "Architect"
+          ]
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "9b06ab48-722e-4b2e-87f9-8774e4306905",
+        "requestId": "439b2dab-3559-4580-90c7-0a4168015cee",
+        "isComplete": true,
+        "isError": true,
+        "errorMessage": "Couldn't find a ready language model for agent Architect. Please check your setup!",
+        "isPromptVariantEdited": false,
+        "content": [
+          {
+            "kind": "error",
+            "data": {
+              "message": "Couldn't find a ready language model for agent Architect. Please check your setup!",
+              "stack": "Error: Couldn't find a ready language model for agent Architect. Please check your setup!\n    at ArchitectAgent.selectLanguageModel (file:///C:/repo/Agentic-Workspace/navri-agentic-workspace-main/theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-chat_lib_common_index_js.js:750:19)\n    at async ArchitectAgent.invoke (file:///C:/repo/Agentic-Workspace/navri-agentic-workspace-main/theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-chat_lib_common_index_js.js:689:35)\n    at async ArchitectAgent.invoke (file:///C:/repo/Agentic-Workspace/navri-agentic-workspace-main/theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-ide_lib_browser_frontend-module_js.js:8339:9)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1d1f9b7c-6701-42ec-a9b0-462fc5e12bf2",
+        "requestId": "7ee4e307-34f5-4867-bbc0-b1dfbe04f3da",
+        "isComplete": true,
+        "isError": true,
+        "errorMessage": "Couldn't find a ready language model for agent Architect. Please check your setup!",
+        "isPromptVariantEdited": false,
+        "content": [
+          {
+            "kind": "error",
+            "data": {
+              "message": "Couldn't find a ready language model for agent Architect. Please check your setup!",
+              "stack": "Error: Couldn't find a ready language model for agent Architect. Please check your setup!\n    at ArchitectAgent.selectLanguageModel (file:///C:/repo/Agentic-Workspace/navri-agentic-workspace-main/theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-chat_lib_common_index_js.js:750:19)\n    at async ArchitectAgent.invoke (file:///C:/repo/Agentic-Workspace/navri-agentic-workspace-main/theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-chat_lib_common_index_js.js:689:35)\n    at async ArchitectAgent.invoke (file:///C:/repo/Agentic-Workspace/navri-agentic-workspace-main/theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-ide_lib_browser_frontend-module_js.js:8339:9)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "c08b631a-da3b-4a13-a0f8-e991878f3511",
+        "requestId": "3d1e41ec-2bb8-4f12-a463-2add3205ffaa",
+        "isComplete": true,
+        "isError": true,
+        "errorMessage": "Couldn't find a ready language model for agent Architect. Please check your setup!",
+        "isPromptVariantEdited": false,
+        "content": [
+          {
+            "kind": "error",
+            "data": {
+              "message": "Couldn't find a ready language model for agent Architect. Please check your setup!",
+              "stack": "Error: Couldn't find a ready language model for agent Architect. Please check your setup!\n    at ArchitectAgent.selectLanguageModel (file:///C:/repo/Agentic-Workspace/navri-agentic-workspace-main/theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-chat_lib_common_index_js.js:750:19)\n    at async ArchitectAgent.invoke (file:///C:/repo/Agentic-Workspace/navri-agentic-workspace-main/theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-chat_lib_common_index_js.js:689:35)\n    at async ArchitectAgent.invoke (file:///C:/repo/Agentic-Workspace/navri-agentic-workspace-main/theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-ide_lib_browser_frontend-module_js.js:8339:9)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "b17f2369-9337-40d4-9a44-ecdb1b710d11",
+        "requestId": "ffd1bd32-9df7-4107-896c-a36df877f5a3",
+        "isComplete": true,
+        "isError": true,
+        "errorMessage": "Couldn't find a ready language model for agent Architect. Please check your setup!",
+        "isPromptVariantEdited": false,
+        "content": [
+          {
+            "kind": "error",
+            "data": {
+              "message": "Couldn't find a ready language model for agent Architect. Please check your setup!",
+              "stack": "Error: Couldn't find a ready language model for agent Architect. Please check your setup!\n    at ArchitectAgent.selectLanguageModel (file:///C:/repo/Agentic-Workspace/navri-agentic-workspace-main/theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-chat_lib_common_index_js.js:750:19)\n    at async ArchitectAgent.invoke (file:///C:/repo/Agentic-Workspace/navri-agentic-workspace-main/theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-chat_lib_common_index_js.js:689:35)\n    at async ArchitectAgent.invoke (file:///C:/repo/Agentic-Workspace/navri-agentic-workspace-main/theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-ide_lib_browser_frontend-module_js.js:8339:9)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "0187ce00-756b-4e8f-8b81-f8097aed99f8",
+        "requestId": "7ca63f32-ce9a-4dd7-b275-560aba94aafb",
+        "isComplete": true,
+        "isError": true,
+        "errorMessage": "Couldn't find a ready language model for agent Architect. Please check your setup!",
+        "isPromptVariantEdited": false,
+        "content": [
+          {
+            "kind": "error",
+            "data": {
+              "message": "Couldn't find a ready language model for agent Architect. Please check your setup!",
+              "stack": "Error: Couldn't find a ready language model for agent Architect. Please check your setup!\n    at ArchitectAgent.selectLanguageModel (file:///C:/repo/Agentic-Workspace/navri-agentic-workspace-main/theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-chat_lib_common_index_js.js:750:19)\n    at async ArchitectAgent.invoke (file:///C:/repo/Agentic-Workspace/navri-agentic-workspace-main/theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-chat_lib_common_index_js.js:689:35)\n    at async ArchitectAgent.invoke (file:///C:/repo/Agentic-Workspace/navri-agentic-workspace-main/theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-ide_lib_browser_frontend-module_js.js:8339:9)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "f4a0f553-aeb7-4e02-9ad8-bba9c5caf5bf",
+        "requestId": "7b54ff2f-6378-4d53-a5d3-50829b58a945",
+        "isComplete": true,
+        "isError": true,
+        "errorMessage": "Couldn't find a ready language model for agent Architect. Please check your setup!",
+        "isPromptVariantEdited": false,
+        "content": [
+          {
+            "kind": "error",
+            "data": {
+              "message": "Couldn't find a ready language model for agent Architect. Please check your setup!",
+              "stack": "Error: Couldn't find a ready language model for agent Architect. Please check your setup!\n    at ArchitectAgent.selectLanguageModel (file:///C:/repo/Agentic-Workspace/navri-agentic-workspace-main/theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-chat_lib_common_index_js.js:750:19)\n    at async ArchitectAgent.invoke (file:///C:/repo/Agentic-Workspace/navri-agentic-workspace-main/theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-chat_lib_common_index_js.js:689:35)\n    at async ArchitectAgent.invoke (file:///C:/repo/Agentic-Workspace/navri-agentic-workspace-main/theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-ide_lib_browser_frontend-module_js.js:8339:9)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "e9979233-0b73-4d46-bce6-62993e0e32e2",
+        "requestId": "1fbdb53b-e6c2-41f0-beeb-ad0504144b11",
+        "isComplete": true,
+        "isError": true,
+        "errorMessage": "Couldn't find a ready language model for agent Architect. Please check your setup!",
+        "isPromptVariantEdited": false,
+        "content": [
+          {
+            "kind": "error",
+            "data": {
+              "message": "Couldn't find a ready language model for agent Architect. Please check your setup!",
+              "stack": "Error: Couldn't find a ready language model for agent Architect. Please check your setup!\n    at ArchitectAgent.selectLanguageModel (file:///C:/repo/Agentic-Workspace/navri-agentic-workspace-main/theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-chat_lib_common_index_js.js:750:19)\n    at async ArchitectAgent.invoke (file:///C:/repo/Agentic-Workspace/navri-agentic-workspace-main/theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-chat_lib_common_index_js.js:689:35)\n    at async ArchitectAgent.invoke (file:///C:/repo/Agentic-Workspace/navri-agentic-workspace-main/theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-ide_lib_browser_frontend-module_js.js:8339:9)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "4d4239a1-ffaa-4af5-bbf6-6db762c44d1f",
+        "requestId": "7184461b-7373-46f1-89dc-4f84f2ff7e96",
+        "isComplete": true,
+        "isError": true,
+        "errorMessage": "404 {\"error\":{\"code\":\"api_not_supported\",\"message\":\"Requested API is currently not supported\",\"details\":\"Requested API is currently not supported\"}}",
+        "promptVariantId": "architect-system-plan",
+        "isPromptVariantEdited": false,
+        "content": [
+          {
+            "kind": "error",
+            "data": {
+              "message": "404 {\"error\":{\"code\":\"api_not_supported\",\"message\":\"Requested API is currently not supported\",\"details\":\"Requested API is currently not supported\"}}",
+              "stack": "Error: 404 {\"error\":{\"code\":\"api_not_supported\",\"message\":\"Requested API is currently not supported\",\"details\":\"Requested API is currently not supported\"}}\n    at APIError.generate (C:\\repo\\Agentic-Workspace\\navri-agentic-workspace-main\\theia-app\\applications\\electron\\lib\\backend\\vendors-node_modules_drivelist_build_Release_drivelist_node-node_modules_stroncium_procfs_lib-8cb362.js:427336:20)\n    at Anthropic.makeStatusError (C:\\repo\\Agentic-Workspace\\navri-agentic-workspace-main\\theia-app\\applications\\electron\\lib\\backend\\vendors-node_modules_drivelist_build_Release_drivelist_node-node_modules_stroncium_procfs_lib-8cb362.js:426798:32)\n    at Anthropic.makeRequest (C:\\repo\\Agentic-Workspace\\navri-agentic-workspace-main\\theia-app\\applications\\electron\\lib\\backend\\vendors-node_modules_drivelist_build_Release_drivelist_node-node_modules_stroncium_procfs_lib-8cb362.js:426952:30)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

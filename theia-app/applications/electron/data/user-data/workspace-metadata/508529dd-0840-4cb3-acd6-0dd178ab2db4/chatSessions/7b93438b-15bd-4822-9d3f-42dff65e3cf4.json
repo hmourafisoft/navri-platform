@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "title": "quero criar um alerta de venda de seguros de vida a partor de 500 mil reias ",
+  "pinnedAgentId": "Architect",
+  "saveDate": 1778954115064,
+  "model": {
+    "sessionId": "7b93438b-15bd-4822-9d3f-42dff65e3cf4",
+    "location": "panel",
+    "hierarchy": {
+      "rootBranchId": "2cbb9df4-9150-4411-9c6c-c0dfab6ac375",
+      "branches": {
+        "2cbb9df4-9150-4411-9c6c-c0dfab6ac375": {
+          "id": "2cbb9df4-9150-4411-9c6c-c0dfab6ac375",
+          "items": [
+            {
+              "requestId": "f84842ca-472e-49ae-9031-b16e52d5bd30"
+            }
+          ],
+          "activeBranchIndex": 0
+        }
+      }
+    },
+    "requests": [
+      {
+        "id": "f84842ca-472e-49ae-9031-b16e52d5bd30",
+        "text": "quero criar um alerta de venda de seguros de vida a partor de 500 mil reias ",
+        "agentId": "Architect",
+        "parsedRequest": {
+          "parts": [
+            {
+              "kind": "text",
+              "range": {
+                "start": 0,
+                "endExclusive": 76
+              },
+              "text": "quero criar um alerta de venda de seguros de vida a partor de 500 mil reias "
+            }
+          ],
+          "toolRequests": [],
+          "variables": []
+        },
+        "genericCapabilitySelections": {
+          "agentDelegation": [
+            "ClaudeCode",
+            "Architect"
+          ],
+          "mcpFunctions": [
+            "mcp_sentinela-sqlserver_query_sql",
+            "mcp_sentinela-sqlserver_execute_sql",
+            "mcp_sentinela-sqlserver_list_tables",
+            "mcp_sentinela-sqlserver_list_columns",
+            "mcp_sentinela-sqlserver_list_databases",
+            "mcp_sentinela-sqlserver_search_tables"
+          ]
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "29499b85-f78b-4b8a-a122-98d57d15a583",
+        "requestId": "f84842ca-472e-49ae-9031-b16e52d5bd30",
+        "isComplete": false,
+        "isError": false,
+        "promptVariantId": "architect-system-plan",
+        "isPromptVariantEdited": true,
+        "tokenUsage": {
+          "inputTokens": 6061,
+          "outputTokens": 249
+        },
+        "content": [
+          {
+            "kind": "markdownContent",
+            "data": {
+              "content": "Vou explorar os dados disponíveis para entender a estrutura das tabelas de vendas de seguros de vida!"
+            },
+            "fallbackMessage": "Vou explorar os dados disponíveis para entender a estrutura das tabelas de vendas de seguros de vida!"
+          },
+          {
+            "kind": "toolCall",
+            "data": {
+              "id": "toolu_0145Pf8s9QVSunk8JJziKFPq",
+              "name": "mcp_sentinela-sqlserver_search_tables",
+              "arguments": "{\"keyword\": \"VENDA\", \"database\": \"DMDB49\"}",
+              "finished": false
+            },
+            "fallbackMessage": ""
+          },
+          {
+            "kind": "toolCall",
+            "data": {
+              "id": "toolu_01Gmqvgj1chAWrM7ykMyBUzB",
+              "name": "mcp_sentinela-sqlserver_search_tables",
+              "arguments": "{\"keyword\": \"SEGURO\", \"database\": \"DMDB49\"}",
+              "finished": false
+            },
+            "fallbackMessage": ""
+          },
+          {
+            "kind": "toolCall",
+            "data": {
+              "id": "toolu_01Tb3R4vQeHRuPJcfUPxFNHH",
+              "name": "mcp_sentinela-sqlserver_search_tables",
+              "arguments": "{\"keyword\": \"VIDA\", \"database\": \"DMDB49\"}",
+              "finished": false
+            },
+            "fallbackMessage": ""
+          }
+        ]
+      }
+    ]
+  }
+}

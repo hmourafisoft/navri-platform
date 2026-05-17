@@ -1,0 +1,30 @@
+{
+  "d4728919-1938-4cb0-9bd2-71da89235f6f": {
+    "sessionId": "d4728919-1938-4cb0-9bd2-71da89235f6f",
+    "location": "panel",
+    "title": "Exploração do projeto CVP Sentinela backend",
+    "pinnedAgentId": "Architect",
+    "saveDate": 1778949842225
+  },
+  "ea126556-bc02-42be-8ce7-dcfa1d49351a": {
+    "sessionId": "ea126556-bc02-42be-8ce7-dcfa1d49351a",
+    "location": "panel",
+    "title": "Planejamento de desenvolvimento de features",
+    "pinnedAgentId": "Architect",
+    "saveDate": 1778950472865
+  },
+  "31567f78-b077-476b-8406-6a38a29962d6": {
+    "sessionId": "31567f78-b077-476b-8406-6a38a29962d6",
+    "location": "panel",
+    "title": "Capacidades e limitações de invocação de MCPs",
+    "pinnedAgentId": "Architect",
+    "saveDate": 1778952882375
+  },
+  "452b71a9-dfa8-4d44-b110-2bb19014c583": {
+    "sessionId": "452b71a9-dfa8-4d44-b110-2bb19014c583",
+    "location": "panel",
+    "title": "Verificar configuração do conector MCP SQL Server",
+    "pinnedAgentId": "Architect",
+    "saveDate": 1778953496299
+  }
+}

@@ -1,0 +1,53 @@
+# Dependencies
+**/node_modules
+**/.browser_modules
+
+# TypeScript compiled output (extensões — gerado por tsc, não versionar)
+extensions/*/lib
+**/dist
+**/src-gen
+**/*.tsbuildinfo
+**/gen-webpack.config.js
+**/gen-webpack.node.config.js
+
+# Theia electron lib — excluir (216 MB de bundles não patchados)
+theia-app/applications/electron/lib/
+theia-app/applications/electron/src-gen/
+
+# Exceção: bundles patchados por nós (precisamos versionar estas mudanças)
+!theia-app/applications/electron/lib/frontend/extensions_navri-agentic-panel_lib_browser_navri-frontend-module_js.js
+!theia-app/applications/electron/lib/frontend/extensions_navri-agent-builder_lib_browser_navri-agent-builder-frontend-module_js.js
+!theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-chat-ui_lib_browser_chat-response-renderer_tool-confirmation_js-6ea87e.js
+
+# Theia plugins (downloaded, not source)
+**/plugins
+
+# Build artifacts
+**/dist
+**/*.vsix
+
+# Logs
+*.log
+*.log.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/settings.json
+.idea/
+
+# Theia user data
+.theia-ide/chatSessions
+.prompts
+**/test-screenshots
+
+# License check output
+license-check-summary.txt*
+
+# navri.config.json local overrides (keep the template, ignore personal)
+navri.config.local.json
+
+# Claude Code local config
+.claude/

@@ -1,0 +1,852 @@
+{
+  "version": "6.0",
+  "nxVersion": "22.6.5",
+  "pathMappings": {},
+  "nxJsonPlugins": [],
+  "fileMap": {
+    "projectFileMap": {},
+    "nonProjectFiles": [
+      {
+        "file": ".gitignore",
+        "hash": "8754189386723532380"
+      },
+      {
+        "file": "backend/navri-agent-runtime/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "backend/navri-core-api/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "backend/navri-data-catalog-service/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "docs/architecture.md",
+        "hash": "11427261257640474360"
+      },
+      {
+        "file": "docs/product-vision.md",
+        "hash": "15591154388328096969"
+      },
+      {
+        "file": "docs/roadmap.md",
+        "hash": "2169684282676824072"
+      },
+      {
+        "file": "extensions/navri-agent-builder/package.json",
+        "hash": "11299944356480817227"
+      },
+      {
+        "file": "extensions/navri-agent-builder/src/browser/navri-agent-builder-contribution.ts",
+        "hash": "6286215777691304322"
+      },
+      {
+        "file": "extensions/navri-agent-builder/src/browser/navri-agent-builder-frontend-module.ts",
+        "hash": "16943585255267722628"
+      },
+      {
+        "file": "extensions/navri-agent-builder/src/browser/navri-agent-builder-service.ts",
+        "hash": "8873464704137132059"
+      },
+      {
+        "file": "extensions/navri-agent-builder/src/browser/navri-agent-builder-widget.tsx",
+        "hash": "5533171435780299122"
+      },
+      {
+        "file": "extensions/navri-agent-builder/src/browser/navri-local-catalog.ts",
+        "hash": "8627804964535816875"
+      },
+      {
+        "file": "extensions/navri-agent-builder/src/browser/style/navri-agent-builder.css",
+        "hash": "6639120425512772475"
+      },
+      {
+        "file": "extensions/navri-agent-builder/src/common/navri-agent-builder-types.ts",
+        "hash": "12649967702875454315"
+      },
+      {
+        "file": "extensions/navri-agent-builder/src/common/navri-control-plane.ts",
+        "hash": "3157338896363014462"
+      },
+      {
+        "file": "extensions/navri-agent-builder/src/common/navri-llm-providers.ts",
+        "hash": "10477671575030398919"
+      },
+      {
+        "file": "extensions/navri-agent-builder/tsconfig.json",
+        "hash": "8765137043310467552"
+      },
+      {
+        "file": "extensions/navri-agent-marketplace/package.json",
+        "hash": "15982537593949495703"
+      },
+      {
+        "file": "extensions/navri-agent-runs/package.json",
+        "hash": "2008140902888944478"
+      },
+      {
+        "file": "extensions/navri-agentic-panel/package.json",
+        "hash": "13825677042148307510"
+      },
+      {
+        "file": "extensions/navri-agentic-panel/src/browser/navri-api-service.ts",
+        "hash": "9141529571988606099"
+      },
+      {
+        "file": "extensions/navri-agentic-panel/src/browser/navri-frontend-module.ts",
+        "hash": "14754867891716112141"
+      },
+      {
+        "file": "extensions/navri-agentic-panel/src/browser/navri-panel-contribution.ts",
+        "hash": "12596012115446993623"
+      },
+      {
+        "file": "extensions/navri-agentic-panel/src/browser/navri-panel-widget.tsx",
+        "hash": "5131699608893227223"
+      },
+      {
+        "file": "extensions/navri-agentic-panel/src/browser/style/navri-panel.css",
+        "hash": "2997541004818002539"
+      },
+      {
+        "file": "extensions/navri-agentic-panel/src/common/navri-types.ts",
+        "hash": "1580038975192767198"
+      },
+      {
+        "file": "extensions/navri-agentic-panel/tsconfig.json",
+        "hash": "8765137043310467552"
+      },
+      {
+        "file": "extensions/navri-business-domains/package.json",
+        "hash": "4264469918940547989"
+      },
+      {
+        "file": "extensions/navri-data-discovery/package.json",
+        "hash": "477215944850550013"
+      },
+      {
+        "file": "extensions/navri-governance/package.json",
+        "hash": "10848483253469273724"
+      },
+      {
+        "file": "extensions/navri-local-governance/package.json",
+        "hash": "4883650675924448124"
+      },
+      {
+        "file": "extensions/navri-mcp-registry/package.json",
+        "hash": "12361279198456664697"
+      },
+      {
+        "file": "infra/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "navri.config.json",
+        "hash": "4491121368327767807"
+      },
+      {
+        "file": "theia-app/.eslintrc.js",
+        "hash": "16719099394570917778"
+      },
+      {
+        "file": "theia-app/.github/ISSUE_TEMPLATE/bug_report.md",
+        "hash": "1916824232413302576"
+      },
+      {
+        "file": "theia-app/.github/ISSUE_TEMPLATE/config.yml",
+        "hash": "1820241119187958436"
+      },
+      {
+        "file": "theia-app/.github/ISSUE_TEMPLATE/feature_request.md",
+        "hash": "9169557101208910887"
+      },
+      {
+        "file": "theia-app/.github/PULL_REQUEST_TEMPLATE.md",
+        "hash": "12517152524850415341"
+      },
+      {
+        "file": "theia-app/.github/workflows/build-next-release.yml",
+        "hash": "5731605294259051664"
+      },
+      {
+        "file": "theia-app/.github/workflows/build-next.yml",
+        "hash": "4584889859791514846"
+      },
+      {
+        "file": "theia-app/.github/workflows/build.yml",
+        "hash": "13856560111677438001"
+      },
+      {
+        "file": "theia-app/.github/workflows/license-check-workflow.yml",
+        "hash": "7320908880375393631"
+      },
+      {
+        "file": "theia-app/.github/workflows/publish-builder-img.yml",
+        "hash": "9424585580279145210"
+      },
+      {
+        "file": "theia-app/.github/workflows/publish-theia-ide-img.yml",
+        "hash": "15662419038990133352"
+      },
+      {
+        "file": "theia-app/.gitignore",
+        "hash": "8105007239817203967"
+      },
+      {
+        "file": "theia-app/.vscode/launch.json",
+        "hash": "6051594618637162402"
+      },
+      {
+        "file": "theia-app/.vscode/settings.json",
+        "hash": "13719374391470013633"
+      },
+      {
+        "file": "theia-app/.vscode/theia.code-snippets",
+        "hash": "12405004887213916389"
+      },
+      {
+        "file": "theia-app/.yarnrc",
+        "hash": "15531641037362015298"
+      },
+      {
+        "file": "theia-app/ADOPTER.md",
+        "hash": "1440304328781337679"
+      },
+      {
+        "file": "theia-app/CODE_OF_CONDUCT.md",
+        "hash": "3719073900187611885"
+      },
+      {
+        "file": "theia-app/CONTRIBUTING.md",
+        "hash": "9341525550171469567"
+      },
+      {
+        "file": "theia-app/Dockerfile",
+        "hash": "7985915338505547238"
+      },
+      {
+        "file": "theia-app/LICENSE",
+        "hash": "10731458652878311602"
+      },
+      {
+        "file": "theia-app/NOTICE.md",
+        "hash": "10462323080391077273"
+      },
+      {
+        "file": "theia-app/PUBLISHING.md",
+        "hash": "11273917200333192647"
+      },
+      {
+        "file": "theia-app/README.md",
+        "hash": "812127562027027921"
+      },
+      {
+        "file": "theia-app/TheiaIDE logo/TheiaIDE.eps",
+        "hash": "13522147085913428490"
+      },
+      {
+        "file": "theia-app/TheiaIDE logo/TheiaIDE.jpg",
+        "hash": "6164461337338786286"
+      },
+      {
+        "file": "theia-app/TheiaIDE logo/TheiaIDE.pdf",
+        "hash": "16707241088487263283"
+      },
+      {
+        "file": "theia-app/TheiaIDE logo/TheiaIDE.png",
+        "hash": "9166821544985418516"
+      },
+      {
+        "file": "theia-app/TheiaIDE logo/TheiaIDE.svg",
+        "hash": "880771048130122464"
+      },
+      {
+        "file": "theia-app/applications/browser/ico/favicon.ico",
+        "hash": "11027363474886681211"
+      },
+      {
+        "file": "theia-app/applications/browser/package.json",
+        "hash": "9967481727905034217"
+      },
+      {
+        "file": "theia-app/applications/browser/resources/preload.html",
+        "hash": "13082658205668213684"
+      },
+      {
+        "file": "theia-app/applications/browser/tsconfig.json",
+        "hash": "3604287346946006008"
+      },
+      {
+        "file": "theia-app/applications/browser/webpack.config.js",
+        "hash": "14686971078804769279"
+      },
+      {
+        "file": "theia-app/applications/electron-next/.eslintrc.js",
+        "hash": "2499018861962290082"
+      },
+      {
+        "file": "theia-app/applications/electron-next/electron-builder.yml",
+        "hash": "4922380527034546120"
+      },
+      {
+        "file": "theia-app/applications/electron-next/package.json",
+        "hash": "14977369645908175125"
+      },
+      {
+        "file": "theia-app/applications/electron-next/resources/LICENSE",
+        "hash": "18193482262322582180"
+      },
+      {
+        "file": "theia-app/applications/electron-next/resources/TheiaIDENextSplash.svg",
+        "hash": "3262347434856844625"
+      },
+      {
+        "file": "theia-app/applications/electron-next/resources/icon.ico",
+        "hash": "17092583642442238944"
+      },
+      {
+        "file": "theia-app/applications/electron-next/resources/icons/512x512.png",
+        "hash": "7658907042071774795"
+      },
+      {
+        "file": "theia-app/applications/electron-next/resources/icons/LinuxLauncherIcons/512x512.png",
+        "hash": "7593007407130671337"
+      },
+      {
+        "file": "theia-app/applications/electron-next/resources/icons/WindowIcon/512-512.png",
+        "hash": "7593007407130671337"
+      },
+      {
+        "file": "theia-app/applications/electron-next/resources/preload.html",
+        "hash": "17239109138227231882"
+      },
+      {
+        "file": "theia-app/applications/electron-next/scripts/after-pack.js",
+        "hash": "1117823333536812413"
+      },
+      {
+        "file": "theia-app/applications/electron-next/scripts/appimage-helpers.js",
+        "hash": "2678979170487665782"
+      },
+      {
+        "file": "theia-app/applications/electron-next/scripts/theia-electron-main.js",
+        "hash": "2800181956971642105"
+      },
+      {
+        "file": "theia-app/applications/electron-next/test/workspace/README.md",
+        "hash": "16228794371552250559"
+      },
+      {
+        "file": "theia-app/applications/electron-next/tsconfig.eslint.json",
+        "hash": "10418892859380774104"
+      },
+      {
+        "file": "theia-app/applications/electron-next/tsconfig.json",
+        "hash": "15670311735049068017"
+      },
+      {
+        "file": "theia-app/applications/electron-next/webpack.config.js",
+        "hash": "6762827221304210533"
+      },
+      {
+        "file": "theia-app/applications/electron/.eslintrc.js",
+        "hash": "2499018861962290082"
+      },
+      {
+        "file": "theia-app/applications/electron/electron-builder.yml",
+        "hash": "7731494304126261859"
+      },
+      {
+        "file": "theia-app/applications/electron/entitlements.plist",
+        "hash": "6020147612417271428"
+      },
+      {
+        "file": "theia-app/applications/electron/package.json",
+        "hash": "15207073159968647093"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/LICENSE",
+        "hash": "4023652348479443799"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/TheiaIDESplash.svg",
+        "hash": "2384724271406691578"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icon.icns",
+        "hash": "4685071115196832440"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icon.ico",
+        "hash": "17092583642442238944"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/512x512.png",
+        "hash": "14570760212639959771"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/InstallerSidebarImage/164-314IOS.bmp",
+        "hash": "3103098058684027573"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/InstallerSidebarImage/164-314Windows.bmp",
+        "hash": "1077233596701801220"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/LinuxLauncherIcons/512x512.png",
+        "hash": "12822614017772069813"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/MacLauncherIcons/512-512-2.icns",
+        "hash": "15323516436874653039"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/MacLauncherIcons/Theia-16bp-alfa ignored.icns",
+        "hash": "1841765411244227189"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/MacLauncherIcons/icns-1bit/128-128.icns",
+        "hash": "8017351658271122086"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/MacLauncherIcons/icns-1bit/16-16-1.icns",
+        "hash": "9034880674427699698"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/MacLauncherIcons/icns-1bit/256-256.icns",
+        "hash": "14625031401755653016"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/MacLauncherIcons/icns-1bit/32-32.icns",
+        "hash": "4583784134720009489"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/MacLauncherIcons/icns-1bit/48-48.icns",
+        "hash": "5742426806133984282"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/MacLauncherIcons/icns-1bit/512-512-2 copy.icns",
+        "hash": "16344989011210663243"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/MacLauncherIcons/icns-8bit/128-128.icns",
+        "hash": "37780610792525088"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/MacLauncherIcons/icns-8bit/16-16.icns",
+        "hash": "8549144842148271664"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/MacLauncherIcons/icns-8bit/256-256.icns",
+        "hash": "15682413468903174118"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/MacLauncherIcons/icns-8bit/32-32.icns",
+        "hash": "3420861872382684986"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/MacLauncherIcons/icns-8bit/48-48.icns",
+        "hash": "4763386965444594365"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/MacLauncherIcons/icns-8bit/512-512.icns",
+        "hash": "8292406185614681307"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/MacLauncherIcons/icon.icns",
+        "hash": "6100671810396080149"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/MacLauncherIcons/icon.icon/Assets/Theia Dark BG.jpg",
+        "hash": "2545865394340308990"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/MacLauncherIcons/icon.icon/Assets/Theia Light BG.jpg",
+        "hash": "8421849672677643281"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/MacLauncherIcons/icon.icon/Assets/icon.png",
+        "hash": "15452964008353700219"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/MacLauncherIcons/icon.icon/icon.json",
+        "hash": "16288171708820279209"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/WindowIcon/512-512.png",
+        "hash": "12822614017772069813"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/WindowsLauncherIcons/TheiaIDE.ico",
+        "hash": "11027363474886681211"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/WindowsLauncherIcons/windows ICO0-24bit/128-128.ico",
+        "hash": "4420571978166957702"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/WindowsLauncherIcons/windows ICO0-24bit/16-16.ico",
+        "hash": "15445184988230378317"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/WindowsLauncherIcons/windows ICO0-24bit/256-256.ico",
+        "hash": "10238577926211354952"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/WindowsLauncherIcons/windows ICO0-24bit/32-32.ico",
+        "hash": "5377567915131870589"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/WindowsLauncherIcons/windows ICO0-24bit/48-48.ico",
+        "hash": "13346715418146920162"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/WindowsLauncherIcons/windowsICO-8bits/128-128.ico",
+        "hash": "1777780819763018637"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/WindowsLauncherIcons/windowsICO-8bits/16-16.ico",
+        "hash": "5333850507618963224"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/WindowsLauncherIcons/windowsICO-8bits/256-256.ico",
+        "hash": "15301421897184465417"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/WindowsLauncherIcons/windowsICO-8bits/32-32.ico",
+        "hash": "15504863439331466975"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/WindowsLauncherIcons/windowsICO-8bits/48-48.ico",
+        "hash": "7865344989670172982"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/icons/WindowsLauncherIcons/windowsICO-8bits/512-512.ico",
+        "hash": "17173445941155338897"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/installerSidebar.bmp",
+        "hash": "8056603732684462564"
+      },
+      {
+        "file": "theia-app/applications/electron/resources/preload.html",
+        "hash": "11386832624306916971"
+      },
+      {
+        "file": "theia-app/applications/electron/scripts/after-pack.js",
+        "hash": "11129935093190280197"
+      },
+      {
+        "file": "theia-app/applications/electron/scripts/appimage-helpers.js",
+        "hash": "2678979170487665782"
+      },
+      {
+        "file": "theia-app/applications/electron/scripts/notarize.sh",
+        "hash": "5633554638447997147"
+      },
+      {
+        "file": "theia-app/applications/electron/scripts/sign-directory-windows.ts",
+        "hash": "799318140474628311"
+      },
+      {
+        "file": "theia-app/applications/electron/scripts/sign-directory.ts",
+        "hash": "7683454773982217401"
+      },
+      {
+        "file": "theia-app/applications/electron/scripts/sign-utils.ts",
+        "hash": "7467594748754086691"
+      },
+      {
+        "file": "theia-app/applications/electron/scripts/sign.sh",
+        "hash": "7823157803469713583"
+      },
+      {
+        "file": "theia-app/applications/electron/scripts/theia-electron-main.js",
+        "hash": "7999473057857489421"
+      },
+      {
+        "file": "theia-app/applications/electron/scripts/update-blockmap.ts",
+        "hash": "2260508449742018508"
+      },
+      {
+        "file": "theia-app/applications/electron/scripts/update-checksum.ts",
+        "hash": "721387884409635176"
+      },
+      {
+        "file": "theia-app/applications/electron/test/app.spec.js",
+        "hash": "16763720666800524929"
+      },
+      {
+        "file": "theia-app/applications/electron/test/workspace/README.md",
+        "hash": "16228794371552250559"
+      },
+      {
+        "file": "theia-app/applications/electron/tsconfig.eslint.json",
+        "hash": "7169824482995966485"
+      },
+      {
+        "file": "theia-app/applications/electron/tsconfig.json",
+        "hash": "17901566540368664260"
+      },
+      {
+        "file": "theia-app/applications/electron/webpack.config.js",
+        "hash": "11952364472154476628"
+      },
+      {
+        "file": "theia-app/browser.Dockerfile",
+        "hash": "6349278053519385126"
+      },
+      {
+        "file": "theia-app/cleanup/Jenkinsfile",
+        "hash": "14287992654474248640"
+      },
+      {
+        "file": "theia-app/configs/base.eslintrc.json",
+        "hash": "2364298802723974485"
+      },
+      {
+        "file": "theia-app/configs/base.tsconfig.json",
+        "hash": "16629786556188337377"
+      },
+      {
+        "file": "theia-app/configs/build.eslintrc.json",
+        "hash": "11395371345378721103"
+      },
+      {
+        "file": "theia-app/configs/errors.eslintrc.json",
+        "hash": "8142312242258296190"
+      },
+      {
+        "file": "theia-app/configs/license-check-config.json",
+        "hash": "14990625547820095332"
+      },
+      {
+        "file": "theia-app/configs/tsconfig.eslint.json",
+        "hash": "10918569767452301602"
+      },
+      {
+        "file": "theia-app/configs/warnings.eslintrc.json",
+        "hash": "15367831483050895643"
+      },
+      {
+        "file": "theia-app/configs/xss.eslintrc.json",
+        "hash": "15219030893547340974"
+      },
+      {
+        "file": "theia-app/docs/developing-with-local-theia.md",
+        "hash": "12552389987994896489"
+      },
+      {
+        "file": "theia-app/lerna.json",
+        "hash": "12364421393116923143"
+      },
+      {
+        "file": "theia-app/next/Jenkinsfile",
+        "hash": "6613709401460719805"
+      },
+      {
+        "file": "theia-app/next/NEXT_INTEGRATION_BUILD.md",
+        "hash": "12485891081711003479"
+      },
+      {
+        "file": "theia-app/package.json",
+        "hash": "10577418856193232143"
+      },
+      {
+        "file": "theia-app/patches/@theia+terminal+1.72.0-next.20.patch",
+        "hash": "11361591652192770470"
+      },
+      {
+        "file": "theia-app/releng/preview/Jenkinsfile.build",
+        "hash": "9962054036469454300"
+      },
+      {
+        "file": "theia-app/releng/preview/Jenkinsfile.sign",
+        "hash": "4156219641932477038"
+      },
+      {
+        "file": "theia-app/releng/preview/Jenkinsfile.upload",
+        "hash": "12181693771293432731"
+      },
+      {
+        "file": "theia-app/releng/promote/Jenkinsfile",
+        "hash": "13086985647749701014"
+      },
+      {
+        "file": "theia-app/scripts/build-with-local-theia.js",
+        "hash": "13375425956561059756"
+      },
+      {
+        "file": "theia-app/scripts/generate-next-icons.js",
+        "hash": "7433693483954454039"
+      },
+      {
+        "file": "theia-app/scripts/make-files-writeable.ts",
+        "hash": "3361260219926157722"
+      },
+      {
+        "file": "theia-app/scripts/update-theia-version.ts",
+        "hash": "1238110346762766679"
+      },
+      {
+        "file": "theia-app/theia-extensions/launcher/.eslintrc.js",
+        "hash": "12380018738645818689"
+      },
+      {
+        "file": "theia-app/theia-extensions/launcher/package.json",
+        "hash": "14179972646940636723"
+      },
+      {
+        "file": "theia-app/theia-extensions/launcher/src/browser/create-launcher-contribution.ts",
+        "hash": "9491927742480142433"
+      },
+      {
+        "file": "theia-app/theia-extensions/launcher/src/browser/create-launcher-frontend-module.ts",
+        "hash": "9532345718026910340"
+      },
+      {
+        "file": "theia-app/theia-extensions/launcher/src/browser/desktopfile-service.ts",
+        "hash": "17192371617717599388"
+      },
+      {
+        "file": "theia-app/theia-extensions/launcher/src/browser/launcher-service.ts",
+        "hash": "16926897015551846986"
+      },
+      {
+        "file": "theia-app/theia-extensions/launcher/src/node/desktopfile-endpoint.ts",
+        "hash": "13060648719066192472"
+      },
+      {
+        "file": "theia-app/theia-extensions/launcher/src/node/launcher-backend-module.ts",
+        "hash": "8431275573771849053"
+      },
+      {
+        "file": "theia-app/theia-extensions/launcher/src/node/launcher-endpoint.ts",
+        "hash": "16643164102592073035"
+      },
+      {
+        "file": "theia-app/theia-extensions/launcher/src/node/launcher-util.ts",
+        "hash": "3079376320424539516"
+      },
+      {
+        "file": "theia-app/theia-extensions/launcher/tsconfig.json",
+        "hash": "9847575322154129475"
+      },
+      {
+        "file": "theia-app/theia-extensions/product/.eslintrc.js",
+        "hash": "12380018738645818689"
+      },
+      {
+        "file": "theia-app/theia-extensions/product/package.json",
+        "hash": "4741303007452774840"
+      },
+      {
+        "file": "theia-app/theia-extensions/product/src/browser/branding-util.tsx",
+        "hash": "14174157304607855364"
+      },
+      {
+        "file": "theia-app/theia-extensions/product/src/browser/icons/512-512-next.png",
+        "hash": "560412632216430656"
+      },
+      {
+        "file": "theia-app/theia-extensions/product/src/browser/icons/512-512.png",
+        "hash": "12822614017772069813"
+      },
+      {
+        "file": "theia-app/theia-extensions/product/src/browser/icons/TheiaIDE-next.png",
+        "hash": "11883585169034887219"
+      },
+      {
+        "file": "theia-app/theia-extensions/product/src/browser/icons/TheiaIDE.png",
+        "hash": "9166821544985418516"
+      },
+      {
+        "file": "theia-app/theia-extensions/product/src/browser/style/index.css",
+        "hash": "14328883642106594734"
+      },
+      {
+        "file": "theia-app/theia-extensions/product/src/browser/theia-ide-about-dialog.tsx",
+        "hash": "12277953858182230121"
+      },
+      {
+        "file": "theia-app/theia-extensions/product/src/browser/theia-ide-config.ts",
+        "hash": "11255809075882668635"
+      },
+      {
+        "file": "theia-app/theia-extensions/product/src/browser/theia-ide-contribution.tsx",
+        "hash": "8554124609285594539"
+      },
+      {
+        "file": "theia-app/theia-extensions/product/src/browser/theia-ide-frontend-module.ts",
+        "hash": "11859694434560452688"
+      },
+      {
+        "file": "theia-app/theia-extensions/product/src/browser/theia-ide-getting-started-widget.tsx",
+        "hash": "17909097948152093367"
+      },
+      {
+        "file": "theia-app/theia-extensions/product/src/electron-main/icon-contribution.ts",
+        "hash": "5225587129605577734"
+      },
+      {
+        "file": "theia-app/theia-extensions/product/src/electron-main/theia-ide-main-module.ts",
+        "hash": "13130510140810693328"
+      },
+      {
+        "file": "theia-app/theia-extensions/product/tsconfig.json",
+        "hash": "17165653492723914369"
+      },
+      {
+        "file": "theia-app/theia-extensions/updater/.eslintrc.js",
+        "hash": "12380018738645818689"
+      },
+      {
+        "file": "theia-app/theia-extensions/updater/package.json",
+        "hash": "15763377424265568644"
+      },
+      {
+        "file": "theia-app/theia-extensions/updater/src/common/updater/theia-updater.ts",
+        "hash": "15203267163804370982"
+      },
+      {
+        "file": "theia-app/theia-extensions/updater/src/electron-browser/theia-updater-frontend-module.ts",
+        "hash": "10826490485100320094"
+      },
+      {
+        "file": "theia-app/theia-extensions/updater/src/electron-browser/updater/theia-updater-frontend-contribution.ts",
+        "hash": "17601189311918164820"
+      },
+      {
+        "file": "theia-app/theia-extensions/updater/src/electron-browser/updater/theia-updater-preferences.ts",
+        "hash": "5455916081435998519"
+      },
+      {
+        "file": "theia-app/theia-extensions/updater/src/electron-main/update/theia-updater-impl.ts",
+        "hash": "8250050466746347827"
+      },
+      {
+        "file": "theia-app/theia-extensions/updater/src/electron-main/update/theia-updater-main-module.ts",
+        "hash": "13040913762346946875"
+      },
+      {
+        "file": "theia-app/theia-extensions/updater/tsconfig.json",
+        "hash": "17165653492723914369"
+      },
+      {
+        "file": "theia-app/tsconfig.json",
+        "hash": "10247515584813107664"
+      },
+      {
+        "file": "theia-app/yarn.lock",
+        "hash": "7992256442207206854"
+      },
+      {
+        "file": "worker/.gitkeep",
+        "hash": "3244421341483603138"
+      }
+    ]
+  },
+  "externalNodesHash": "3244421341483603138"
+}

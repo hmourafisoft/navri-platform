@@ -1,0 +1,1 @@
+$env:ELECTRON_RUN_AS_NODE = $null; cmd /c yarn start

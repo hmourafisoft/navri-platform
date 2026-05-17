@@ -1,0 +1,316 @@
+/* ─── Navri Panel Icon (sidebar tab) ────────────────────────────────────── */
+.navri-panel-icon::before {
+    content: '◈';
+    font-size: 16px;
+    font-style: normal;
+}
+
+/* ─── Root container ────────────────────────────────────────────────────── */
+.navri-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: var(--theia-sideBar-background, #1e1e1e);
+    color: var(--theia-foreground, #cccccc);
+    font-size: 12px;
+    font-family: var(--theia-font-family, 'Segoe UI', sans-serif);
+}
+
+/* ─── Header / Logo ─────────────────────────────────────────────────────── */
+.navri-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 12px 12px;
+    border-bottom: 1px solid var(--theia-panel-border, #333);
+    background: linear-gradient(135deg, #0f1923 0%, #1a2332 100%);
+    flex-shrink: 0;
+}
+
+.navri-logo-mark {
+    font-size: 28px;
+    color: #4fc3f7;
+    line-height: 1;
+    text-shadow: 0 0 12px rgba(79, 195, 247, 0.5);
+}
+
+.navri-logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.navri-logo-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #e8f4fd;
+    letter-spacing: 0.5px;
+}
+
+.navri-logo-tagline {
+    font-size: 10px;
+    color: #78909c;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+/* ─── License Badge ─────────────────────────────────────────────────────── */
+.navri-license-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    font-size: 11px;
+    border-bottom: 1px solid var(--theia-panel-border, #333);
+    flex-shrink: 0;
+}
+
+.navri-license-valid {
+    background: rgba(76, 175, 80, 0.12);
+    color: #81c784;
+}
+
+.navri-license-invalid {
+    background: rgba(244, 67, 54, 0.12);
+    color: #e57373;
+}
+
+.navri-license-icon {
+    font-weight: 700;
+}
+
+.navri-license-type {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.navri-license-expiry {
+    margin-left: auto;
+    opacity: 0.7;
+}
+
+/* ─── Status Message ────────────────────────────────────────────────────── */
+.navri-status {
+    padding: 5px 12px;
+    font-size: 11px;
+    border-bottom: 1px solid var(--theia-panel-border, #333);
+    flex-shrink: 0;
+}
+
+.navri-status-info {
+    background: rgba(33, 150, 243, 0.1);
+    color: #64b5f6;
+}
+
+.navri-status-success {
+    background: rgba(76, 175, 80, 0.1);
+    color: #81c784;
+}
+
+.navri-status-error {
+    background: rgba(244, 67, 54, 0.1);
+    color: #e57373;
+}
+
+/* ─── Loading ───────────────────────────────────────────────────────────── */
+.navri-loading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 12px;
+    color: var(--theia-descriptionForeground, #888);
+    font-size: 12px;
+}
+
+.navri-spinner {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 2px solid rgba(79, 195, 247, 0.2);
+    border-top-color: #4fc3f7;
+    border-radius: 50%;
+    animation: navri-spin 0.8s linear infinite;
+}
+
+@keyframes navri-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ─── Sections ──────────────────────────────────────────────────────────── */
+.navri-sections {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.navri-section {
+    border-bottom: 1px solid var(--theia-panel-border, #2a2a2a);
+}
+
+.navri-section-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 7px 12px;
+    background: transparent;
+    border: none;
+    color: var(--theia-sideBarSectionHeader-foreground, #bbb);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-align: left;
+}
+
+.navri-section-header:hover {
+    background: var(--theia-list-hoverBackground, rgba(255,255,255,0.04));
+}
+
+.navri-section-chevron {
+    font-size: 9px;
+    opacity: 0.6;
+    width: 10px;
+    flex-shrink: 0;
+}
+
+.navri-section-title {
+    flex: 1;
+}
+
+.navri-section-count {
+    background: var(--theia-badge-background, #4d4d4d);
+    color: var(--theia-badge-foreground, #ccc);
+    border-radius: 10px;
+    padding: 1px 6px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* ─── List Items ────────────────────────────────────────────────────────── */
+.navri-list {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 4px;
+}
+
+.navri-list-item {
+    display: flex;
+    align-items: center;
+    padding: 4px 12px 4px 24px;
+    gap: 6px;
+    cursor: default;
+}
+
+.navri-list-item:hover {
+    background: var(--theia-list-hoverBackground, rgba(255,255,255,0.04));
+}
+
+.navri-item-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--theia-foreground, #ccc);
+}
+
+.navri-item-badge {
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    text-transform: lowercase;
+}
+
+.navri-badge-success {
+    background: rgba(76, 175, 80, 0.2);
+    color: #81c784;
+}
+
+.navri-badge-error {
+    background: rgba(244, 67, 54, 0.18);
+    color: #e57373;
+}
+
+.navri-badge-neutral {
+    background: rgba(255, 255, 255, 0.07);
+    color: #90a4ae;
+}
+
+/* ─── Action Buttons ────────────────────────────────────────────────────── */
+.navri-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    border-top: 1px solid var(--theia-panel-border, #333);
+    flex-shrink: 0;
+}
+
+.navri-btn {
+    padding: 6px 10px;
+    border: 1px solid var(--theia-button-secondaryBorder, #555);
+    border-radius: 3px;
+    background: var(--theia-button-secondaryBackground, #3a3a3a);
+    color: var(--theia-button-secondaryForeground, #ccc);
+    font-size: 12px;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.navri-btn:hover {
+    background: var(--theia-button-secondaryHoverBackground, #484848);
+    border-color: #777;
+}
+
+.navri-btn-primary {
+    background: var(--theia-button-background, #0e639c);
+    border-color: var(--theia-button-background, #0e639c);
+    color: var(--theia-button-foreground, #fff);
+}
+
+.navri-btn-primary:hover {
+    background: var(--theia-button-hoverBackground, #1177bb);
+    border-color: var(--theia-button-hoverBackground, #1177bb);
+}
+
+.navri-btn-accent {
+    background: rgba(79, 195, 247, 0.15);
+    border-color: rgba(79, 195, 247, 0.4);
+    color: #4fc3f7;
+}
+
+.navri-btn-accent:hover {
+    background: rgba(79, 195, 247, 0.25);
+    border-color: #4fc3f7;
+}
+
+/* ─── Footer / API Status ───────────────────────────────────────────────── */
+.navri-footer {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    font-size: 10px;
+    color: var(--theia-descriptionForeground, #666);
+    border-top: 1px solid var(--theia-panel-border, #2a2a2a);
+    flex-shrink: 0;
+}
+
+.navri-api-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.navri-api-dot-online {
+    background: #66bb6a;
+    box-shadow: 0 0 4px rgba(102, 187, 106, 0.6);
+}
+
+.navri-api-dot-offline {
+    background: #616161;
+}

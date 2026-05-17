@@ -1,0 +1,302 @@
+import { NavriLocalCatalog, WorkflowEventDef, WorkflowActionDef } from '../common/navri-agent-builder-types';
+
+// ─── Catálogo Local Navri ─────────────────────────────────────────────────────
+// Usado em deploymentMode = 'local_only' ou quando o backend não está disponível.
+// Contexto inicial: piloto CVP (seguradora).
+
+export const LOCAL_CATALOG: NavriLocalCatalog = {
+
+    skills: [
+        {
+            id: 'search_data_assets',
+            name: 'Search Data Assets',
+            description: 'Busca e descobre ativos de dados por nome, domínio ou critério semântico',
+            type: 'discovery',
+            inputs: ['query', 'domain'],
+            outputs: ['assets', 'schema', 'sample'],
+            mcpsRequired: ['sql_server_mcp'],
+        },
+        {
+            id: 'analyze_business_document',
+            name: 'Analyze Business Document',
+            description: 'Analisa documentos de negócio (PDFs, DOCs) e extrai informações estruturadas',
+            type: 'analysis',
+            inputs: ['document_path', 'extraction_schema'],
+            outputs: ['extracted_data', 'confidence'],
+            mcpsRequired: ['document_reader_mcp'],
+        },
+        {
+            id: 'suggest_business_domain',
+            name: 'Suggest Business Domain',
+            description: 'Sugere o domínio de negócio mais adequado para um dado ou entidade',
+            type: 'analysis',
+            inputs: ['entity_name', 'context'],
+            outputs: ['domain', 'reasoning'],
+            mcpsRequired: [],
+        },
+        {
+            id: 'generate_sql_view',
+            name: 'Generate SQL View',
+            description: 'Gera views SQL otimizadas a partir de requisitos em linguagem natural',
+            type: 'query',
+            inputs: ['requirement', 'schema'],
+            outputs: ['sql', 'explanation'],
+            mcpsRequired: ['sql_server_mcp'],
+        },
+        {
+            id: 'validate_sql',
+            name: 'Validate SQL',
+            description: 'Valida sintaxe e semântica de queries SQL antes da execução',
+            type: 'query',
+            inputs: ['sql', 'schema'],
+            outputs: ['valid', 'errors', 'suggestions'],
+            mcpsRequired: ['sql_server_mcp'],
+        },
+        {
+            id: 'create_sentinel_alert',
+            name: 'Create Sentinel Alert',
+            description: 'Cria alertas e regras de monitoramento no Azure Sentinel ou sistema local',
+            type: 'alert',
+            inputs: ['rule_name', 'condition', 'severity'],
+            outputs: ['alert_id', 'status'],
+            mcpsRequired: ['sentinel_mcp'],
+        },
+        {
+            id: 'send_email_notification',
+            name: 'Send Email Notification',
+            description: 'Envia notificações por email para stakeholders configurados',
+            type: 'notification',
+            inputs: ['recipient', 'subject', 'body'],
+            outputs: ['sent', 'message_id'],
+            mcpsRequired: [],
+        },
+        {
+            id: 'generate_documentation',
+            name: 'Generate Documentation',
+            description: 'Gera documentação técnica e de negócio em Markdown ou PDF',
+            type: 'report',
+            inputs: ['subject', 'format', 'context'],
+            outputs: ['document', 'summary'],
+            mcpsRequired: ['filesystem_mcp'],
+        },
+    ],
+
+    mcps: [
+        {
+            id: 'sql_server_mcp',
+            name: 'SQL Server MCP',
+            description: 'Acesso a bancos SQL Server corporativos (leitura e execução controlada)',
+            endpoint: 'mcp://localhost:3010',
+            status: 'simulated',
+            capabilities: ['query', 'schema', 'explain', 'validate'],
+        },
+        {
+            id: 'filesystem_mcp',
+            name: 'Filesystem MCP',
+            description: 'Acesso controlado ao sistema de arquivos local e drives de rede',
+            endpoint: 'mcp://localhost:3011',
+            status: 'simulated',
+            capabilities: ['read', 'write', 'list', 'watch'],
+        },
+        {
+            id: 'document_reader_mcp',
+            name: 'Document Reader MCP',
+            description: 'Leitura e extração de conteúdo de PDFs, Word e planilhas',
+            endpoint: 'mcp://localhost:3012',
+            status: 'simulated',
+            capabilities: ['read_pdf', 'read_docx', 'read_xlsx', 'extract_tables'],
+        },
+        {
+            id: 'sentinel_mcp',
+            name: 'Sentinel MCP',
+            description: 'Integração com Azure Sentinel para criação de alertas e monitoramento',
+            endpoint: 'mcp://localhost:3013',
+            status: 'disconnected',
+            capabilities: ['create_alert', 'list_incidents', 'update_alert'],
+        },
+        {
+            id: 'sentinela_sqlserver_mcp',
+            name: 'Sentinela SQL Server MCP',
+            description: 'Acesso ao SQL Server SQL14\\dmcvp via Windows Auth — explora dados do DWH e configura regras de alerta no Sentinela (TB_REGRA, TB_DESTINATARIO, vistas DMDB49)',
+            endpoint: 'SQL14\\dmcvp',
+            status: 'connected',
+            capabilities: ['query_sql', 'execute_sql', 'list_tables', 'list_columns', 'list_databases', 'search_tables'],
+        },
+    ],
+
+    templates: [
+        {
+            id: 'template_sentinela_alert',
+            name: 'Configurador de Alertas Sentinela',
+            description: 'Agente especialista no sistema Sentinela — explora o DWH, cria views de monitoramento e registra regras de alerta com aprovação explícita.',
+            objective: 'Permitir que engenheiros de dados configurem alertas de monitoramento de negócio no Sentinela através de linguagem natural, sem precisar escrever SQL manualmente.',
+            domain: 'propostas',
+            skills: ['search_data_assets', 'generate_sql_view', 'validate_sql', 'create_sentinel_alert', 'send_email_notification'],
+            mcps: ['sentinela_sqlserver_mcp'],
+            dataProducts: [],
+            workflowExample: [
+                {
+                    id: 'rule-01',
+                    condition: { eventType: 'data.discovered', parameter: 'keyword' },
+                    action: { skillId: 'search_data_assets', label: 'Descobrir dados', parameters: { database: 'DMDB49' } },
+                },
+                {
+                    id: 'rule-02',
+                    condition: { eventType: 'view.approved', parameter: 'sql' },
+                    action: { skillId: 'generate_sql_view', label: 'Criar view no DMDB49', parameters: { database: 'DMDB49' } },
+                },
+                {
+                    id: 'rule-03',
+                    condition: { eventType: 'rule.approved', parameter: 'insert_sql' },
+                    action: { skillId: 'create_sentinel_alert', label: 'Registrar regra no Sentinela', parameters: { database: 'SENTINELA' } },
+                },
+            ],
+        },
+        {
+            id: 'template_proposal_monitor',
+            name: 'Monitoramento de Propostas',
+            description: 'Agente que monitora o ciclo de vida de propostas e dispara ações automáticas',
+            objective: 'Garantir que nenhuma proposta emitida fique sem acompanhamento, gerando alertas e notificações automaticamente.',
+            domain: 'propostas',
+            skills: ['search_data_assets', 'create_sentinel_alert', 'send_email_notification'],
+            mcps: ['sql_server_mcp', 'sentinel_mcp'],
+            dataProducts: ['dp_proposta'],
+            workflowExample: [
+                {
+                    id: 'rule-01',
+                    condition: { eventType: 'proposal.not_paid', parameter: '5' },
+                    action: { skillId: 'create_sentinel_alert', label: 'Criar alerta', parameters: { severity: 'medium' } },
+                },
+                {
+                    id: 'rule-02',
+                    condition: { eventType: 'proposal.not_paid', parameter: '10' },
+                    action: { skillId: 'send_email_notification', label: 'Enviar email', parameters: { recipient: 'gestor@cvp.com.br' } },
+                },
+            ],
+        },
+        {
+            id: 'template_payment_monitor',
+            name: 'Monitoramento de Pagamentos',
+            description: 'Agente que rastreia pagamentos e identifica anomalias ou atrasos',
+            objective: 'Identificar pagamentos em atraso ou com anomalias e notificar as equipes responsáveis.',
+            domain: 'pagamentos',
+            skills: ['search_data_assets', 'send_email_notification', 'generate_documentation'],
+            mcps: ['sql_server_mcp'],
+            dataProducts: ['dp_pagamento', 'dp_proposta'],
+        },
+        {
+            id: 'template_data_quality',
+            name: 'Análise de Qualidade de Dados',
+            description: 'Agente que perfilha e valida qualidade de datasets críticos',
+            objective: 'Garantir integridade e qualidade dos dados antes de uso em análises e relatórios.',
+            domain: 'propostas',
+            skills: ['search_data_assets', 'validate_sql', 'generate_documentation'],
+            mcps: ['sql_server_mcp', 'filesystem_mcp'],
+            dataProducts: [],
+        },
+        {
+            id: 'template_data_product',
+            name: 'Criação de Produto de Dados',
+            description: 'Agente que auxilia na criação e documentação de novos produtos de dados',
+            objective: 'Automatizar a geração de SQL views, documentação e catalogação de novos produtos de dados.',
+            domain: 'propostas',
+            skills: ['generate_sql_view', 'validate_sql', 'generate_documentation', 'suggest_business_domain'],
+            mcps: ['sql_server_mcp', 'filesystem_mcp'],
+            dataProducts: [],
+        },
+    ],
+
+    domains: [
+        {
+            id: 'propostas',
+            name: 'Propostas',
+            description: 'Ciclo de vida de propostas de seguro: emissão, status, renovação',
+            icon: '📋',
+            dataProducts: ['dp_proposta'],
+        },
+        {
+            id: 'pagamentos',
+            name: 'Pagamentos',
+            description: 'Gestão de pagamentos, cobranças e conciliação financeira',
+            icon: '💳',
+            dataProducts: ['dp_pagamento'],
+        },
+        {
+            id: 'clientes',
+            name: 'Clientes',
+            description: 'Cadastro, perfil e histórico de clientes e corretores',
+            icon: '👥',
+            dataProducts: ['dp_cliente'],
+        },
+        {
+            id: 'sinistros',
+            name: 'Sinistros',
+            description: 'Abertura, tramitação e liquidação de sinistros',
+            icon: '⚠️',
+            dataProducts: ['dp_sinistro'],
+        },
+    ],
+
+    dataProducts: [
+        {
+            id: 'dp_proposta',
+            name: 'Produto de Dados — Proposta',
+            description: 'Dataset consolidado de propostas com status, valores e datas do ciclo de vida',
+            domain: 'propostas',
+            tables: ['dbo.Proposta', 'dbo.PropostaStatus', 'dbo.PropostaCobertura'],
+            owner: 'Squads Subscrição',
+            sla: '99.5% disponibilidade, atualização em 15min',
+        },
+        {
+            id: 'dp_pagamento',
+            name: 'Produto de Dados — Pagamento',
+            description: 'Dataset de pagamentos, parcelas e status de cobrança',
+            domain: 'pagamentos',
+            tables: ['dbo.Pagamento', 'dbo.Parcela', 'dbo.StatusCobranca'],
+            owner: 'Squad Financeiro',
+            sla: '99.9% disponibilidade, atualização em 5min',
+        },
+        {
+            id: 'dp_cliente',
+            name: 'Produto de Dados — Cliente',
+            description: 'Perfil completo de clientes com dados cadastrais, histórico e segmentação',
+            domain: 'clientes',
+            tables: ['dbo.Cliente', 'dbo.Endereco', 'dbo.ContatoCliente'],
+            owner: 'Squad CRM',
+            sla: '99% disponibilidade, atualização diária',
+        },
+        {
+            id: 'dp_sinistro',
+            name: 'Produto de Dados — Sinistro',
+            description: 'Dataset de sinistros com tramitação, documentos e liquidação',
+            domain: 'sinistros',
+            tables: ['dbo.Sinistro', 'dbo.TramitacaoSinistro', 'dbo.LiquidacaoSinistro'],
+            owner: 'Squad Sinistros',
+            sla: '99% disponibilidade, atualização em 30min',
+        },
+    ],
+};
+
+// ─── Workflow Events & Actions ────────────────────────────────────────────────
+
+export const WORKFLOW_EVENTS: WorkflowEventDef[] = [
+    { id: 'proposal.emitted', label: 'Proposta emitida', domain: 'propostas' },
+    { id: 'proposal.not_paid', label: 'Proposta não paga em', domain: 'propostas', hasParam: true, paramLabel: '', paramUnit: 'dias' },
+    { id: 'proposal.cancelled', label: 'Proposta cancelada', domain: 'propostas' },
+    { id: 'payment.received', label: 'Pagamento recebido', domain: 'pagamentos' },
+    { id: 'payment.overdue', label: 'Pagamento em atraso há', domain: 'pagamentos', hasParam: true, paramLabel: '', paramUnit: 'dias' },
+    { id: 'payment.anomaly', label: 'Anomalia de pagamento detectada', domain: 'pagamentos' },
+    { id: 'customer.created', label: 'Cliente cadastrado', domain: 'clientes' },
+    { id: 'customer.updated', label: 'Dados de cliente alterados', domain: 'clientes' },
+    { id: 'claim.opened', label: 'Sinistro aberto', domain: 'sinistros' },
+    { id: 'claim.pending', label: 'Sinistro pendente há', domain: 'sinistros', hasParam: true, paramLabel: '', paramUnit: 'dias' },
+    { id: 'data.quality_issue', label: 'Problema de qualidade de dados detectado', domain: 'propostas' },
+];
+
+export const WORKFLOW_ACTIONS: WorkflowActionDef[] = [
+    { id: 'create_alert', label: 'Criar alerta de monitoramento', skillId: 'create_sentinel_alert' },
+    { id: 'send_email', label: 'Enviar email de notificação', skillId: 'send_email_notification' },
+    { id: 'generate_report', label: 'Gerar relatório automático', skillId: 'generate_documentation' },
+    { id: 'query_data', label: 'Consultar dados relacionados', skillId: 'search_data_assets' },
+    { id: 'analyze_doc', label: 'Analisar documentos do caso', skillId: 'analyze_business_document' },
+];

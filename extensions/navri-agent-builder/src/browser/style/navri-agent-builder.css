@@ -1,0 +1,853 @@
+/* ─── Builder Icon ─────────────────────────────────────────────────────────── */
+.navri-builder-icon::before {
+    content: '⬡';
+    font-size: 15px;
+    font-style: normal;
+}
+
+/* ─── Root ─────────────────────────────────────────────────────────────────── */
+.navri-builder-container {
+    height: 100%;
+    overflow: hidden;
+}
+
+.navri-builder-panel,
+.navri-form-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--theia-sideBar-background, #1e1e1e);
+    color: var(--theia-foreground, #cccccc);
+    font-size: 12px;
+    font-family: var(--theia-font-family, 'Segoe UI', sans-serif);
+    overflow: hidden;
+}
+
+/* ─── Builder Header ───────────────────────────────────────────────────────── */
+.navri-builder-header {
+    display: flex;
+    align-items: center;
+    padding: 12px 12px 10px;
+    border-bottom: 1px solid var(--theia-panel-border, #333);
+    background: linear-gradient(135deg, #0f1923 0%, #1a2332 100%);
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.navri-builder-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.navri-builder-logo-mark {
+    font-size: 22px;
+    color: #4fc3f7;
+    line-height: 1;
+}
+
+.navri-builder-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #e8f4fd;
+}
+
+.navri-builder-subtitle {
+    font-size: 9px;
+    color: #78909c;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+/* ─── Mode Badge ───────────────────────────────────────────────────────────── */
+.navri-mode-badge {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    font-size: 10px;
+    color: #78909c;
+    background: rgba(79, 195, 247, 0.06);
+    border-bottom: 1px solid var(--theia-panel-border, #2a2a2a);
+    flex-shrink: 0;
+}
+
+.navri-mode-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #4fc3f7;
+    flex-shrink: 0;
+}
+
+/* ─── Search ───────────────────────────────────────────────────────────────── */
+.navri-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--theia-panel-border, #2a2a2a);
+    flex-shrink: 0;
+}
+
+.navri-search-icon {
+    color: #666;
+    font-size: 14px;
+}
+
+.navri-search-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--theia-foreground, #ccc);
+    font-size: 12px;
+}
+
+.navri-search-input::placeholder {
+    color: #555;
+}
+
+/* ─── Buttons ──────────────────────────────────────────────────────────────── */
+.navri-btn-new {
+    padding: 5px 10px;
+    background: var(--theia-button-background, #0e639c);
+    border: none;
+    border-radius: 3px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.navri-btn-new:hover {
+    background: var(--theia-button-hoverBackground, #1177bb);
+}
+
+.navri-btn {
+    padding: 6px 12px;
+    border: 1px solid var(--theia-button-secondaryBorder, #555);
+    border-radius: 3px;
+    background: var(--theia-button-secondaryBackground, #3a3a3a);
+    color: var(--theia-button-secondaryForeground, #ccc);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.navri-btn:hover {
+    background: #484848;
+}
+
+.navri-btn-primary {
+    background: var(--theia-button-background, #0e639c);
+    border-color: var(--theia-button-background, #0e639c);
+    color: #fff;
+}
+
+.navri-btn-primary:hover {
+    background: var(--theia-button-hoverBackground, #1177bb);
+}
+
+.navri-btn-accent {
+    background: rgba(79, 195, 247, 0.15);
+    border-color: rgba(79, 195, 247, 0.5);
+    color: #4fc3f7;
+}
+
+.navri-btn-accent:hover {
+    background: rgba(79, 195, 247, 0.25);
+}
+
+.navri-btn-outline {
+    padding: 5px 10px;
+    background: transparent;
+    border: 1px solid var(--theia-panel-border, #444);
+    border-radius: 3px;
+    color: var(--theia-foreground, #ccc);
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.navri-btn-outline:hover {
+    border-color: #4fc3f7;
+    color: #4fc3f7;
+}
+
+/* ─── Agent List ───────────────────────────────────────────────────────────── */
+.navri-agent-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* ─── Agent Card ───────────────────────────────────────────────────────────── */
+.navri-agent-card {
+    background: var(--theia-editor-background, #252526);
+    border: 1px solid var(--theia-panel-border, #333);
+    border-radius: 6px;
+    padding: 10px 12px;
+    cursor: default;
+    transition: border-color 0.15s;
+}
+
+.navri-agent-card:hover {
+    border-color: #4fc3f7;
+}
+
+.navri-card-published { border-left: 3px solid #66bb6a; }
+.navri-card-approved  { border-left: 3px solid #42a5f5; }
+.navri-card-pending_approval { border-left: 3px solid #ffa726; }
+.navri-card-draft     { border-left: 3px solid #616161; }
+
+.navri-card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.navri-card-domain-icon {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.navri-card-meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.navri-card-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e0e0e0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.navri-card-domain {
+    font-size: 10px;
+    color: #78909c;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.navri-card-desc {
+    font-size: 11px;
+    color: #90a4ae;
+    margin-bottom: 8px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.navri-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.navri-tag {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.navri-tag-skill {
+    background: rgba(66, 165, 245, 0.15);
+    color: #64b5f6;
+}
+
+.navri-tag-data {
+    background: rgba(102, 187, 106, 0.15);
+    color: #81c784;
+}
+
+.navri-tag-more {
+    background: rgba(255,255,255,0.06);
+    color: #78909c;
+}
+
+.navri-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navri-card-updated {
+    font-size: 10px;
+    color: #546e7a;
+}
+
+.navri-card-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.navri-icon-btn {
+    width: 24px;
+    height: 24px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    color: #78909c;
+    cursor: pointer;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navri-icon-btn:hover {
+    background: rgba(255,255,255,0.06);
+    border-color: #444;
+    color: #ccc;
+}
+
+.navri-icon-btn-danger:hover {
+    background: rgba(244, 67, 54, 0.12);
+    border-color: #e57373;
+    color: #e57373;
+}
+
+/* ─── Status Badges ────────────────────────────────────────────────────────── */
+.navri-status-badge {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-draft     { background: rgba(97,97,97,0.25); color: #9e9e9e; }
+.status-pending   { background: rgba(255,167,38,0.18); color: #ffa726; }
+.status-approved  { background: rgba(66,165,245,0.18); color: #42a5f5; }
+.status-published { background: rgba(102,187,106,0.18); color: #66bb6a; }
+
+/* ─── Empty State ──────────────────────────────────────────────────────────── */
+.navri-empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 32px 16px;
+    text-align: center;
+}
+
+.navri-empty-icon {
+    font-size: 40px;
+    color: #2a3a4a;
+}
+
+.navri-empty-text {
+    font-size: 13px;
+    color: #546e7a;
+    font-weight: 500;
+}
+
+.navri-empty-sub {
+    font-size: 11px;
+    color: #37474f;
+}
+
+/* ─── Form Topbar ──────────────────────────────────────────────────────────── */
+.navri-form-topbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--theia-panel-border, #333);
+    background: var(--theia-editor-background, #252526);
+    flex-shrink: 0;
+}
+
+.navri-back-btn {
+    background: transparent;
+    border: none;
+    color: #4fc3f7;
+    font-size: 11px;
+    cursor: pointer;
+    padding: 3px 0;
+    white-space: nowrap;
+}
+
+.navri-back-btn:hover { text-decoration: underline; }
+
+.navri-form-title {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
+    color: #e0e0e0;
+}
+
+/* ─── Tab Navigation ───────────────────────────────────────────────────────── */
+.navri-tab-nav {
+    display: flex;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--theia-panel-border, #333);
+    background: var(--theia-editor-background, #252526);
+    flex-shrink: 0;
+}
+
+.navri-tab-nav::-webkit-scrollbar { height: 2px; }
+.navri-tab-nav::-webkit-scrollbar-thumb { background: #333; }
+
+.navri-tab-btn {
+    padding: 7px 12px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: #78909c;
+    font-size: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.navri-tab-btn:hover { color: #b0bec5; }
+.navri-tab-btn.active {
+    color: #4fc3f7;
+    border-bottom-color: #4fc3f7;
+}
+
+/* ─── Tab Content ──────────────────────────────────────────────────────────── */
+.navri-tab-content {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.navri-tab-pane {
+    padding: 14px 12px;
+}
+
+.navri-tab-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #78909c;
+    margin-bottom: 10px;
+}
+
+/* ─── Form Elements ────────────────────────────────────────────────────────── */
+.navri-form-group {
+    margin-bottom: 16px;
+}
+
+.navri-label {
+    display: block;
+    font-size: 11px;
+    color: #90a4ae;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.navri-form-input {
+    width: 100%;
+    background: var(--theia-input-background, #2d2d2d);
+    border: 1px solid var(--theia-input-border, #444);
+    border-radius: 3px;
+    color: var(--theia-input-foreground, #ccc);
+    font-size: 12px;
+    padding: 5px 8px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.navri-form-input:focus {
+    border-color: var(--theia-focusBorder, #007fd4);
+}
+
+.navri-form-textarea {
+    width: 100%;
+    background: var(--theia-input-background, #2d2d2d);
+    border: 1px solid var(--theia-input-border, #444);
+    border-radius: 3px;
+    color: var(--theia-input-foreground, #ccc);
+    font-size: 12px;
+    padding: 6px 8px;
+    box-sizing: border-box;
+    resize: vertical;
+    outline: none;
+    font-family: inherit;
+    line-height: 1.4;
+}
+
+.navri-form-textarea:focus {
+    border-color: var(--theia-focusBorder, #007fd4);
+}
+
+.navri-form-select {
+    background: var(--theia-input-background, #2d2d2d);
+    border: 1px solid var(--theia-input-border, #444);
+    border-radius: 3px;
+    color: var(--theia-input-foreground, #ccc);
+    font-size: 12px;
+    padding: 5px 8px;
+    outline: none;
+    cursor: pointer;
+}
+
+.navri-form-select:focus {
+    border-color: var(--theia-focusBorder, #007fd4);
+}
+
+.navri-select-grow { flex: 1; min-width: 0; }
+
+.navri-input-short {
+    width: 56px;
+    text-align: center;
+}
+
+.navri-hint {
+    font-size: 10px;
+    color: #546e7a;
+    margin-top: 4px;
+    line-height: 1.4;
+}
+
+/* ─── Domain Grid ──────────────────────────────────────────────────────────── */
+.navri-domain-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+}
+
+.navri-domain-card {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--theia-editor-background, #252526);
+    border: 1px solid var(--theia-panel-border, #333);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.navri-domain-card:hover {
+    border-color: #4fc3f7;
+    background: rgba(79, 195, 247, 0.05);
+}
+
+.navri-domain-card.selected {
+    border-color: #4fc3f7;
+    background: rgba(79, 195, 247, 0.1);
+}
+
+.navri-domain-icon { font-size: 16px; }
+.navri-domain-name { font-size: 12px; font-weight: 500; }
+
+/* ─── Skill Grid ───────────────────────────────────────────────────────────── */
+.navri-skill-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+}
+
+.navri-skill-card {
+    position: relative;
+    padding: 10px 12px;
+    background: var(--theia-editor-background, #252526);
+    border: 1px solid var(--theia-panel-border, #333);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+}
+
+.navri-skill-card:hover { border-color: #546e7a; }
+.navri-skill-card.selected {
+    border-color: #42a5f5;
+    background: rgba(66,165,245,0.08);
+}
+
+.navri-skill-card-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.navri-skill-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #e0e0e0;
+    flex: 1;
+}
+
+.navri-skill-type {
+    font-size: 9px;
+    padding: 2px 5px;
+    border-radius: 3px;
+    text-transform: lowercase;
+}
+
+.navri-skill-type-query       { background: rgba(66,165,245,0.2); color: #64b5f6; }
+.navri-skill-type-analysis    { background: rgba(171,71,188,0.2); color: #ce93d8; }
+.navri-skill-type-discovery   { background: rgba(38,198,218,0.2); color: #80deea; }
+.navri-skill-type-report      { background: rgba(255,167,38,0.2); color: #ffcc80; }
+.navri-skill-type-transform   { background: rgba(102,187,106,0.2); color: #a5d6a7; }
+.navri-skill-type-alert       { background: rgba(239,83,80,0.2); color: #ef9a9a; }
+.navri-skill-type-notification{ background: rgba(120,144,156,0.2); color: #b0bec5; }
+
+.navri-skill-desc {
+    font-size: 11px;
+    color: #78909c;
+    line-height: 1.3;
+}
+
+.navri-skill-mcps {
+    font-size: 10px;
+    color: #546e7a;
+    margin-top: 4px;
+}
+
+.navri-skill-check {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    color: #42a5f5;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+/* ─── Data Products & MCPs ─────────────────────────────────────────────────── */
+.navri-data-list,
+.navri-mcp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.navri-data-card,
+.navri-mcp-card {
+    padding: 9px 12px;
+    background: var(--theia-editor-background, #252526);
+    border: 1px solid var(--theia-panel-border, #333);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+}
+
+.navri-data-card:hover, .navri-mcp-card:hover { border-color: #546e7a; }
+.navri-data-card.selected { border-color: #66bb6a; background: rgba(102,187,106,0.07); }
+.navri-mcp-card.selected  { border-color: #42a5f5; background: rgba(66,165,245,0.07); }
+
+.navri-data-card-header,
+.navri-mcp-card-header {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 4px;
+}
+
+.navri-data-domain-icon { font-size: 14px; }
+.navri-data-name, .navri-mcp-name {
+    flex: 1;
+    font-size: 12px;
+    font-weight: 600;
+    color: #e0e0e0;
+}
+
+.navri-data-desc, .navri-mcp-desc {
+    font-size: 11px;
+    color: #78909c;
+    line-height: 1.3;
+}
+
+.navri-data-meta {
+    font-size: 10px;
+    color: #546e7a;
+    margin-top: 4px;
+}
+
+.navri-mcp-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.navri-mcp-dot-connected  { background: #66bb6a; }
+.navri-mcp-dot-simulated  { background: #ffa726; }
+.navri-mcp-dot-disconnected { background: #616161; }
+
+.navri-mcp-status-label {
+    font-size: 10px;
+    color: #546e7a;
+}
+
+.navri-check {
+    color: #66bb6a;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+/* ─── Workflow ─────────────────────────────────────────────────────────────── */
+.navri-workflow-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.navri-rules-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.navri-rule-card {
+    background: var(--theia-editor-background, #252526);
+    border: 1px solid var(--theia-panel-border, #333);
+    border-radius: 5px;
+    padding: 10px 12px;
+    border-left: 3px solid #4fc3f7;
+}
+
+.navri-rule-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.navri-rule-number {
+    font-size: 10px;
+    font-weight: 700;
+    color: #4fc3f7;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.navri-rule-remove {
+    background: transparent;
+    border: none;
+    color: #546e7a;
+    font-size: 16px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0 2px;
+}
+
+.navri-rule-remove:hover { color: #e57373; }
+
+.navri-rule-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.navri-rule-row:last-child { margin-bottom: 0; }
+
+.navri-rule-keyword {
+    font-size: 11px;
+    font-weight: 700;
+    color: #4fc3f7;
+    width: 38px;
+    flex-shrink: 0;
+}
+
+.navri-rule-unit {
+    font-size: 11px;
+    color: #78909c;
+    white-space: nowrap;
+}
+
+.navri-empty-workflow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 32px 16px;
+    text-align: center;
+    color: #546e7a;
+    font-size: 12px;
+}
+
+.navri-empty-workflow-icon {
+    font-size: 32px;
+    color: #2a3a4a;
+}
+
+/* ─── Review Tab ───────────────────────────────────────────────────────────── */
+.navri-review-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.navri-local-badge {
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: rgba(79, 195, 247, 0.12);
+    color: #4fc3f7;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.navri-review-sections {
+    background: var(--theia-editor-background, #252526);
+    border: 1px solid var(--theia-panel-border, #333);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.navri-review-row {
+    display: flex;
+    padding: 7px 12px;
+    border-bottom: 1px solid var(--theia-panel-border, #2a2a2a);
+    gap: 12px;
+}
+
+.navri-review-row:last-child { border-bottom: none; }
+
+.navri-review-label {
+    font-size: 11px;
+    color: #78909c;
+    width: 110px;
+    flex-shrink: 0;
+}
+
+.navri-review-value {
+    font-size: 11px;
+    color: #b0bec5;
+    flex: 1;
+}
+
+.navri-review-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.navri-review-note {
+    font-size: 11px;
+    color: #546e7a;
+    padding: 8px 10px;
+    background: rgba(79, 195, 247, 0.04);
+    border: 1px solid rgba(79, 195, 247, 0.1);
+    border-radius: 4px;
+    line-height: 1.4;
+}
