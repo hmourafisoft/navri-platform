@@ -20,6 +20,7 @@ export class NavriPanelWidget extends ReactWidget {
     protected loading = true;
     protected statusMessage = '';
     protected statusKind: 'info' | 'success' | 'error' = 'info';
+    protected selectedMcp: NavriMCP | undefined;
 
     @postConstruct()
     protected navriInit(): void {
@@ -128,14 +129,13 @@ export class NavriPanelWidget extends ReactWidget {
                                 badgeKind: 'neutral'
                             }))}
                         />
-                        <NavriSection
-                            title='MCPs'
-                            count={this.mcps.length}
-                            items={this.mcps.map(m => ({
-                                name: m.name,
-                                badge: m.status,
-                                badgeKind: m.status === 'connected' ? 'success' : 'error'
-                            }))}
+                        <NavriMcpSection
+                            mcps={this.mcps}
+                            selectedMcp={this.selectedMcp}
+                            onSelect={mcp => {
+                                this.selectedMcp = this.selectedMcp?.id === mcp.id ? undefined : mcp;
+                                this.update();
+                            }}
                         />
                     </div>
                 )}
@@ -231,6 +231,95 @@ function NavriSection({ title, count, items }: NavriSectionProps): React.ReactEl
                         </li>
                     ))}
                 </ul>
+            )}
+        </div>
+    );
+}
+
+// ─── MCP Section com detalhes clicáveis ────────────────────────────────────
+
+interface NavriMcpSectionProps {
+    mcps: NavriMCP[];
+    selectedMcp: NavriMCP | undefined;
+    onSelect: (mcp: NavriMCP) => void;
+}
+
+function NavriMcpSection({ mcps, selectedMcp, onSelect }: NavriMcpSectionProps): React.ReactElement {
+    const [collapsed, setCollapsed] = React.useState(false);
+
+    return (
+        <div className='navri-section'>
+            <button className='navri-section-header' onClick={() => setCollapsed(!collapsed)}>
+                <span className='navri-section-chevron'>{collapsed ? '▶' : '▼'}</span>
+                <span className='navri-section-title'>MCPs</span>
+                <span className='navri-section-count'>{mcps.length}</span>
+            </button>
+            {!collapsed && (
+                <ul className='navri-list'>
+                    {mcps.map(mcp => (
+                        <li key={mcp.id}>
+                            <div
+                                className={`navri-list-item navri-mcp-row ${selectedMcp?.id === mcp.id ? 'navri-mcp-row-selected' : ''}`}
+                                onClick={() => onSelect(mcp)}
+                                title='Clique para ver detalhes'
+                            >
+                                <span className='navri-item-name'>{mcp.name}</span>
+                                <span className={`navri-item-badge navri-badge-${mcp.status === 'connected' ? 'success' : 'error'}`}>
+                                    {mcp.status}
+                                </span>
+                                <span className='navri-mcp-chevron'>{selectedMcp?.id === mcp.id ? '▲' : '▼'}</span>
+                            </div>
+                            {selectedMcp?.id === mcp.id && (
+                                <McpDetailPanel mcp={mcp} />
+                            )}
+                        </li>
+                    ))}
+                </ul>
+            )}
+        </div>
+    );
+}
+
+function McpDetailPanel({ mcp }: { mcp: NavriMCP }): React.ReactElement {
+    return (
+        <div className='navri-mcp-detail'>
+            {mcp.description && (
+                <div className='navri-mcp-detail-row'>
+                    <span className='navri-mcp-detail-label'>Descrição</span>
+                    <span className='navri-mcp-detail-value'>{mcp.description}</span>
+                </div>
+            )}
+            {mcp.version && (
+                <div className='navri-mcp-detail-row'>
+                    <span className='navri-mcp-detail-label'>Versão</span>
+                    <span className='navri-mcp-detail-value'>{mcp.version}</span>
+                </div>
+            )}
+            {mcp.command && (
+                <div className='navri-mcp-detail-row'>
+                    <span className='navri-mcp-detail-label'>Comando</span>
+                    <span className='navri-mcp-detail-value navri-mcp-detail-code'>{mcp.command}</span>
+                </div>
+            )}
+            {mcp.endpoint && (
+                <div className='navri-mcp-detail-row'>
+                    <span className='navri-mcp-detail-label'>Args</span>
+                    <span className='navri-mcp-detail-value navri-mcp-detail-code'>{mcp.endpoint}</span>
+                </div>
+            )}
+            <div className='navri-mcp-detail-row'>
+                <span className='navri-mcp-detail-label'>Protocolo</span>
+                <span className='navri-mcp-detail-value'>{mcp.protocol}</span>
+            </div>
+            {mcp.capabilities && mcp.capabilities.length > 0 && (
+                <div className='navri-mcp-detail-row navri-mcp-detail-caps'>
+                    <span className='navri-mcp-detail-label'>Capacidades</span>
+                    <div className='navri-mcp-caps-list'>
+                        {mcp.capabilities.map((cap, i) => (
+                            <span key={i} className='navri-mcp-cap-tag'>{cap}</span>
+                        ))}
+                    </div>
+                </div>
             )}
         </div>
     );

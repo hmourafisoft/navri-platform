@@ -428,13 +428,20 @@ let NavriApiService = class NavriApiService {
             this._apiOnline = true;
             const mcps = data.entidade || data.Entidade || [];
             if (!Array.isArray(mcps) || mcps.length === 0) return this.mockMCPs();
-            return mcps.map(m => ({
-                id:       String(m.idMcp  || m.IdMcp  || ''),
-                name:     m.nomMcp || m.NomMcp || '',
-                endpoint: m.txtArgsMcp || m.TxtArgsMcp || m.txtCommandMcp || m.TxtCommandMcp || '',
-                status:   (m.staMcp || m.StaMcp) === 'A' ? 'connected' : 'disconnected',
-                protocol: 'MCP 1.0',
-            }));
+            return mcps.map(m => {
+                const caps = m.txtCapabilitiesMcp || m.TxtCapabilitiesMcp || '';
+                return {
+                    id:           String(m.idMcp || m.IdMcp || ''),
+                    name:         m.nomMcp        || m.NomMcp        || '',
+                    description:  m.desMcp        || m.DesMcp        || '',
+                    endpoint:     m.txtArgsMcp    || m.TxtArgsMcp    || '',
+                    command:      m.txtCommandMcp || m.TxtCommandMcp || '',
+                    status:       (m.staMcp || m.StaMcp) === 'A' ? 'connected' : 'disconnected',
+                    protocol:     'MCP 1.0',
+                    version:      m.nomVersaoMcp  || m.NomVersaoMcp  || '',
+                    capabilities: caps ? caps.split(',').map(s => s.trim()).filter(Boolean) : [],
+                };
+            });
         }
         catch (_a) {
             this._apiOnline = false;
@@ -656,6 +663,7 @@ let NavriPanelWidget = NavriPanelWidget_1 = class NavriPanelWidget extends react
         this.loading = true;
         this.statusMessage = '';
         this.statusKind = 'info';
+        this.selectedMcp = undefined;
     }
     navriInit() {
         this.id = NavriPanelWidget_1.ID;
@@ -738,11 +746,7 @@ let NavriPanelWidget = NavriPanelWidget_1 = class NavriPanelWidget extends react
                         badge: s.type,
                         badgeKind: 'neutral'
                     })) }),
-                React.createElement(NavriSection, { title: 'MCPs', count: this.mcps.length, items: this.mcps.map(m => ({
-                        name: m.name,
-                        badge: m.status,
-                        badgeKind: m.status === 'connected' ? 'success' : 'error'
-                    })) }))),
+                React.createElement(NavriMcpSection, { mcps: this.mcps, selectedMcp: this.selectedMcp, onSelect: mcp => { this.selectedMcp = this.selectedMcp && this.selectedMcp.id === mcp.id ? undefined : mcp; this.update(); } }))),
             React.createElement("div", { className: 'navri-actions' },
                 React.createElement("button", { className: 'navri-btn navri-btn-primary', onClick: () => this.handleValidateLicense() }, "Validar Terminal"),
                 React.createElement("button", { className: 'navri-btn', onClick: () => this.handleSendHeartbeat() }, "Enviar Heartbeat"),
@@ -797,6 +801,41 @@ function NavriSection({ title, count, items }) {
         !collapsed && (React.createElement("ul", { className: 'navri-list' }, items.map((item, i) => (React.createElement("li", { key: i, className: 'navri-list-item' },
             React.createElement("span", { className: 'navri-item-name' }, item.name),
             React.createElement("span", { className: `navri-item-badge navri-badge-${item.badgeKind}` }, item.badge))))))));
+}
+function NavriMcpSection({ mcps, selectedMcp, onSelect }) {
+    const [collapsed, setCollapsed] = React.useState(false);
+    return (React.createElement("div", { className: 'navri-section' },
+        React.createElement("button", { className: 'navri-section-header', onClick: () => setCollapsed(!collapsed) },
+            React.createElement("span", { className: 'navri-section-chevron' }, collapsed ? '▶' : '▼'),
+            React.createElement("span", { className: 'navri-section-title' }, "MCPs"),
+            React.createElement("span", { className: 'navri-section-count' }, mcps.length)),
+        !collapsed && (React.createElement("ul", { className: 'navri-list' }, mcps.map(mcp => (React.createElement("li", { key: mcp.id },
+            React.createElement("div", { className: `navri-list-item navri-mcp-row${selectedMcp && selectedMcp.id === mcp.id ? ' navri-mcp-row-selected' : ''}`, onClick: () => onSelect(mcp), title: 'Clique para ver detalhes' },
+                React.createElement("span", { className: 'navri-item-name' }, mcp.name),
+                React.createElement("span", { className: `navri-item-badge navri-badge-${mcp.status === 'connected' ? 'success' : 'error'}` }, mcp.status),
+                React.createElement("span", { className: 'navri-mcp-chevron' }, selectedMcp && selectedMcp.id === mcp.id ? '▲' : '▼')),
+            selectedMcp && selectedMcp.id === mcp.id && React.createElement(McpDetailPanel, { mcp: mcp }))))))));
+}
+function McpDetailPanel({ mcp }) {
+    return (React.createElement("div", { className: 'navri-mcp-detail' },
+        mcp.description && React.createElement("div", { className: 'navri-mcp-detail-row' },
+            React.createElement("span", { className: 'navri-mcp-detail-label' }, "Descri\u00e7\u00e3o"),
+            React.createElement("span", { className: 'navri-mcp-detail-value' }, mcp.description)),
+        mcp.version && React.createElement("div", { className: 'navri-mcp-detail-row' },
+            React.createElement("span", { className: 'navri-mcp-detail-label' }, "Vers\u00e3o"),
+            React.createElement("span", { className: 'navri-mcp-detail-value' }, mcp.version)),
+        mcp.command && React.createElement("div", { className: 'navri-mcp-detail-row' },
+            React.createElement("span", { className: 'navri-mcp-detail-label' }, "Comando"),
+            React.createElement("span", { className: 'navri-mcp-detail-value navri-mcp-detail-code' }, mcp.command)),
+        mcp.endpoint && React.createElement("div", { className: 'navri-mcp-detail-row' },
+            React.createElement("span", { className: 'navri-mcp-detail-label' }, "Args"),
+            React.createElement("span", { className: 'navri-mcp-detail-value navri-mcp-detail-code' }, mcp.endpoint)),
+        React.createElement("div", { className: 'navri-mcp-detail-row' },
+            React.createElement("span", { className: 'navri-mcp-detail-label' }, "Protocolo"),
+            React.createElement("span", { className: 'navri-mcp-detail-value' }, mcp.protocol)),
+        mcp.capabilities && mcp.capabilities.length > 0 && React.createElement("div", { className: 'navri-mcp-detail-row navri-mcp-detail-caps' },
+            React.createElement("span", { className: 'navri-mcp-detail-label' }, "Capacidades"),
+            React.createElement("div", { className: 'navri-mcp-caps-list' }, mcp.capabilities.map((cap, i) => React.createElement("span", { key: i, className: 'navri-mcp-cap-tag' }, cap))))));
 }
 
 

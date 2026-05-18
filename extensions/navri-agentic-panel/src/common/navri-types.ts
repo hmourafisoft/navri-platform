@@ -16,9 +16,13 @@ export interface NavriSkill {
 export interface NavriMCP {
     id: string;
     name: string;
+    description?: string;
     endpoint: string;
+    command?: string;
     status: 'connected' | 'disconnected' | 'error';
     protocol: string;
+    version?: string;
+    capabilities?: string[];
 }
 
 export interface LicenseStatus {

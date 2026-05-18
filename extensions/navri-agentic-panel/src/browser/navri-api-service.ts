@@ -90,13 +90,20 @@ export class NavriApiService {
             const mcps: any[] = data.entidade ?? data.Entidade ?? [];
             if (!Array.isArray(mcps) || mcps.length === 0) return this.mockMCPs();
 
-            return mcps.map(m => ({
-                id:       String(m.idMcp  ?? m.IdMcp  ?? ''),
-                name:     m.nomMcp ?? m.NomMcp ?? '',
-                endpoint: m.txtArgsMcp ?? m.TxtArgsMcp ?? m.txtCommandMcp ?? m.TxtCommandMcp ?? '',
-                status:   (m.staMcp ?? m.StaMcp) === 'A' ? 'connected' : 'disconnected',
-                protocol: 'MCP 1.0',
-            }));
+            return mcps.map(m => {
+                const caps = m.txtCapabilitiesMcp ?? m.TxtCapabilitiesMcp ?? '';
+                return {
+                    id:           String(m.idMcp ?? m.IdMcp ?? ''),
+                    name:         m.nomMcp         ?? m.NomMcp         ?? '',
+                    description:  m.desMcp         ?? m.DesMcp         ?? '',
+                    endpoint:     m.txtArgsMcp     ?? m.TxtArgsMcp     ?? '',
+                    command:      m.txtCommandMcp  ?? m.TxtCommandMcp  ?? '',
+                    status:       (m.staMcp ?? m.StaMcp) === 'A' ? 'connected' : 'disconnected',
+                    protocol:     'MCP 1.0',
+                    version:      m.nomVersaoMcp   ?? m.NomVersaoMcp   ?? '',
+                    capabilities: caps ? caps.split(',').map((s: string) => s.trim()).filter(Boolean) : [],
+                };
+            });
         } catch {
             this._apiOnline = false;
             return this.mockMCPs();
