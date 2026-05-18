@@ -668,6 +668,7 @@ const React = __importStar(__webpack_require__(/*! react */ "../../node_modules/
 const inversify_1 = __webpack_require__(/*! @theia/core/shared/inversify */ "../../node_modules/@theia/core/shared/inversify/index.js");
 const react_widget_1 = __webpack_require__(/*! @theia/core/lib/browser/widgets/react-widget */ "../../node_modules/@theia/core/lib/browser/widgets/react-widget.js");
 const navri_api_service_1 = __webpack_require__(/*! ./navri-api-service */ "../../../extensions/navri-agentic-panel/lib/browser/navri-api-service.js");
+const browser_1 = __webpack_require__(/*! @theia/core/lib/browser */ "../../node_modules/@theia/core/lib/browser/index.js");
 let NavriPanelWidget = NavriPanelWidget_1 = class NavriPanelWidget extends react_widget_1.ReactWidget {
     constructor() {
         super(...arguments);
@@ -678,6 +679,7 @@ let NavriPanelWidget = NavriPanelWidget_1 = class NavriPanelWidget extends react
         this.statusMessage = '';
         this.statusKind = 'info';
         this.selectedMcp = undefined;
+        this.shell = undefined;
     }
     navriInit() {
         this.id = NavriPanelWidget_1.ID;
@@ -688,6 +690,8 @@ let NavriPanelWidget = NavriPanelWidget_1 = class NavriPanelWidget extends react
         this.addClass('navri-panel-container');
         this.update();
         this.loadData();
+        var self = this;
+        window.addEventListener('navri-artifact', function(e) { self.openArtifact(e.detail); });
     }
     async loadData() {
         this.loading = true;
@@ -742,6 +746,31 @@ let NavriPanelWidget = NavriPanelWidget_1 = class NavriPanelWidget extends react
         this.statusKind = result.datasets > 0 ? 'success' : 'info';
         this.update();
     }
+    handleViewTraces() {
+        let log = [];
+        try { log = JSON.parse(localStorage.getItem('navri_trace_log') || '[]'); } catch(e) {}
+        if (log.length === 0) { alert('Nenhum trace registrado ainda. Faça perguntas aos agentes primeiro.'); return; }
+        const rows = [...log].reverse().map(e => {
+            const tools = (e.tools || []).map(t => `<tr><td>${t.tool}</td><td><pre>${(t.args||'').replace(/</g,'&lt;').substring(0,200)}</pre></td><td><pre>${(t.result||'').replace(/</g,'&lt;').substring(0,400)}</pre></td></tr>`).join('');
+            const toolTable = tools ? `<table class="tt"><thead><tr><th>Tool</th><th>Args</th><th>Result</th></tr></thead><tbody>${tools}</tbody></table>` : '<em>nenhuma tool</em>';
+            return `<div class="e"><div class="eh"><span class="ts">${e.ts}</span><span class="ag">${e.agent}</span><span class="tk">↑${e.tokens_in||0} ↓${e.tokens_out||0} tokens</span></div><div class="q">❓ ${(e.question||'').replace(/</g,'&lt;')}</div><div class="ts2"><b>Tools:</b>${toolTable}</div><div class="r"><b>Resposta:</b><pre>${(e.response||'').replace(/</g,'&lt;')}</pre></div></div>`;
+        }).join('');
+        const jsonl = log.map(e => JSON.stringify(e)).join('\n');
+        const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>CVP Agent Studio — Traces</title><style>body{font-family:'Segoe UI',sans-serif;background:#1e1e1e;color:#ccc;padding:16px;font-size:12px;}h1{color:#4fc3f7;font-size:16px;margin-bottom:12px;}.e{border:1px solid #333;border-radius:6px;padding:12px;margin-bottom:12px;background:#252526;}.eh{display:flex;gap:12px;margin-bottom:8px;align-items:center;}.ts{color:#666;font-size:11px;}.ag{background:rgba(79,195,247,0.15);color:#4fc3f7;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;}.tk{color:#78909c;font-size:11px;margin-left:auto;}.q{color:#e8f4fd;margin-bottom:8px;padding:6px;background:#1a2332;border-radius:4px;}.ts2{margin-bottom:8px;}.tt{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px;}.tt th{background:#333;padding:4px 8px;text-align:left;}.tt td{border-top:1px solid #333;padding:4px 8px;vertical-align:top;}.tt pre{margin:0;white-space:pre-wrap;word-break:break-all;font-size:10px;max-height:80px;overflow:auto;}.r pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:#1a1a1a;padding:8px;border-radius:4px;max-height:150px;overflow:auto;}.btn{background:#0e639c;color:#fff;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;margin-bottom:16px;font-size:12px;margin-right:8px;}.btn:hover{background:#1177bb;}.cnt{color:#78909c;font-size:11px;}</style></head><body><h1>CVP Agent Studio — Trace de Agentes</h1><button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('jl').value);alert('Copiado!')">Copiar como JSONL</button><span class="cnt">${log.length} interações</span><textarea id="jl" style="display:none">${jsonl.replace(/</g,'&lt;')}</textarea>${rows}</body></html>`;
+        const win = window.open('', '_blank', 'width=1100,height=750,scrollbars=yes');
+        if (win) { win.document.write(html); win.document.close(); }
+    }
+    openArtifact(detail) {
+        if (!this.shell) return;
+        try {
+            var id = NavriArtifactWidget.ID_PREFIX + (detail.id || Date.now());
+            var existing = this.shell.getWidgetById(id);
+            if (existing) { this.shell.activateWidget(id); return; }
+            var w = new NavriArtifactWidget(id, detail.payload || detail);
+            this.shell.addWidget(w, { area: 'main' });
+            this.shell.activateWidget(id);
+        } catch(err) {}
+    }
     render() {
         return (React.createElement("div", { className: 'navri-panel' },
             React.createElement(NavriHeader, null),
@@ -764,7 +793,8 @@ let NavriPanelWidget = NavriPanelWidget_1 = class NavriPanelWidget extends react
             React.createElement("div", { className: 'navri-actions' },
                 React.createElement("button", { className: 'navri-btn navri-btn-primary', onClick: () => this.handleValidateLicense() }, "Validar Terminal"),
                 React.createElement("button", { className: 'navri-btn', onClick: () => this.handleSendHeartbeat() }, "Enviar Heartbeat"),
-                React.createElement("button", { className: 'navri-btn navri-btn-accent', onClick: () => this.handleRunDiscovery() }, "Executar Discovery")),
+                React.createElement("button", { className: 'navri-btn navri-btn-accent', onClick: () => this.handleRunDiscovery() }, "Executar Discovery"),
+                React.createElement("button", { className: 'navri-btn', onClick: () => this.handleViewTraces() }, "Ver Traces de Agentes")),
             React.createElement("div", { className: 'navri-footer' },
                 React.createElement("span", { className: `navri-api-dot navri-api-dot-${this.api.apiOnline ? 'online' : 'offline'}` }),
                 this.api.apiOnline ? 'API conectada' : 'API offline',
@@ -788,6 +818,10 @@ __decorate([
     __metadata("design:type", navri_api_service_1.NavriApiService)
 ], NavriPanelWidget.prototype, "api", void 0);
 __decorate([
+    (0, inversify_1.inject)(browser_1.ApplicationShell),
+    __metadata("design:type", Object)
+], NavriPanelWidget.prototype, "shell", void 0);
+__decorate([
     (0, inversify_1.postConstruct)(),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
@@ -797,6 +831,57 @@ NavriPanelWidget = NavriPanelWidget_1 = __decorate([
     (0, inversify_1.injectable)()
 ], NavriPanelWidget);
 exports.NavriPanelWidget = NavriPanelWidget;
+// ─── NavriArtifactWidget ─────────────────────────────────────────────────────
+class NavriArtifactWidget extends browser_1.BaseWidget {
+    constructor(id, payload) {
+        super();
+        this.id = id;
+        this._payload = payload;
+        this._ro = null;
+        this.title.label = (payload && payload.title) || 'Chart';
+        this.title.iconClass = 'codicon codicon-graph-line';
+        this.title.closable = true;
+        this.title.caption = this.title.label;
+        this.node.style.cssText = 'width:100%;height:100%;overflow:hidden;background:#1e1e1e;position:relative;';
+        this._cv = document.createElement('canvas');
+        this._cv.style.cssText = 'display:block;position:absolute;top:0;left:0;width:100%;height:100%;';
+        this.node.appendChild(this._cv);
+    }
+    _draw() {
+        var el = this.node;
+        var cv = this._cv;
+        var w = el.offsetWidth || 900;
+        var h = el.offsetHeight || 500;
+        if (w < 10 || h < 10) return;
+        cv.width = w; cv.height = h;
+        if (typeof window._navriDrawChart === 'function' && this._payload) {
+            try { window._navriDrawChart(this._payload, cv); } catch(e) {}
+        }
+    }
+    onAfterAttach(msg) {
+        super.onAfterAttach(msg);
+        var self = this;
+        try {
+            this._ro = new ResizeObserver(function() { self._draw(); });
+            this._ro.observe(this.node);
+        } catch(e) {}
+        setTimeout(function() { self._draw(); }, 100);
+    }
+    onAfterShow(msg) {
+        super.onAfterShow(msg);
+        var self = this;
+        setTimeout(function() { self._draw(); }, 50);
+    }
+    onResize(msg) {
+        super.onResize(msg);
+        this._draw();
+    }
+    onBeforeDetach(msg) {
+        if (this._ro) { this._ro.disconnect(); this._ro = null; }
+        super.onBeforeDetach(msg);
+    }
+}
+NavriArtifactWidget.ID_PREFIX = 'navri-artifact-';
 // ─── Presentational Components ─────────────────────────────────────────────
 function NavriHeader() {
     return (React.createElement("div", { className: 'navri-header' },
@@ -885,4 +970,33 @@ var update = _theia_app_node_modules_style_loader_dist_runtime_injectStylesIntoS
 /***/ }
 
 }]);
+
+// navri-chart global renderer — Canvas 2D (no CDN)
+(function() {
+    function navriDrawChart(cfg,cv){var type=(cfg.type||'bar').toLowerCase(),labels=cfg.labels||[],ds=cfg.datasets||[{data:cfg.data||[],label:cfg.label||''}],CLRS=['#4fc3f7','#81c784','#ffa726','#e57373','#ba68c8','#4db6ac','#ffd54f','#f06292'];function dclr(d,i){var bc=d.backgroundColor;return(bc&&(Array.isArray(bc)?bc[i]:bc))||CLRS[i%8];}var W=cv.width,H=cv.height,ctx=cv.getContext('2d');ctx.clearRect(0,0,W,H);ctx.fillStyle='#1e1e1e';ctx.fillRect(0,0,W,H);var tH=0;if(cfg.title){ctx.fillStyle='#e8f4fd';ctx.font='bold 12px Segoe UI,sans-serif';ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(cfg.title,W/2,6);tH=24;}if(type==='pie'||type==='doughnut'){var legH=labels.length?20:0,r=Math.min(W/2-16,(H-tH-legH)/2-8),cx=W/2,cy=tH+r+8,tot=ds[0].data.reduce(function(a,v){return a+(+v||0);},0),a=-Math.PI/2;ds[0].data.forEach(function(v,i){var arc=tot?(+v/tot)*2*Math.PI:0;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,a,a+arc);ctx.closePath();ctx.fillStyle=dclr(ds[0],i);ctx.fill();ctx.strokeStyle='#1e1e1e';ctx.lineWidth=1.5;ctx.stroke();a+=arc;});if(type==='doughnut'){ctx.beginPath();ctx.arc(cx,cy,r*0.5,0,2*Math.PI);ctx.fillStyle='#1e1e1e';ctx.fill();}if(legH){var lx=8,ly=H-legH+4;ctx.font='9px Segoe UI,sans-serif';ctx.textBaseline='top';ds[0].data.forEach(function(v,i){if(!labels[i])return;ctx.fillStyle=dclr(ds[0],i);ctx.fillRect(lx,ly+2,10,10);ctx.fillStyle='#bbb';ctx.textAlign='left';ctx.fillText(labels[i],lx+14,ly+2);lx+=14+ctx.measureText(labels[i]).width+8;});}}else{var PL=50,PB=labels.length>8?72:32,PT=tH+8,PR=10,cW=W-PL-PR,cH=H-PT-PB;var allV=[];ds.forEach(function(d){d.data.forEach(function(v){allV.push(+v||0);});});var maxV=Math.max.apply(null,allV.concat([0])),minV=0;if(maxV===0)maxV=1;var steps=4;ctx.lineWidth=1;for(var g=0;g<=steps;g++){var gv=minV+(maxV-minV)*g/steps,gy=PT+cH-(gv-minV)/(maxV-minV)*cH;ctx.strokeStyle='rgba(255,255,255,0.07)';ctx.beginPath();ctx.moveTo(PL,gy);ctx.lineTo(PL+cW,gy);ctx.stroke();ctx.fillStyle='#888';ctx.font='9px Segoe UI,sans-serif';ctx.textAlign='right';ctx.textBaseline='middle';var lbl=gv>=1e6?(gv/1e6).toFixed(1)+'M':gv>=1e3?(gv/1e3).toFixed(0)+'K':gv.toFixed(0);ctx.fillText(lbl,PL-4,gy);}ctx.fillStyle='#888';ctx.font='9px Segoe UI,sans-serif';var slotW=cW/Math.max(labels.length,1);if(labels.length>8||slotW<55){ctx.textAlign='right';ctx.textBaseline='middle';labels.forEach(function(l,i){var x=PL+(i+0.5)*slotW,y=PT+cH+6;ctx.save();ctx.translate(x,y);ctx.rotate(-Math.PI/4);ctx.fillText(String(l).slice(0,18),0,0);ctx.restore();});}else{ctx.textAlign='center';ctx.textBaseline='top';labels.forEach(function(l,i){ctx.fillText(String(l).slice(0,12),PL+(i+0.5)*slotW,PT+cH+4);});}if(type==='line'){ds.forEach(function(d,di){ctx.strokeStyle=CLRS[di%8];ctx.lineWidth=2;ctx.beginPath();d.data.forEach(function(v,i){var x=PL+(i+0.5)*cW/labels.length,y=PT+cH-((+v||0)-minV)/(maxV-minV)*cH;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();ctx.fillStyle=CLRS[di%8];d.data.forEach(function(v,i){ctx.beginPath();ctx.arc(PL+(i+0.5)*cW/labels.length,PT+cH-((+v||0)-minV)/(maxV-minV)*cH,3,0,2*Math.PI);ctx.fill();});});}else{var bSlot=cW/Math.max(labels.length,1);ds.forEach(function(d,di){d.data.forEach(function(v,i){var bW=(bSlot-4)/ds.length,x=PL+i*bSlot+2+di*bW,bH=((+v||0)-minV)/(maxV-minV)*cH;ctx.fillStyle=dclr(d,i);ctx.fillRect(x,PT+cH-bH,bW-1,bH);});});}ctx.strokeStyle='#555';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(PL,PT);ctx.lineTo(PL,PT+cH);ctx.lineTo(PL+cW,PT+cH);ctx.stroke();var lx=PL,ly=H-12;ctx.font='9px Segoe UI,sans-serif';ctx.textBaseline='middle';ds.forEach(function(d,i){if(d.label){ctx.fillStyle=CLRS[i%8];ctx.fillRect(lx,ly-5,10,10);ctx.fillStyle='#aaa';ctx.textAlign='left';ctx.fillText(d.label,lx+14,ly);lx+=14+ctx.measureText(d.label).width+12;}});}}
+    function navriCreateChartEl(cfg){var wrap=document.createElement('div');wrap.style.cssText='margin:8px 0;border:1px solid #2a4a5a;border-radius:6px;overflow:hidden;background:#1e1e1e;';var cv=document.createElement('canvas');cv.width=580;cv.height=300;cv.style.cssText='display:block;width:100%;height:300px;';wrap.appendChild(cv);function draw(){cv.width=wrap.offsetWidth||580;cv.height=300;navriDrawChart(cfg,cv);}requestAnimationFrame(draw);try{new ResizeObserver(draw).observe(wrap);}catch(e){}return wrap;}
+    window._navriDrawChart = navriDrawChart;
+    function processChartBlocks() {
+        document.querySelectorAll('code.language-navri-chart:not([data-navri-done])').forEach(function(block) {
+            block.setAttribute('data-navri-done', '1');
+            try {
+                var data = JSON.parse(block.textContent || '{}');
+                var pre = block.parentElement;
+                if (!pre || !pre.parentNode) return;
+                pre.parentNode.replaceChild(navriCreateChartEl(data), pre);
+            } catch(e) { console.warn('navri-chart render error', e); }
+        });
+    }
+    var _navriObserver = new MutationObserver(function() { processChartBlocks(); });
+    function startObserver() {
+        _navriObserver.observe(document.body, { childList: true, subtree: true });
+        processChartBlocks();
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startObserver);
+    } else {
+        startObserver();
+    }
+})();
+
 //# sourceMappingURL=extensions_navri-agentic-panel_lib_browser_navri-frontend-module_js.js.map
