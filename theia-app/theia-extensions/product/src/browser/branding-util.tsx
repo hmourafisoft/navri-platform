@@ -37,10 +37,10 @@ function BrowserLink(props: ExternalBrowserLinkProps): JSX.Element {
 export function renderWhatIs(windowService: WindowService): React.ReactNode {
     return <div className='gs-section'>
         <h3 className='gs-section-header'>
-            O que é o CVP AgentHub?
+            O que é o CVP Agent Studio?
         </h3>
         <div>
-            O CVP AgentHub é a plataforma agêntica da CAIXA Vida e Previdência,
+            O CVP Agent Studio é a plataforma agêntica da CAIXA Vida e Previdência,
             projetada para permitir que áreas de negócio criem e gerenciem seus próprios agentes de IA
             sem necessidade de conhecimento técnico aprofundado.
         </div>
@@ -74,7 +74,7 @@ export function renderSupport(windowService: WindowService): React.ReactNode {
             Suporte
         </h3>
         <div>
-            Para suporte técnico ou dúvidas sobre o CVP AgentHub, entre em contato com a equipe
+            Para suporte técnico ou dúvidas sobre o CVP Agent Studio, entre em contato com a equipe
             de tecnologia da CAIXA Vida e Previdência através dos canais internos de atendimento.
         </div>
     </div>;
@@ -86,7 +86,7 @@ export function renderTickets(windowService: WindowService): React.ReactNode {
             Reportar Problemas
         </h3>
         <div>
-            Para reportar bugs ou solicitar novas funcionalidades no CVP AgentHub,
+            Para reportar bugs ou solicitar novas funcionalidades no CVP Agent Studio,
             utilize o sistema interno de chamados da CVP ou contate a equipe de desenvolvimento.
         </div>
     </div>;
@@ -98,7 +98,7 @@ export function renderSourceCode(windowService: WindowService): React.ReactNode 
             Plataforma
         </h3>
         <div>
-            O CVP AgentHub é construído sobre o framework Navri Agentic Workspace,
+            O CVP Agent Studio é construído sobre o framework Navri Agentic Workspace,
             uma plataforma open source para criação de workspaces agênticos.
         </div>
     </div>;
@@ -111,7 +111,7 @@ export function renderDocumentation(windowService: WindowService): React.ReactNo
         </h3>
         <div>
             Consulte a documentação interna da CVP para aprender a criar agentes,
-            configurar skills e integrar fontes de dados ao CVP AgentHub.
+            configurar skills e integrar fontes de dados ao CVP Agent Studio.
         </div>
     </div>;
 }
@@ -122,7 +122,7 @@ export function renderCollaboration(windowService: WindowService): React.ReactNo
             Colaboração
         </h3>
         <div>
-            O CVP AgentHub permite que múltiplas áreas de negócio colaborem na criação
+            O CVP Agent Studio permite que múltiplas áreas de negócio colaborem na criação
             e compartilhamento de agentes e skills dentro do ambiente seguro da CVP.
         </div>
     </div>;
@@ -134,7 +134,7 @@ export function renderDownloads(): React.ReactNode {
             Atualizações
         </h3>
         <div className='gs-action-container'>
-            O CVP AgentHub é atualizado pela equipe de tecnologia da CAIXA Vida e Previdência.
+            O CVP Agent Studio é atualizado pela equipe de tecnologia da CAIXA Vida e Previdência.
             As atualizações são distribuídas através dos canais internos de TI.
         </div>
     </div>;

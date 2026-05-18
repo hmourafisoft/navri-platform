@@ -17,7 +17,7 @@ export namespace TheiaIDEMenus {
     export const THEIA_IDE_HELP: MenuPath = [...CommonMenus.HELP, 'theia-ide'];
 }
 export namespace TheiaIDECommands {
-    export const CATEGORY = 'CVP AgentHub';
+    export const CATEGORY = 'CVP Agent Studio';
     export const REPORT_ISSUE: Command = {
         id: 'theia-ide:report-issue',
         category: CATEGORY,

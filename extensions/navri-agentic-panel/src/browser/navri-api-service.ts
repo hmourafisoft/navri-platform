@@ -177,13 +177,7 @@ export class NavriApiService {
     }
 
     private mockMCPs(): NavriMCP[] {
-        return [
-            { id: 'mcp-001', name: 'PostgreSQL MCP', endpoint: 'mcp://localhost:3010', status: 'connected', protocol: 'MCP 1.0' },
-            { id: 'mcp-002', name: 'Databricks MCP', endpoint: 'mcp://localhost:3011', status: 'disconnected', protocol: 'MCP 1.0' },
-            { id: 'mcp-003', name: 'Filesystem MCP', endpoint: 'mcp://localhost:3012', status: 'connected', protocol: 'MCP 1.0' },
-            { id: 'mcp-004', name: 'Sentinela SQL Server MCP', endpoint: 'SQL14\\dmcvp', status: 'connected', protocol: 'MCP 1.0' },
-            { id: 'mcp-005', name: 'CVP Data Discovery MCP', endpoint: '22 servidores CVP', status: 'connected', protocol: 'MCP 1.0' }
-        ];
+        return [];
     }
 
     private mockDiscovery(): DiscoveryResult {

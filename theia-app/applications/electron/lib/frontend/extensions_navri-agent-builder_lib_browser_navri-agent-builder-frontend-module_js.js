@@ -1237,6 +1237,11 @@ let NavriAgentBuilderWidget = NavriAgentBuilderWidget_1 = class NavriAgentBuilde
         this.update();
     }
     deleteAgent(id) {
+        const agent = this.agents.find(a => a.id === id);
+        const name = agent?.name ?? 'este agente';
+        if (!window.confirm(`Excluir "${name}"? Esta ação não pode ser desfeita.`)) {
+            return;
+        }
         this.agents = this.agents.filter(a => a.id !== id);
         this.service.saveAgents(this.agents);
         this.update();

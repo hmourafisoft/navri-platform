@@ -1,5 +1,5 @@
 /**
- * CVP AgentHub — MCP Updater
+ * CVP Agent Studio — MCP Updater
  *
  * Runs at startup (before Theia loads) and syncs MCP server.js files
  * from the CVP Sentinela backend API to the local machine.

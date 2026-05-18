@@ -1,4 +1,4 @@
-# SDD — CVP AgentHub Platform
+# SDD — CVP Agent Studio Platform
 **Spec-Driven Design Document**
 **Versão:** 0.1 — MVP+
 **Data:** 2026-05-17
@@ -8,7 +8,7 @@
 
 ## 1. Visão Geral
 
-O **CVP AgentHub** é uma plataforma corporativa de criação, publicação, execução e governança de agentes de IA autônomos. Permite que times de negócio e engenharia definam agentes que operam sobre sistemas e dados da CVP — sem escrever código — e que esses agentes sejam testados localmente, aprovados por um governante e promovidos para execução autônoma em servidor.
+O **CVP Agent Studio** é uma plataforma corporativa de criação, publicação, execução e governança de agentes de IA autônomos. Permite que times de negócio e engenharia definam agentes que operam sobre sistemas e dados da CVP — sem escrever código — e que esses agentes sejam testados localmente, aprovados por um governante e promovidos para execução autônoma em servidor.
 
 ### 1.1 Frase de Posicionamento
 
@@ -20,7 +20,7 @@ O **CVP AgentHub** é uma plataforma corporativa de criação, publicação, exe
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                     CVP AgentHub Platform                   │
+│                     CVP Agent Studio Platform                   │
 │                                                             │
 │  ┌─────────────────┐      ┌──────────────────────────────┐  │
 │  │  Theia Desktop  │      │     Windows Server CVP       │  │
@@ -420,7 +420,7 @@ Pré-requisitos:
 │   └── cvp-datadiscovery\server.js
 └── settings.json
 
-Theia Electron App (CVP AgentHub)
+Theia Electron App (CVP Agent Studio)
   - Agent Builder
   - CVP Agents Panel
 ```

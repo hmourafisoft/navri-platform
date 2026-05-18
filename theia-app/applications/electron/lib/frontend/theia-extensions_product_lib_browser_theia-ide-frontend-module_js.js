@@ -208,9 +208,9 @@ function BrowserLink(props) {
 }
 function renderWhatIs(windowService) {
     return React.createElement("div", { className: 'gs-section' },
-        React.createElement("h3", { className: 'gs-section-header' }, "O que \u00e9 o CVP AgentHub?"),
+        React.createElement("h3", { className: 'gs-section-header' }, "O que \u00e9 o CVP Agent Studio?"),
         React.createElement("div", null,
-            "O CVP AgentHub \u00e9 a plataforma ag\u00eantica da CAIXA Vida e Previd\u00eancia, projetada para permitir que \u00e1reas de neg\u00f3cio criem e gerenciem seus pr\u00f3prios agentes de IA sem necessidade de conhecimento t\u00e9cnico aprofundado."),
+            "O CVP Agent Studio \u00e9 a plataforma ag\u00eantica da CAIXA Vida e Previd\u00eancia, projetada para permitir que \u00e1reas de neg\u00f3cio criem e gerenciem seus pr\u00f3prios agentes de IA sem necessidade de conhecimento t\u00e9cnico aprofundado."),
         React.createElement("div", null,
             "A plataforma opera em modo ",
             React.createElement("strong", null, "Local First"),
@@ -232,42 +232,42 @@ function renderSupport(windowService) {
     return React.createElement("div", { className: 'gs-section' },
         React.createElement("h3", { className: 'gs-section-header' }, "Suporte"),
         React.createElement("div", null,
-            "Para suporte t\u00e9cnico ou d\u00favidas sobre o CVP AgentHub, entre em contato com a equipe de tecnologia da CAIXA Vida e Previd\u00eancia atrav\u00e9s dos canais internos de atendimento."));
+            "Para suporte t\u00e9cnico ou d\u00favidas sobre o CVP Agent Studio, entre em contato com a equipe de tecnologia da CAIXA Vida e Previd\u00eancia atrav\u00e9s dos canais internos de atendimento."));
 }
 exports.renderSupport = renderSupport;
 function renderTickets(windowService) {
     return React.createElement("div", { className: 'gs-section' },
         React.createElement("h3", { className: 'gs-section-header' }, "Reportar Problemas"),
         React.createElement("div", null,
-            "Para reportar bugs ou solicitar novas funcionalidades no CVP AgentHub, utilize o sistema interno de chamados da CVP ou contate a equipe de desenvolvimento."));
+            "Para reportar bugs ou solicitar novas funcionalidades no CVP Agent Studio, utilize o sistema interno de chamados da CVP ou contate a equipe de desenvolvimento."));
 }
 exports.renderTickets = renderTickets;
 function renderSourceCode(windowService) {
     return React.createElement("div", { className: 'gs-section' },
         React.createElement("h3", { className: 'gs-section-header' }, "Plataforma"),
         React.createElement("div", null,
-            "O CVP AgentHub \u00e9 constru\u00eddo sobre o framework CVP Agentic Workspace, uma plataforma open source para cria\u00e7\u00e3o de workspaces ag\u00eanticos."));
+            "O CVP Agent Studio \u00e9 constru\u00eddo sobre o framework CVP Agentic Workspace, uma plataforma open source para cria\u00e7\u00e3o de workspaces ag\u00eanticos."));
 }
 exports.renderSourceCode = renderSourceCode;
 function renderDocumentation(windowService) {
     return React.createElement("div", { className: 'gs-section' },
         React.createElement("h3", { className: 'gs-section-header' }, "Documenta\u00e7\u00e3o"),
         React.createElement("div", null,
-            "Consulte a documenta\u00e7\u00e3o interna da CVP para aprender a criar agentes, configurar skills e integrar fontes de dados ao CVP AgentHub."));
+            "Consulte a documenta\u00e7\u00e3o interna da CVP para aprender a criar agentes, configurar skills e integrar fontes de dados ao CVP Agent Studio."));
 }
 exports.renderDocumentation = renderDocumentation;
 function renderCollaboration(windowService) {
     return React.createElement("div", { className: 'gs-section' },
         React.createElement("h3", { className: 'gs-section-header' }, "Colabora\u00e7\u00e3o"),
         React.createElement("div", null,
-            "O CVP AgentHub permite que m\u00faltiplas \u00e1reas de neg\u00f3cio colaborem na cria\u00e7\u00e3o e compartilhamento de agentes e skills dentro do ambiente seguro da CVP."));
+            "O CVP Agent Studio permite que m\u00faltiplas \u00e1reas de neg\u00f3cio colaborem na cria\u00e7\u00e3o e compartilhamento de agentes e skills dentro do ambiente seguro da CVP."));
 }
 exports.renderCollaboration = renderCollaboration;
 function renderDownloads() {
     return React.createElement("div", { className: 'gs-section' },
         React.createElement("h3", { className: 'gs-section-header' }, "Atualiza\u00e7\u00f5es"),
         React.createElement("div", { className: 'gs-action-container' },
-            "O CVP AgentHub \u00e9 atualizado pela equipe de tecnologia da CAIXA Vida e Previd\u00eancia. As atualiza\u00e7\u00f5es s\u00e3o distribu\u00eddas atrav\u00e9s dos canais internos de TI."));
+            "O CVP Agent Studio \u00e9 atualizado pela equipe de tecnologia da CAIXA Vida e Previd\u00eancia. As atualiza\u00e7\u00f5es s\u00e3o distribu\u00eddas atrav\u00e9s dos canais internos de TI."));
 }
 exports.renderDownloads = renderDownloads;
 
@@ -469,7 +469,7 @@ var TheiaIDEMenus;
 })(TheiaIDEMenus = exports.TheiaIDEMenus || (exports.TheiaIDEMenus = {}));
 var TheiaIDECommands;
 (function (TheiaIDECommands) {
-    TheiaIDECommands.CATEGORY = 'CVP AgentHub';
+    TheiaIDECommands.CATEGORY = 'CVP Agent Studio';
     TheiaIDECommands.REPORT_ISSUE = {
         id: 'theia-ide:report-issue',
         category: TheiaIDECommands.CATEGORY,

@@ -1,8 +1,8 @@
 {
   "private": true,
   "name": "theia-ide-electron-app",
-  "description": "CVP AgentHub - Plataforma Agêntica CAIXA Vida e Previdência",
-  "productName": "CVP AgentHub",
+  "description": "CVP Agent Studio - Plataforma Agêntica CAIXA Vida e Previdência",
+  "productName": "CVP Agent Studio",
   "version": "1.71.100",
   "main": "scripts/theia-electron-main.js",
   "license": "MIT",
@@ -23,7 +23,7 @@
     "target": "electron",
     "frontend": {
       "config": {
-        "applicationName": "CVP AgentHub",
+        "applicationName": "CVP Agent Studio",
         "reloadOnReconnect": true,
         "preferences": {
           "toolbar.showToolbar": true,
