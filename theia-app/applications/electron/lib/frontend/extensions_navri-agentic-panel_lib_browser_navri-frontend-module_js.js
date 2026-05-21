@@ -379,8 +379,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.NavriApiService = void 0;
 const inversify_1 = __webpack_require__(/*! @theia/core/shared/inversify */ "../../node_modules/@theia/core/shared/inversify/index.js");
-const API_BASE = 'http://localhost:5000';
-const TIMEOUT_MS = 4000;
+const API_BASE = 'http://servicosstdev.caixavidaeprevidencia.intranet';
+const TIMEOUT_MS = 10000;
 let NavriApiService = class NavriApiService {
     constructor() {
         this._apiOnline = false;
@@ -398,6 +398,7 @@ let NavriApiService = class NavriApiService {
         }
         catch (_a) {
             this._apiOnline = false;
+            console.error('[NavriAPI] checkHealth falhou:', _a?.message ?? _a);
         }
         return this._apiOnline;
     }
@@ -669,6 +670,7 @@ const inversify_1 = __webpack_require__(/*! @theia/core/shared/inversify */ "../
 const react_widget_1 = __webpack_require__(/*! @theia/core/lib/browser/widgets/react-widget */ "../../node_modules/@theia/core/lib/browser/widgets/react-widget.js");
 const navri_api_service_1 = __webpack_require__(/*! ./navri-api-service */ "../../../extensions/navri-agentic-panel/lib/browser/navri-api-service.js");
 const browser_1 = __webpack_require__(/*! @theia/core/lib/browser */ "../../node_modules/@theia/core/lib/browser/index.js");
+const command_1 = __webpack_require__(/*! @theia/core/lib/common/command */ "../../node_modules/@theia/core/lib/common/command.js");
 let NavriPanelWidget = NavriPanelWidget_1 = class NavriPanelWidget extends react_widget_1.ReactWidget {
     constructor() {
         super(...arguments);
@@ -739,15 +741,44 @@ let NavriPanelWidget = NavriPanelWidget_1 = class NavriPanelWidget extends react
         this.statusKind = result.accepted ? 'success' : 'info';
         this.update();
     }
-    async handleRunDiscovery() {
-        this.statusMessage = 'Executando discovery de dados...';
+    async handleRunSync() {
+        this.statusMessage = 'Sincronizando com o backend...';
         this.statusKind = 'info';
         this.update();
-        const result = await this.api.runDataDiscovery();
-        this.statusMessage = result.datasets > 0
-            ? `Discovery concluído: ${result.datasets} datasets, ${result.tables} tabelas`
-            : result.message;
-        this.statusKind = result.datasets > 0 ? 'success' : 'info';
+        try {
+            const online = await this.api.checkHealth();
+            if (!online) {
+                this.statusMessage = 'Backend inacessível — sincronização cancelada.';
+                this.statusKind = 'error';
+                this.update();
+                return;
+            }
+            const [agents, mcps] = await Promise.all([this.api.getAgents(), this.api.getMCPs()]);
+            const antesAgentes = this.agents.length;
+            const antesMcps = this.mcps.length;
+            this.agents = agents;
+            this.mcps = mcps;
+            const novosAgentes = agents.length - antesAgentes;
+            const novosMcps = mcps.length - antesMcps;
+            const partes = [`${agents.length} agente(s), ${mcps.length} MCP(s) carregados.`];
+            if (novosAgentes > 0) partes.push(`+${novosAgentes} agente(s) novo(s).`);
+            if (novosMcps > 0) partes.push(`+${novosMcps} MCP(s) novo(s).`);
+            this.statusMessage = partes.join(' ');
+            this.statusKind = 'success';
+            try {
+                const navriRoot = (window.electronTheiaCore && window.electronTheiaCore.navriRoot) || '';
+                const syncScript = navriRoot
+                    ? navriRoot.replace(/\\/g, '/') + '/backend/navri-sync/sync.js'
+                    : 'backend/navri-sync/sync.js';
+                await this.commandService.executeCommand('terminal:new');
+                setTimeout(() => {
+                    this.commandService.executeCommand('workbench.action.terminal.sendSequence', { text: `node "${syncScript}"\r` }).catch(() => {});
+                }, 800);
+            } catch (e) {}
+        } catch (e) {
+            this.statusMessage = `Erro ao sincronizar: ${e?.message ?? e}`;
+            this.statusKind = 'error';
+        }
         this.update();
     }
     handleViewTraces() {
@@ -797,12 +828,13 @@ let NavriPanelWidget = NavriPanelWidget_1 = class NavriPanelWidget extends react
             React.createElement("div", { className: 'navri-actions' },
                 React.createElement("button", { className: 'navri-btn navri-btn-primary', onClick: () => this.handleValidateLicense() }, "Validar Terminal"),
                 React.createElement("button", { className: 'navri-btn', onClick: () => this.handleSendHeartbeat() }, "Enviar Heartbeat"),
-                React.createElement("button", { className: 'navri-btn navri-btn-accent', onClick: () => this.handleRunDiscovery() }, "Executar Discovery"),
+                React.createElement("button", { className: 'navri-btn navri-btn-accent', onClick: () => this.handleRunSync() }, "Realizar Sync"),
+                React.createElement("button", { className: 'navri-btn', onClick: () => { try { window.electronTheiaCore.requestReload(); } catch(e) { window.location.reload(); } } }, "Recarregar Workspace"),
                 React.createElement("button", { className: 'navri-btn', onClick: () => this.handleViewTraces() }, "Ver Traces de Agentes")),
             React.createElement("div", { className: 'navri-footer' },
                 React.createElement("span", { className: `navri-api-dot navri-api-dot-${this.api.apiOnline ? 'online' : 'offline'}` }),
                 this.api.apiOnline ? 'API conectada' : 'API offline',
-                " \u00B7 localhost:5000")));
+                " \u00B7 servicosstdev")));
     }
     renderLicenseBadge() {
         if (!this.license)
@@ -825,6 +857,10 @@ __decorate([
     (0, inversify_1.inject)(browser_1.ApplicationShell),
     __metadata("design:type", Object)
 ], NavriPanelWidget.prototype, "shell", void 0);
+__decorate([
+    (0, inversify_1.inject)(command_1.CommandService),
+    __metadata("design:type", Object)
+], NavriPanelWidget.prototype, "commandService", void 0);
 __decorate([
     (0, inversify_1.postConstruct)(),
     __metadata("design:type", Function),

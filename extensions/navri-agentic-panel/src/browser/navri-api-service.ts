@@ -4,7 +4,7 @@ import {
     LicenseStatus, HeartbeatResult, DiscoveryResult
 } from '../common/navri-types';
 
-const API_BASE = 'http://localhost:5000';
+const API_BASE = 'http://servicosstdev.caixavidaeprevidencia.intranet';
 const TIMEOUT_MS = 4000;
 
 @injectable()
@@ -24,8 +24,9 @@ export class NavriApiService {
             const response = await fetch(`${API_BASE}/api/mcps/ativos`, { signal: controller.signal });
             clearTimeout(timer);
             this._apiOnline = response.ok;
-        } catch {
+        } catch (e: any) {
             this._apiOnline = false;
+            console.error('[NavriAPI] checkHealth falhou:', e?.message ?? e);
         }
         return this._apiOnline;
     }

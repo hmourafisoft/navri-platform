@@ -63,3 +63,6 @@ theia-app/applications/electron/data/user-data/settings.json
 
 # Theia chat sessions — dados de uso local
 theia-app/applications/electron/data/user-data/workspace-metadata/
+
+# MCPs baixados do backend via navri-sync (gerado automaticamente)
+theia-app/applications/electron/data/mcp-cache/

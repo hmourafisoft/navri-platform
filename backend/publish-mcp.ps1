@@ -11,7 +11,7 @@ param(
     [Parameter(Mandatory)][int]    $McpId,
     [Parameter(Mandatory)][string] $Versao,
     [Parameter(Mandatory)][string] $Script,
-    [string] $ApiBaseUrl = "http://localhost:5000"
+    [string] $ApiBaseUrl = "http://servicosstdev.caixavidaeprevidencia.intranet"
 )
 
 $ErrorActionPreference = 'Stop'

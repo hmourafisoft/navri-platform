@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { injectable, inject, postConstruct } from '@theia/core/shared/inversify';
 import { ReactWidget, ApplicationShell, BaseWidget } from '@theia/core/lib/browser';
+import { CommandService } from '@theia/core/lib/common/command';
 import { NavriApiService } from './navri-api-service';
 import { NavriAgent, NavriSkill, NavriMCP, LicenseStatus } from '../common/navri-types';
 
@@ -15,6 +16,9 @@ export class NavriPanelWidget extends ReactWidget {
 
     @inject(ApplicationShell)
     protected readonly shell: ApplicationShell;
+
+    @inject(CommandService)
+    protected readonly commandService: CommandService;
 
     protected agents: NavriAgent[] = [];
     protected skills: NavriSkill[] = [];
@@ -150,15 +154,62 @@ export class NavriPanelWidget extends ReactWidget {
         if (win) { win.document.write(html); win.document.close(); }
     }
 
-    protected async handleRunDiscovery(): Promise<void> {
-        this.statusMessage = 'Executando discovery de dados...';
+    protected async handleRunSync(): Promise<void> {
+        this.statusMessage = 'Sincronizando com o backend...';
         this.statusKind = 'info';
         this.update();
-        const result = await this.api.runDataDiscovery();
-        this.statusMessage = result.datasets > 0
-            ? `Discovery concluído: ${result.datasets} datasets, ${result.tables} tabelas`
-            : result.message;
-        this.statusKind = result.datasets > 0 ? 'success' : 'info';
+
+        try {
+            const online = await this.api.checkHealth();
+            if (!online) {
+                this.statusMessage = 'Backend inacessível — sincronização cancelada.';
+                this.statusKind = 'error';
+                this.update();
+                return;
+            }
+
+            // Recarrega agentes e MCPs do backend
+            const [agents, mcps] = await Promise.all([
+                this.api.getAgents(),
+                this.api.getMCPs(),
+            ]);
+
+            const antesAgentes = this.agents.length;
+            const antesMcps   = this.mcps.length;
+
+            this.agents = agents;
+            this.mcps   = mcps;
+
+            const novosAgentes = agents.length - antesAgentes;
+            const novosMcps    = mcps.length   - antesMcps;
+
+            const partes: string[] = [`${agents.length} agente(s), ${mcps.length} MCP(s) carregados.`];
+            if (novosAgentes > 0) partes.push(`+${novosAgentes} agente(s) novo(s).`);
+            if (novosMcps   > 0) partes.push(`+${novosMcps} MCP(s) novo(s).`);
+
+            this.statusMessage = partes.join(' ');
+            this.statusKind = 'success';
+
+            // Abre terminal com caminho absoluto derivado do preload (window.electronTheiaCore.navriRoot)
+            try {
+                const navriRoot: string = ((window as any).electronTheiaCore?.navriRoot) || '';
+                const syncScript = navriRoot
+                    ? navriRoot.replace(/\\/g, '/') + '/backend/navri-sync/sync.js'
+                    : 'backend/navri-sync/sync.js';
+                await this.commandService.executeCommand('terminal:new');
+                setTimeout(() => {
+                    this.commandService.executeCommand('workbench.action.terminal.sendSequence', {
+                        text: `node "${syncScript}"\r`
+                    }).catch(() => { /* terminal pode não suportar sendSequence */ });
+                }, 800);
+            } catch (e) {
+                // Terminal não disponível — já temos a mensagem de status
+            }
+        } catch (e: any) {
+            this.statusMessage = `Erro ao sincronizar: ${e?.message ?? e}`;
+            this.statusKind = 'error';
+        }
+
         this.update();
     }
 
@@ -222,9 +273,15 @@ export class NavriPanelWidget extends ReactWidget {
                     </button>
                     <button
                         className='navri-btn navri-btn-accent'
-                        onClick={() => this.handleRunDiscovery()}
+                        onClick={() => this.handleRunSync()}
                     >
-                        Executar Discovery
+                        Realizar Sync
+                    </button>
+                    <button
+                        className='navri-btn'
+                        onClick={() => { try { (window as any).electronTheiaCore.requestReload(); } catch(e) { window.location.reload(); } }}
+                    >
+                        Recarregar Workspace
                     </button>
                     <button
                         className='navri-btn'
@@ -235,7 +292,7 @@ export class NavriPanelWidget extends ReactWidget {
                 </div>
                 <div className='navri-footer'>
                     <span className={`navri-api-dot navri-api-dot-${this.api.apiOnline ? 'online' : 'offline'}`} />
-                    {this.api.apiOnline ? 'API conectada' : 'API offline'} · localhost:5080
+                    {this.api.apiOnline ? 'API conectada' : 'API offline'} · servicosstdev
                 </div>
             </div>
         );

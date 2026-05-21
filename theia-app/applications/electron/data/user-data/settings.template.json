@@ -1,5 +1,5 @@
 {
-  "ai.mcp.apiBaseUrl": "http://localhost:5000",
+  "ai.mcp.apiBaseUrl": "http://servicosstdev.caixavidaeprevidencia.intranet",
   "ai-features.AiEnable.enableAI": true,
   "ai-features.anthropicCustom.customAnthropicModels": [
     {
@@ -60,6 +60,13 @@
       "command": "node",
       "args": [
         "<CAMINHO_ABSOLUTO>/backend/mcp-permanencia/server.js"
+      ],
+      "autostart": true
+    },
+    "cvp-pdf-reader": {
+      "command": "node",
+      "args": [
+        "<CAMINHO_ABSOLUTO>/backend/mcp-pdf-reader/server.js"
       ],
       "autostart": true
     }
