@@ -851,3 +851,74 @@
     border-radius: 4px;
     line-height: 1.4;
 }
+
+/* ─── MCP Inspector Icon ─────────────────────────────────────────────────── */
+.navri-mcp-icon::before {
+    content: '◫';
+    font-size: 15px;
+    font-style: normal;
+}
+
+/* ─── MCP Inspector Panel ────────────────────────────────────────────────── */
+.navri-mcp-container { height: 100%; overflow: hidden; }
+.navri-mcp-panel {
+    display: flex; flex-direction: column; height: 100%;
+    background: var(--theia-sideBar-background, #1e1e1e);
+    color: var(--theia-foreground, #cccccc);
+    font-size: 12px; font-family: var(--theia-font-family, 'Segoe UI', sans-serif);
+    overflow: hidden;
+}
+.navri-mcp-header {
+    display: flex; align-items: center; padding: 12px 12px 10px;
+    border-bottom: 1px solid var(--theia-panel-border, #333);
+    background: linear-gradient(135deg, #0f1923 0%, #1a2332 100%);
+    gap: 8px; flex-shrink: 0;
+}
+.navri-mcp-logo-mark { font-size: 22px; color: #4fc3f7; line-height: 1; }
+.navri-mcp-title { font-size: 13px; font-weight: 700; color: #e8f4fd; }
+.navri-mcp-subtitle { font-size: 9px; color: #78909c; letter-spacing: 0.8px; text-transform: uppercase; }
+.navri-mcp-count-badge {
+    font-size: 10px; padding: 2px 7px; border-radius: 10px; font-weight: 600;
+    background: rgba(79,195,247,0.15); color: #4fc3f7;
+}
+.navri-mcp-list-panel { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+.navri-mcp-empty {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 8px; padding: 32px 16px;
+    text-align: center; color: #546e7a; font-size: 12px;
+}
+.navri-mcpcard {
+    background: var(--theia-editor-background, #252526);
+    border: 1px solid var(--theia-panel-border, #333);
+    border-left: 3px solid #26c6da;
+    border-radius: 6px; padding: 10px 12px; transition: border-color 0.15s;
+}
+.navri-mcpcard:hover { border-color: #26c6da; }
+.navri-mcpcard-header { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; }
+.navri-mcp-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.navri-mcp-dot-active { background: #66bb6a; box-shadow: 0 0 4px #66bb6a66; }
+.navri-mcpcard-name { flex: 1; font-size: 13px; font-weight: 600; color: #e0e0e0; }
+.navri-mcp-auto-badge {
+    font-size: 9px; padding: 2px 5px; border-radius: 3px;
+    background: rgba(38,198,218,0.15); color: #26c6da;
+    text-transform: uppercase; letter-spacing: 0.5px;
+}
+.navri-mcpcard-cmd {
+    font-size: 11px; color: #78909c;
+    font-family: 'Consolas', 'Courier New', monospace;
+    margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.navri-mcpcard-cmd-kw { color: #4fc3f7; font-weight: 600; }
+.navri-mcpcard-arg { color: #a5d6a7; }
+.navri-mcpcard-path {
+    font-size: 10px; color: #546e7a; margin-bottom: 8px;
+    font-family: 'Consolas', monospace;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.navri-mcpcard-actions { display: flex; gap: 6px; }
+.navri-mcp-btn {
+    padding: 3px 8px; border: 1px solid #444; border-radius: 3px;
+    background: transparent; color: #90a4ae; font-size: 11px; cursor: pointer;
+}
+.navri-mcp-btn:hover { border-color: #26c6da; color: #26c6da; }
+.navri-mcp-btn-code:hover { border-color: #4fc3f7; color: #4fc3f7; }

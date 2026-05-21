@@ -22,6 +22,7 @@ theia-app/applications/electron/src-gen/
 !theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-chat_lib_common_index_js.js
 !theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-core_lib_browser_ai-core-frontend-module_js.js
 !theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-chat-ui_lib_browser_chat-input-widget_js.js
+!theia-app/applications/electron/lib/frontend/vendors-node_modules_theia_ai-mcp_lib_browser_mcp-frontend-module_js.js
 
 # Theia plugins (downloaded, not source)
 **/plugins
@@ -55,3 +56,10 @@ navri.config.local.json
 
 # Claude Code local config
 .claude/
+
+# Theia user settings — contém chaves de API e configurações locais (NÃO versionar)
+# Copie settings.template.json para este caminho e preencha antes de iniciar
+theia-app/applications/electron/data/user-data/settings.json
+
+# Theia chat sessions — dados de uso local
+theia-app/applications/electron/data/user-data/workspace-metadata/

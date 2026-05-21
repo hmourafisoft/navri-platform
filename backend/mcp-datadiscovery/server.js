@@ -161,29 +161,40 @@ server.registerTool(
 server.registerTool(
   'explore_tables',
   {
-    description: 'Lista tabelas e views de um banco/schema em um servidor CVP. Pode filtrar por palavra-chave no nome.',
+    description: 'Lista tabelas e views de um banco/schema em um servidor CVP. Pode filtrar por palavra-chave no nome. Use limit e offset para paginar em bancos grandes.',
     inputSchema: {
       server_id: z.string().describe('ID do servidor'),
       database:  z.string().describe('Nome do banco de dados'),
       schema:    z.string().optional().describe('Schema (padrão: dbo)'),
       keyword:   z.string().optional().describe('Filtro opcional por palavra-chave no nome do objeto'),
       type:      z.enum(['TABLE', 'VIEW', 'ALL']).optional().describe('Tipo de objeto: TABLE, VIEW ou ALL (padrão: ALL)'),
+      limit:     z.number().optional().describe('Máximo de objetos a retornar (padrão: 100). Use para paginar bancos grandes.'),
+      offset:    z.number().optional().describe('Pular os primeiros N objetos (padrão: 0). Use com limit para paginar.'),
     },
   },
-  async ({ server_id, database, schema, keyword, type }) => {
+  async ({ server_id, database, schema, keyword, type, limit, offset }) => {
     const srv = resolveServer(server_id);
     if (!srv) return { content: [{ type: 'text', text: `Servidor '${server_id}' não encontrado.` }], isError: true };
 
     const s = schema || 'dbo';
     const objectType = type || 'ALL';
+    const pageSize = Math.min(limit ?? 100, 200);
+    const pageOffset = offset ?? 0;
     const kwFilter = keyword ? `AND TABLE_NAME LIKE '%${keyword.replace(/'/g, "''")}%'` : '';
     const typeFilter = objectType === 'ALL' ? '' :
                        objectType === 'TABLE' ? `AND TABLE_TYPE = 'BASE TABLE'` :
                        `AND TABLE_TYPE = 'VIEW'`;
 
-    const sql = `SELECT TABLE_SCHEMA, TABLE_NAME, TABLE_TYPE FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = '${s}' ${typeFilter} ${kwFilter} ORDER BY TABLE_TYPE, TABLE_NAME`;
+    const countSql = `SELECT COUNT(*) AS total FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = '${s}' ${typeFilter} ${kwFilter}`;
+    const countResult = runSql(countSql, srv.host, srv.port, database);
+    const total = countResult.success ? JSON.parse(countResult.data)[0]?.total ?? '?' : '?';
+
+    const sql = `SELECT TABLE_SCHEMA, TABLE_NAME, TABLE_TYPE FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = '${s}' ${typeFilter} ${kwFilter} ORDER BY TABLE_TYPE, TABLE_NAME OFFSET ${pageOffset} ROWS FETCH NEXT ${pageSize} ROWS ONLY`;
     const result = runSql(sql, srv.host, srv.port, database);
-    if (result.success) return { content: [{ type: 'text', text: result.data || '[]' }] };
+    if (result.success) {
+      const header = `// Total: ${total} objetos | Exibindo: ${pageOffset + 1}–${pageOffset + pageSize} | Para próxima página use offset: ${pageOffset + pageSize}\n`;
+      return { content: [{ type: 'text', text: header + (result.data || '[]') }] };
+    }
     return { content: [{ type: 'text', text: formatError(server_id, result.error) }], isError: true };
   }
 );
@@ -318,6 +329,135 @@ server.registerTool(
     const result = runSql(sql, srv.host, srv.port, database);
     if (result.success) return { content: [{ type: 'text', text: result.data || '[]' }] };
     return { content: [{ type: 'text', text: formatError(server_id, result.error) }], isError: true };
+  }
+);
+
+// Tool: discover_relationships
+server.registerTool(
+  'discover_relationships',
+  {
+    description: `Analisa semanticamente as colunas de todas as tabelas de um banco e descobre prováveis relacionamentos entre elas — mesmo sem chaves estrangeiras.
+Funciona em 2 passos internos:
+  1. Busca todas as colunas de todas as tabelas (INFORMATION_SCHEMA.COLUMNS)
+  2. Agrupa por nome de coluna e calcula score de relacionamento por similaridade de nome, tipo e padrão semântico
+Retorna uma lista de grupos de tabelas relacionadas com score de confiança.
+Use min_score para filtrar (0.0 a 1.0 — padrão 0.5). Use schema para restringir o escopo.`,
+    inputSchema: {
+      server_id:  z.string().describe('ID do servidor'),
+      database:   z.string().describe('Nome do banco de dados'),
+      schema:     z.string().optional().describe('Schema (padrão: dbo)'),
+      min_score:  z.number().optional().describe('Score mínimo de confiança 0.0–1.0 (padrão: 0.5)'),
+      keyword:    z.string().optional().describe('Filtrar apenas tabelas cujo nome contenha esta palavra-chave'),
+      max_groups: z.number().optional().describe('Máximo de grupos a retornar (padrão: 50)'),
+    },
+  },
+  async ({ server_id, database, schema, min_score, keyword, max_groups }) => {
+    const srv = resolveServer(server_id);
+    if (!srv) return { content: [{ type: 'text', text: `Servidor '${server_id}' não encontrado.` }], isError: true };
+
+    const s = schema || 'dbo';
+    const minScore = min_score ?? 0.5;
+    const maxGroups = max_groups ?? 50;
+    const kwFilter = keyword ? `AND t.TABLE_NAME LIKE '%${keyword.replace(/'/g, "''")}%'` : '';
+
+    // Passo 1: buscar todas as colunas do banco
+    const colSql = `
+      SELECT
+        c.TABLE_NAME,
+        c.COLUMN_NAME,
+        c.DATA_TYPE,
+        c.IS_NULLABLE,
+        c.CHARACTER_MAXIMUM_LENGTH,
+        c.NUMERIC_PRECISION
+      FROM INFORMATION_SCHEMA.COLUMNS c
+      INNER JOIN INFORMATION_SCHEMA.TABLES t
+        ON t.TABLE_NAME = c.TABLE_NAME AND t.TABLE_SCHEMA = c.TABLE_SCHEMA
+      WHERE c.TABLE_SCHEMA = '${s}'
+        AND t.TABLE_TYPE = 'BASE TABLE'
+        ${kwFilter}
+      ORDER BY c.TABLE_NAME, c.ORDINAL_POSITION
+    `;
+    const colResult = runSql(colSql, srv.host, srv.port, database);
+    if (!colResult.success) return { content: [{ type: 'text', text: colResult.error }], isError: true };
+
+    let columns;
+    try { columns = JSON.parse(colResult.data); } catch(e) { return { content: [{ type: 'text', text: 'Erro ao parsear colunas: ' + e.message }], isError: true }; }
+
+    if (!columns || columns.length === 0) return { content: [{ type: 'text', text: 'Nenhuma coluna encontrada.' }] };
+
+    // Passo 2: agrupar por nome de coluna normalizado e calcular score
+    const SEMANTIC_PATTERNS = [
+      /^(id|cod|codigo|code|key|chave)(_|$)/i,
+      /(_id|_cod|_codigo|_code|_key|_chave)$/i,
+      /^(cpf|cnpj|rg|matricula|protocolo|numero|num|nr|no)(_|$)/i,
+      /(_cpf|_cnpj|_rg|_matricula|_protocolo|_numero|_num|_nr)$/i,
+      /^(dt|data|date|dta)(_|$)/i,
+      /(_dt|_data|_date|_dta)$/i,
+      /^(cd|ds|nm|vl|qt|fl|tp|sg)(_|$)/i,
+    ];
+
+    const normalize = (name) => name.toLowerCase().replace(/[\s_-]+/g, '_');
+
+    // Mapa: coluna_normalizada -> [{ table, column, data_type }]
+    const colMap = {};
+    for (const row of columns) {
+      const normCol = normalize(row.COLUMN_NAME);
+      if (!colMap[normCol]) colMap[normCol] = [];
+      colMap[normCol].push({ table: row.TABLE_NAME, column: row.COLUMN_NAME, type: row.DATA_TYPE });
+    }
+
+    // Calcular score por coluna compartilhada
+    const relationships = [];
+    for (const [normCol, entries] of Object.entries(colMap)) {
+      if (entries.length < 2) continue; // coluna aparece em só 1 tabela — sem relacionamento
+
+      const tables = [...new Set(entries.map(e => e.table))];
+      if (tables.length < 2) continue;
+
+      // Score base: quantas tabelas compartilham esta coluna
+      let score = Math.min(0.3 + (tables.length - 2) * 0.05, 0.5);
+
+      // Bônus: padrão semântico de chave/identificador
+      if (SEMANTIC_PATTERNS.some(p => p.test(normCol))) score += 0.3;
+
+      // Bônus: tipos de dados consistentes entre as tabelas
+      const types = [...new Set(entries.map(e => e.type))];
+      if (types.length === 1) score += 0.2;
+      else if (types.length === 2) score += 0.1;
+
+      // Bônus: nome contém identificadores clássicos
+      if (/id$|^id_|_id_|codigo|_cod_|^cod_/.test(normCol)) score += 0.1;
+
+      score = Math.min(score, 1.0);
+      if (score < minScore) continue;
+
+      relationships.push({
+        coluna_compartilhada: normCol,
+        exemplo_nome_original: entries[0].column,
+        tipos_de_dado: types,
+        score: Math.round(score * 100) / 100,
+        qtd_tabelas: tables.length,
+        tabelas: tables,
+      });
+    }
+
+    // Ordenar por score desc, limitar
+    relationships.sort((a, b) => b.score - a.score || b.qtd_tabelas - a.qtd_tabelas);
+    const top = relationships.slice(0, maxGroups);
+
+    // Montar sumário legível
+    const summary = {
+      banco: database,
+      schema: s,
+      total_tabelas_analisadas: [...new Set(columns.map(c => c.TABLE_NAME))].length,
+      total_colunas_analisadas: columns.length,
+      total_grupos_relacionamento: relationships.length,
+      min_score_aplicado: minScore,
+      grupos_retornados: top.length,
+      relacionamentos: top,
+    };
+
+    return { content: [{ type: 'text', text: JSON.stringify(summary, null, 2) }] };
   }
 );
 

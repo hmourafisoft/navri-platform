@@ -873,6 +873,97 @@ ___CSS_LOADER_EXPORT___.push([module.id, `/* ─── Builder Icon ────
     border-radius: 4px;
     line-height: 1.4;
 }
+
+/* ─── MCP Inspector Icon ─────────────────────────────────────────────────── */
+.navri-mcp-icon::before {
+    content: '◫';
+    font-size: 15px;
+    font-style: normal;
+}
+
+/* ─── MCP Inspector Panel ────────────────────────────────────────────────── */
+.navri-mcp-container { height: 100%; overflow: hidden; }
+.navri-mcp-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--theia-sideBar-background, #1e1e1e);
+    color: var(--theia-foreground, #cccccc);
+    font-size: 12px;
+    font-family: var(--theia-font-family, 'Segoe UI', sans-serif);
+    overflow: hidden;
+}
+.navri-mcp-header {
+    display: flex;
+    align-items: center;
+    padding: 12px 12px 10px;
+    border-bottom: 1px solid var(--theia-panel-border, #333);
+    background: linear-gradient(135deg, #0f1923 0%, #1a2332 100%);
+    gap: 8px;
+    flex-shrink: 0;
+}
+.navri-mcp-logo-mark { font-size: 22px; color: #4fc3f7; line-height: 1; }
+.navri-mcp-title { font-size: 13px; font-weight: 700; color: #e8f4fd; }
+.navri-mcp-subtitle { font-size: 9px; color: #78909c; letter-spacing: 0.8px; text-transform: uppercase; }
+.navri-mcp-count-badge {
+    font-size: 10px; padding: 2px 7px; border-radius: 10px; font-weight: 600;
+    background: rgba(79,195,247,0.15); color: #4fc3f7;
+}
+.navri-mcp-list-panel {
+    flex: 1; overflow-y: auto; padding: 8px;
+    display: flex; flex-direction: column; gap: 8px;
+}
+.navri-mcp-empty {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 8px; padding: 32px 16px;
+    text-align: center; color: #546e7a; font-size: 12px;
+}
+
+/* ─── MCP Card ───────────────────────────────────────────────────────────── */
+.navri-mcpcard {
+    background: var(--theia-editor-background, #252526);
+    border: 1px solid var(--theia-panel-border, #333);
+    border-left: 3px solid #26c6da;
+    border-radius: 6px;
+    padding: 10px 12px;
+    cursor: default;
+    transition: border-color 0.15s;
+}
+.navri-mcpcard:hover { border-color: #26c6da; }
+.navri-mcpcard-header {
+    display: flex; align-items: center; gap: 7px; margin-bottom: 6px;
+}
+.navri-mcp-dot {
+    width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+}
+.navri-mcp-dot-active { background: #66bb6a; box-shadow: 0 0 4px #66bb6a66; }
+.navri-mcpcard-name {
+    flex: 1; font-size: 13px; font-weight: 600; color: #e0e0e0;
+}
+.navri-mcp-auto-badge {
+    font-size: 9px; padding: 2px 5px; border-radius: 3px;
+    background: rgba(38,198,218,0.15); color: #26c6da;
+    text-transform: uppercase; letter-spacing: 0.5px;
+}
+.navri-mcpcard-cmd {
+    font-size: 11px; color: #78909c;
+    font-family: 'Consolas', 'Courier New', monospace;
+    margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.navri-mcpcard-cmd-kw { color: #4fc3f7; font-weight: 600; }
+.navri-mcpcard-arg { color: #a5d6a7; }
+.navri-mcpcard-path {
+    font-size: 10px; color: #546e7a; margin-bottom: 8px;
+    font-family: 'Consolas', monospace;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.navri-mcpcard-actions { display: flex; gap: 6px; }
+.navri-mcp-btn {
+    padding: 3px 8px; border: 1px solid #444; border-radius: 3px;
+    background: transparent; color: #90a4ae; font-size: 11px; cursor: pointer;
+}
+.navri-mcp-btn:hover { border-color: #26c6da; color: #26c6da; }
+.navri-mcp-btn-code:hover { border-color: #4fc3f7; color: #4fc3f7; }
 `, "",{"version":3,"sources":["webpack://./../../../extensions/navri-agent-builder/src/browser/style/navri-agent-builder.css"],"names":[],"mappings":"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","sourcesContent":["/* ─── Builder Icon ─────────────────────────────────────────────────────────── */\n.navri-builder-icon::before {\n    content: '⬡';\n    font-size: 15px;\n    font-style: normal;\n}\n\n/* ─── Root ─────────────────────────────────────────────────────────────────── */\n.navri-builder-container {\n    height: 100%;\n    overflow: hidden;\n}\n\n.navri-builder-panel,\n.navri-form-panel {\n    display: flex;\n    flex-direction: column;\n    height: 100%;\n    background: var(--theia-sideBar-background, #1e1e1e);\n    color: var(--theia-foreground, #cccccc);\n    font-size: 12px;\n    font-family: var(--theia-font-family, 'Segoe UI', sans-serif);\n    overflow: hidden;\n}\n\n/* ─── Builder Header ───────────────────────────────────────────────────────── */\n.navri-builder-header {\n    display: flex;\n    align-items: center;\n    padding: 12px 12px 10px;\n    border-bottom: 1px solid var(--theia-panel-border, #333);\n    background: linear-gradient(135deg, #0f1923 0%, #1a2332 100%);\n    gap: 8px;\n    flex-shrink: 0;\n}\n\n.navri-builder-logo {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    flex: 1;\n}\n\n.navri-builder-logo-mark {\n    font-size: 22px;\n    color: #4fc3f7;\n    line-height: 1;\n}\n\n.navri-builder-title {\n    font-size: 13px;\n    font-weight: 700;\n    color: #e8f4fd;\n}\n\n.navri-builder-subtitle {\n    font-size: 9px;\n    color: #78909c;\n    letter-spacing: 0.8px;\n    text-transform: uppercase;\n}\n\n/* ─── Mode Badge ───────────────────────────────────────────────────────────── */\n.navri-mode-badge {\n    display: flex;\n    align-items: center;\n    gap: 5px;\n    padding: 4px 12px;\n    font-size: 10px;\n    color: #78909c;\n    background: rgba(79, 195, 247, 0.06);\n    border-bottom: 1px solid var(--theia-panel-border, #2a2a2a);\n    flex-shrink: 0;\n}\n\n.navri-mode-dot {\n    width: 5px;\n    height: 5px;\n    border-radius: 50%;\n    background: #4fc3f7;\n    flex-shrink: 0;\n}\n\n/* ─── Search ───────────────────────────────────────────────────────────────── */\n.navri-search-bar {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    padding: 6px 10px;\n    border-bottom: 1px solid var(--theia-panel-border, #2a2a2a);\n    flex-shrink: 0;\n}\n\n.navri-search-icon {\n    color: #666;\n    font-size: 14px;\n}\n\n.navri-search-input {\n    flex: 1;\n    background: transparent;\n    border: none;\n    outline: none;\n    color: var(--theia-foreground, #ccc);\n    font-size: 12px;\n}\n\n.navri-search-input::placeholder {\n    color: #555;\n}\n\n/* ─── Buttons ──────────────────────────────────────────────────────────────── */\n.navri-btn-new {\n    padding: 5px 10px;\n    background: var(--theia-button-background, #0e639c);\n    border: none;\n    border-radius: 3px;\n    color: #fff;\n    font-size: 11px;\n    font-weight: 600;\n    cursor: pointer;\n    white-space: nowrap;\n}\n\n.navri-btn-new:hover {\n    background: var(--theia-button-hoverBackground, #1177bb);\n}\n\n.navri-btn {\n    padding: 6px 12px;\n    border: 1px solid var(--theia-button-secondaryBorder, #555);\n    border-radius: 3px;\n    background: var(--theia-button-secondaryBackground, #3a3a3a);\n    color: var(--theia-button-secondaryForeground, #ccc);\n    font-size: 12px;\n    cursor: pointer;\n}\n\n.navri-btn:hover {\n    background: #484848;\n}\n\n.navri-btn-primary {\n    background: var(--theia-button-background, #0e639c);\n    border-color: var(--theia-button-background, #0e639c);\n    color: #fff;\n}\n\n.navri-btn-primary:hover {\n    background: var(--theia-button-hoverBackground, #1177bb);\n}\n\n.navri-btn-accent {\n    background: rgba(79, 195, 247, 0.15);\n    border-color: rgba(79, 195, 247, 0.5);\n    color: #4fc3f7;\n}\n\n.navri-btn-accent:hover {\n    background: rgba(79, 195, 247, 0.25);\n}\n\n.navri-btn-outline {\n    padding: 5px 10px;\n    background: transparent;\n    border: 1px solid var(--theia-panel-border, #444);\n    border-radius: 3px;\n    color: var(--theia-foreground, #ccc);\n    font-size: 11px;\n    cursor: pointer;\n}\n\n.navri-btn-outline:hover {\n    border-color: #4fc3f7;\n    color: #4fc3f7;\n}\n\n/* ─── Agent List ───────────────────────────────────────────────────────────── */\n.navri-agent-list {\n    flex: 1;\n    overflow-y: auto;\n    padding: 8px;\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n}\n\n/* ─── Agent Card ───────────────────────────────────────────────────────────── */\n.navri-agent-card {\n    background: var(--theia-editor-background, #252526);\n    border: 1px solid var(--theia-panel-border, #333);\n    border-radius: 6px;\n    padding: 10px 12px;\n    cursor: default;\n    transition: border-color 0.15s;\n}\n\n.navri-agent-card:hover {\n    border-color: #4fc3f7;\n}\n\n.navri-card-published { border-left: 3px solid #66bb6a; }\n.navri-card-approved  { border-left: 3px solid #42a5f5; }\n.navri-card-pending_approval { border-left: 3px solid #ffa726; }\n.navri-card-draft     { border-left: 3px solid #616161; }\n\n.navri-card-header {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    margin-bottom: 6px;\n}\n\n.navri-card-domain-icon {\n    font-size: 18px;\n    line-height: 1;\n}\n\n.navri-card-meta {\n    flex: 1;\n    min-width: 0;\n}\n\n.navri-card-name {\n    font-size: 13px;\n    font-weight: 600;\n    color: #e0e0e0;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n\n.navri-card-domain {\n    font-size: 10px;\n    color: #78909c;\n    text-transform: uppercase;\n    letter-spacing: 0.5px;\n}\n\n.navri-card-desc {\n    font-size: 11px;\n    color: #90a4ae;\n    margin-bottom: 8px;\n    line-height: 1.4;\n    display: -webkit-box;\n    -webkit-line-clamp: 2;\n    -webkit-box-orient: vertical;\n    overflow: hidden;\n}\n\n.navri-card-tags {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 4px;\n    margin-bottom: 8px;\n}\n\n.navri-tag {\n    font-size: 10px;\n    padding: 2px 6px;\n    border-radius: 3px;\n}\n\n.navri-tag-skill {\n    background: rgba(66, 165, 245, 0.15);\n    color: #64b5f6;\n}\n\n.navri-tag-data {\n    background: rgba(102, 187, 106, 0.15);\n    color: #81c784;\n}\n\n.navri-tag-more {\n    background: rgba(255,255,255,0.06);\n    color: #78909c;\n}\n\n.navri-card-footer {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n}\n\n.navri-card-updated {\n    font-size: 10px;\n    color: #546e7a;\n}\n\n.navri-card-actions {\n    display: flex;\n    gap: 4px;\n}\n\n.navri-icon-btn {\n    width: 24px;\n    height: 24px;\n    background: transparent;\n    border: 1px solid transparent;\n    border-radius: 3px;\n    color: #78909c;\n    cursor: pointer;\n    font-size: 13px;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.navri-icon-btn:hover {\n    background: rgba(255,255,255,0.06);\n    border-color: #444;\n    color: #ccc;\n}\n\n.navri-icon-btn-danger:hover {\n    background: rgba(244, 67, 54, 0.12);\n    border-color: #e57373;\n    color: #e57373;\n}\n\n/* ─── Status Badges ────────────────────────────────────────────────────────── */\n.navri-status-badge {\n    font-size: 10px;\n    padding: 2px 7px;\n    border-radius: 10px;\n    font-weight: 600;\n    white-space: nowrap;\n}\n\n.status-draft     { background: rgba(97,97,97,0.25); color: #9e9e9e; }\n.status-pending   { background: rgba(255,167,38,0.18); color: #ffa726; }\n.status-approved  { background: rgba(66,165,245,0.18); color: #42a5f5; }\n.status-published { background: rgba(102,187,106,0.18); color: #66bb6a; }\n\n/* ─── Empty State ──────────────────────────────────────────────────────────── */\n.navri-empty-state {\n    flex: 1;\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    justify-content: center;\n    gap: 8px;\n    padding: 32px 16px;\n    text-align: center;\n}\n\n.navri-empty-icon {\n    font-size: 40px;\n    color: #2a3a4a;\n}\n\n.navri-empty-text {\n    font-size: 13px;\n    color: #546e7a;\n    font-weight: 500;\n}\n\n.navri-empty-sub {\n    font-size: 11px;\n    color: #37474f;\n}\n\n/* ─── Form Topbar ──────────────────────────────────────────────────────────── */\n.navri-form-topbar {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    padding: 8px 12px;\n    border-bottom: 1px solid var(--theia-panel-border, #333);\n    background: var(--theia-editor-background, #252526);\n    flex-shrink: 0;\n}\n\n.navri-back-btn {\n    background: transparent;\n    border: none;\n    color: #4fc3f7;\n    font-size: 11px;\n    cursor: pointer;\n    padding: 3px 0;\n    white-space: nowrap;\n}\n\n.navri-back-btn:hover { text-decoration: underline; }\n\n.navri-form-title {\n    flex: 1;\n    font-size: 13px;\n    font-weight: 600;\n    margin: 0;\n    color: #e0e0e0;\n}\n\n/* ─── Tab Navigation ───────────────────────────────────────────────────────── */\n.navri-tab-nav {\n    display: flex;\n    overflow-x: auto;\n    border-bottom: 1px solid var(--theia-panel-border, #333);\n    background: var(--theia-editor-background, #252526);\n    flex-shrink: 0;\n}\n\n.navri-tab-nav::-webkit-scrollbar { height: 2px; }\n.navri-tab-nav::-webkit-scrollbar-thumb { background: #333; }\n\n.navri-tab-btn {\n    padding: 7px 12px;\n    background: transparent;\n    border: none;\n    border-bottom: 2px solid transparent;\n    color: #78909c;\n    font-size: 11px;\n    cursor: pointer;\n    white-space: nowrap;\n    transition: color 0.15s, border-color 0.15s;\n}\n\n.navri-tab-btn:hover { color: #b0bec5; }\n.navri-tab-btn.active {\n    color: #4fc3f7;\n    border-bottom-color: #4fc3f7;\n}\n\n/* ─── Tab Content ──────────────────────────────────────────────────────────── */\n.navri-tab-content {\n    flex: 1;\n    overflow-y: auto;\n}\n\n.navri-tab-pane {\n    padding: 14px 12px;\n}\n\n.navri-tab-section-header {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    font-size: 10px;\n    font-weight: 700;\n    letter-spacing: 0.8px;\n    text-transform: uppercase;\n    color: #78909c;\n    margin-bottom: 10px;\n}\n\n/* ─── Form Elements ────────────────────────────────────────────────────────── */\n.navri-form-group {\n    margin-bottom: 16px;\n}\n\n.navri-label {\n    display: block;\n    font-size: 11px;\n    color: #90a4ae;\n    margin-bottom: 5px;\n    font-weight: 500;\n}\n\n.navri-form-input {\n    width: 100%;\n    background: var(--theia-input-background, #2d2d2d);\n    border: 1px solid var(--theia-input-border, #444);\n    border-radius: 3px;\n    color: var(--theia-input-foreground, #ccc);\n    font-size: 12px;\n    padding: 5px 8px;\n    box-sizing: border-box;\n    outline: none;\n}\n\n.navri-form-input:focus {\n    border-color: var(--theia-focusBorder, #007fd4);\n}\n\n.navri-form-textarea {\n    width: 100%;\n    background: var(--theia-input-background, #2d2d2d);\n    border: 1px solid var(--theia-input-border, #444);\n    border-radius: 3px;\n    color: var(--theia-input-foreground, #ccc);\n    font-size: 12px;\n    padding: 6px 8px;\n    box-sizing: border-box;\n    resize: vertical;\n    outline: none;\n    font-family: inherit;\n    line-height: 1.4;\n}\n\n.navri-form-textarea:focus {\n    border-color: var(--theia-focusBorder, #007fd4);\n}\n\n.navri-form-select {\n    background: var(--theia-input-background, #2d2d2d);\n    border: 1px solid var(--theia-input-border, #444);\n    border-radius: 3px;\n    color: var(--theia-input-foreground, #ccc);\n    font-size: 12px;\n    padding: 5px 8px;\n    outline: none;\n    cursor: pointer;\n}\n\n.navri-form-select:focus {\n    border-color: var(--theia-focusBorder, #007fd4);\n}\n\n.navri-select-grow { flex: 1; min-width: 0; }\n\n.navri-input-short {\n    width: 56px;\n    text-align: center;\n}\n\n.navri-hint {\n    font-size: 10px;\n    color: #546e7a;\n    margin-top: 4px;\n    line-height: 1.4;\n}\n\n/* ─── Domain Grid ──────────────────────────────────────────────────────────── */\n.navri-domain-grid {\n    display: grid;\n    grid-template-columns: repeat(2, 1fr);\n    gap: 6px;\n}\n\n.navri-domain-card {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    padding: 8px 10px;\n    background: var(--theia-editor-background, #252526);\n    border: 1px solid var(--theia-panel-border, #333);\n    border-radius: 4px;\n    cursor: pointer;\n    transition: border-color 0.15s, background 0.15s;\n}\n\n.navri-domain-card:hover {\n    border-color: #4fc3f7;\n    background: rgba(79, 195, 247, 0.05);\n}\n\n.navri-domain-card.selected {\n    border-color: #4fc3f7;\n    background: rgba(79, 195, 247, 0.1);\n}\n\n.navri-domain-icon { font-size: 16px; }\n.navri-domain-name { font-size: 12px; font-weight: 500; }\n\n/* ─── Skill Grid ───────────────────────────────────────────────────────────── */\n.navri-skill-grid {\n    display: grid;\n    grid-template-columns: 1fr;\n    gap: 6px;\n}\n\n.navri-skill-card {\n    position: relative;\n    padding: 10px 12px;\n    background: var(--theia-editor-background, #252526);\n    border: 1px solid var(--theia-panel-border, #333);\n    border-radius: 4px;\n    cursor: pointer;\n    transition: border-color 0.15s;\n}\n\n.navri-skill-card:hover { border-color: #546e7a; }\n.navri-skill-card.selected {\n    border-color: #42a5f5;\n    background: rgba(66,165,245,0.08);\n}\n\n.navri-skill-card-top {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    margin-bottom: 4px;\n}\n\n.navri-skill-name {\n    font-size: 12px;\n    font-weight: 600;\n    color: #e0e0e0;\n    flex: 1;\n}\n\n.navri-skill-type {\n    font-size: 9px;\n    padding: 2px 5px;\n    border-radius: 3px;\n    text-transform: lowercase;\n}\n\n.navri-skill-type-query       { background: rgba(66,165,245,0.2); color: #64b5f6; }\n.navri-skill-type-analysis    { background: rgba(171,71,188,0.2); color: #ce93d8; }\n.navri-skill-type-discovery   { background: rgba(38,198,218,0.2); color: #80deea; }\n.navri-skill-type-report      { background: rgba(255,167,38,0.2); color: #ffcc80; }\n.navri-skill-type-transform   { background: rgba(102,187,106,0.2); color: #a5d6a7; }\n.navri-skill-type-alert       { background: rgba(239,83,80,0.2); color: #ef9a9a; }\n.navri-skill-type-notification{ background: rgba(120,144,156,0.2); color: #b0bec5; }\n\n.navri-skill-desc {\n    font-size: 11px;\n    color: #78909c;\n    line-height: 1.3;\n}\n\n.navri-skill-mcps {\n    font-size: 10px;\n    color: #546e7a;\n    margin-top: 4px;\n}\n\n.navri-skill-check {\n    position: absolute;\n    top: 8px;\n    right: 10px;\n    color: #42a5f5;\n    font-weight: 700;\n    font-size: 13px;\n}\n\n/* ─── Data Products & MCPs ─────────────────────────────────────────────────── */\n.navri-data-list,\n.navri-mcp-list {\n    display: flex;\n    flex-direction: column;\n    gap: 6px;\n}\n\n.navri-data-card,\n.navri-mcp-card {\n    padding: 9px 12px;\n    background: var(--theia-editor-background, #252526);\n    border: 1px solid var(--theia-panel-border, #333);\n    border-radius: 4px;\n    cursor: pointer;\n    transition: border-color 0.15s;\n}\n\n.navri-data-card:hover, .navri-mcp-card:hover { border-color: #546e7a; }\n.navri-data-card.selected { border-color: #66bb6a; background: rgba(102,187,106,0.07); }\n.navri-mcp-card.selected  { border-color: #42a5f5; background: rgba(66,165,245,0.07); }\n\n.navri-data-card-header,\n.navri-mcp-card-header {\n    display: flex;\n    align-items: center;\n    gap: 7px;\n    margin-bottom: 4px;\n}\n\n.navri-data-domain-icon { font-size: 14px; }\n.navri-data-name, .navri-mcp-name {\n    flex: 1;\n    font-size: 12px;\n    font-weight: 600;\n    color: #e0e0e0;\n}\n\n.navri-data-desc, .navri-mcp-desc {\n    font-size: 11px;\n    color: #78909c;\n    line-height: 1.3;\n}\n\n.navri-data-meta {\n    font-size: 10px;\n    color: #546e7a;\n    margin-top: 4px;\n}\n\n.navri-mcp-status-dot {\n    width: 6px;\n    height: 6px;\n    border-radius: 50%;\n    flex-shrink: 0;\n}\n\n.navri-mcp-dot-connected  { background: #66bb6a; }\n.navri-mcp-dot-simulated  { background: #ffa726; }\n.navri-mcp-dot-disconnected { background: #616161; }\n\n.navri-mcp-status-label {\n    font-size: 10px;\n    color: #546e7a;\n}\n\n.navri-check {\n    color: #66bb6a;\n    font-weight: 700;\n    font-size: 13px;\n}\n\n/* ─── Workflow ─────────────────────────────────────────────────────────────── */\n.navri-workflow-header {\n    display: flex;\n    align-items: flex-start;\n    justify-content: space-between;\n    gap: 8px;\n    margin-bottom: 14px;\n}\n\n.navri-rules-list {\n    display: flex;\n    flex-direction: column;\n    gap: 10px;\n}\n\n.navri-rule-card {\n    background: var(--theia-editor-background, #252526);\n    border: 1px solid var(--theia-panel-border, #333);\n    border-radius: 5px;\n    padding: 10px 12px;\n    border-left: 3px solid #4fc3f7;\n}\n\n.navri-rule-header {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    margin-bottom: 10px;\n}\n\n.navri-rule-number {\n    font-size: 10px;\n    font-weight: 700;\n    color: #4fc3f7;\n    letter-spacing: 0.5px;\n    text-transform: uppercase;\n}\n\n.navri-rule-remove {\n    background: transparent;\n    border: none;\n    color: #546e7a;\n    font-size: 16px;\n    cursor: pointer;\n    line-height: 1;\n    padding: 0 2px;\n}\n\n.navri-rule-remove:hover { color: #e57373; }\n\n.navri-rule-row {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    margin-bottom: 8px;\n}\n\n.navri-rule-row:last-child { margin-bottom: 0; }\n\n.navri-rule-keyword {\n    font-size: 11px;\n    font-weight: 700;\n    color: #4fc3f7;\n    width: 38px;\n    flex-shrink: 0;\n}\n\n.navri-rule-unit {\n    font-size: 11px;\n    color: #78909c;\n    white-space: nowrap;\n}\n\n.navri-empty-workflow {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    gap: 8px;\n    padding: 32px 16px;\n    text-align: center;\n    color: #546e7a;\n    font-size: 12px;\n}\n\n.navri-empty-workflow-icon {\n    font-size: 32px;\n    color: #2a3a4a;\n}\n\n/* ─── Review Tab ───────────────────────────────────────────────────────────── */\n.navri-review-header {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    margin-bottom: 16px;\n}\n\n.navri-local-badge {\n    font-size: 9px;\n    padding: 2px 6px;\n    border-radius: 3px;\n    background: rgba(79, 195, 247, 0.12);\n    color: #4fc3f7;\n    text-transform: uppercase;\n    letter-spacing: 0.5px;\n    font-weight: 600;\n}\n\n.navri-review-sections {\n    background: var(--theia-editor-background, #252526);\n    border: 1px solid var(--theia-panel-border, #333);\n    border-radius: 5px;\n    overflow: hidden;\n    margin-bottom: 16px;\n}\n\n.navri-review-row {\n    display: flex;\n    padding: 7px 12px;\n    border-bottom: 1px solid var(--theia-panel-border, #2a2a2a);\n    gap: 12px;\n}\n\n.navri-review-row:last-child { border-bottom: none; }\n\n.navri-review-label {\n    font-size: 11px;\n    color: #78909c;\n    width: 110px;\n    flex-shrink: 0;\n}\n\n.navri-review-value {\n    font-size: 11px;\n    color: #b0bec5;\n    flex: 1;\n}\n\n.navri-review-actions {\n    display: flex;\n    flex-direction: column;\n    gap: 6px;\n    margin-bottom: 14px;\n}\n\n.navri-review-note {\n    font-size: 11px;\n    color: #546e7a;\n    padding: 8px 10px;\n    background: rgba(79, 195, 247, 0.04);\n    border: 1px solid rgba(79, 195, 247, 0.1);\n    border-radius: 4px;\n    line-height: 1.4;\n}\n"],"sourceRoot":""}]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
@@ -940,6 +1031,125 @@ const browser_1 = __webpack_require__(/*! @theia/core/lib/browser */ "../../node
 const navri_agent_builder_widget_1 = __webpack_require__(/*! ./navri-agent-builder-widget */ "../../../extensions/navri-agent-builder/lib/browser/navri-agent-builder-widget.js");
 const navri_agent_builder_contribution_1 = __webpack_require__(/*! ./navri-agent-builder-contribution */ "../../../extensions/navri-agent-builder/lib/browser/navri-agent-builder-contribution.js");
 const navri_agent_builder_service_1 = __webpack_require__(/*! ./navri-agent-builder-service */ "../../../extensions/navri-agent-builder/lib/browser/navri-agent-builder-service.js");
+// ─── NavriMcpPanelWidget & Contribution (inline patch — no DI deps) ───────
+var __dec_mcp = function(d,t,k,c){var n=arguments.length,r=n<3?t:c===null?c=Object.getOwnPropertyDescriptor(t,k):c,e;if(typeof Reflect==="object"&&typeof Reflect.decorate==="function")r=Reflect.decorate(d,t,k,c);else for(var i=d.length-1;i>=0;i--)if(e=d[i])r=(n<3?e(r):n>3?e(t,k,r):e(t,k))||r;return n>3&&r&&Object.defineProperty(t,k,r),r;};
+var react_widget_mcp = (function(){try{return __webpack_require__("../../node_modules/@theia/core/lib/browser/widgets/react-widget.js");}catch(e){return null;}})();
+var React_mcp = (function(){try{return __webpack_require__("../../node_modules/react/index.js");}catch(e){return null;}})();
+
+var NavriMcpPanelWidget = (react_widget_mcp && React_mcp) ? (function(){
+    var W = class NavriMcpPanelWidget extends react_widget_mcp.ReactWidget {
+        mcpInit() {
+            this.id = 'navri-mcp-panel';
+            this.title.label = 'MCP Inspector';
+            this.title.caption = 'CVP MCP Inspector';
+            this.title.closable = true;
+            this.title.iconClass = 'navri-mcp-icon';
+            this.addClass('navri-mcp-container');
+            this.update();
+            // If MCPs not yet available (panel opened before ready), poll until populated
+            var self = this;
+            if (!window.__navriMcpServersConfig) {
+                var attempts = 0;
+                var poll = setInterval(function() {
+                    attempts++;
+                    if (window.__navriMcpServersConfig || attempts > 20) { clearInterval(poll); self.update(); }
+                }, 500);
+            }
+        }
+        getMcps() {
+            try {
+                var v;
+                // Primary: read from global set by McpFrontendApplicationContribution after ready
+                try { if(window.__navriMcpServersConfig && typeof window.__navriMcpServersConfig === 'object') v=window.__navriMcpServersConfig; } catch(e){}
+                // Fallback: try preferenceService directly (may be empty if not yet ready)
+                if (!v || !Object.keys(v).length) { try { if(window.__navriPreferenceService) v=window.__navriPreferenceService.get('ai-features.mcp.mcpServers',{}); } catch(e){} }
+                if (!v || !Object.keys(v).length) { try { var s=window.__navriAISettingsService; if(s&&s.preferenceService) v=s.preferenceService.get('ai-features.mcp.mcpServers',{}); } catch(e){} }
+                if (!v || typeof v !== 'object' || !Object.keys(v).length) return [];
+                return Object.keys(v).map(function(id){ var c=v[id]; return {id:id,command:c.command||'',args:c.args||[],autostart:!!c.autostart}; });
+            } catch(e) { return []; }
+        }
+        getDbg() {
+            var lines=[];
+            try {
+                lines.push('mcpCfg:'+( window.__navriMcpServersConfig ? JSON.stringify(Object.keys(window.__navriMcpServersConfig)) : 'null'));
+                lines.push('ps1:'+( window.__navriPreferenceService ? 'ok' : 'null'));
+                lines.push('ais:'+( window.__navriAISettingsService ? 'ok' : 'null'));
+            } catch(e) {}
+            return lines.join('\n');
+        }
+        getFolder(args) {
+            if (!args || !args[0]) return '';
+            var p=args[0], i=Math.max(p.lastIndexOf('/'),p.lastIndexOf('\\'));
+            return i>0?p.substring(0,i):p;
+        }
+        makeUri(fp) { var n=fp.replace(/\\/g,'/'); return n.startsWith('/')?'file://'+n:'file:///'+n; }
+        openFolder(fp) {
+            // Open folder in OS file manager via Theia Electron preload (contextBridge)
+            try { window.electronTheiaCore.openWithSystemApp(this.makeUri(fp)); return; } catch(e){}
+            try { window.electronTheiaCore.showItemInFolder(fp.replace(/\//g,'\\')); } catch(e2){}
+        }
+        openFile(fp) {
+            // Open file in Theia editor via OpenerService (set from shell.openerService in onStart)
+            try { var os=window.__navriOpenerService; if(os){ os.open(new browser_1.URI(this.makeUri(fp))); return; } } catch(e){}
+            // Fallback: system app (opens Windows dialog)
+            try { window.electronTheiaCore.openWithSystemApp(this.makeUri(fp)); } catch(e2){}
+        }
+        render() {
+            var R=React_mcp, self=this, mcps=this.getMcps(), dbg=this.getDbg();
+            var cards=mcps.map(function(m){
+                var folder=self.getFolder(m.args), sf=m.args[0]||'';
+                return R.createElement('div',{key:m.id,className:'navri-mcpcard'},
+                    R.createElement('div',{className:'navri-mcpcard-header'},
+                        R.createElement('span',{className:'navri-mcp-dot navri-mcp-dot-active'}),
+                        R.createElement('span',{className:'navri-mcpcard-name'},m.id),
+                        m.autostart?R.createElement('span',{className:'navri-mcp-auto-badge'},'autostart'):null
+                    ),
+                    R.createElement('div',{className:'navri-mcpcard-cmd'},
+                        R.createElement('span',{className:'navri-mcpcard-cmd-kw'},m.command+' '),
+                        m.args.map(function(a,i){return R.createElement('span',{key:i,className:'navri-mcpcard-arg'},a);})
+                    ),
+                    folder?R.createElement('div',{className:'navri-mcpcard-path'},folder):null,
+                    R.createElement('div',{className:'navri-mcpcard-actions'},
+                        folder?R.createElement('button',{className:'navri-mcp-btn',onClick:function(){self.openFolder(folder);}},'\u21b3 Pasta'):null,
+                        sf?R.createElement('button',{className:'navri-mcp-btn navri-mcp-btn-code',onClick:function(){self.openFile(sf);}},'\u007b\u007d C\u00f3digo'):null
+                    )
+                );
+            });
+            return R.createElement('div',{className:'navri-mcp-panel'},
+                R.createElement('div',{className:'navri-mcp-header'},
+                    R.createElement('span',{className:'navri-mcp-logo-mark'},'\u27d0'),
+                    R.createElement('div',{style:{flex:1}},
+                        R.createElement('div',{className:'navri-mcp-title'},'MCP Inspector'),
+                        R.createElement('div',{className:'navri-mcp-subtitle'},'CVP AgentHub Platform')
+                    ),
+                    mcps.length>0?R.createElement('span',{className:'navri-mcp-count-badge'},mcps.length+' MCPs'):null
+                ),
+                mcps.length===0
+                    ?R.createElement('div',{className:'navri-mcp-empty'},R.createElement('div',{style:{fontSize:32,color:'#2a3a4a'}},'\u27d0'),R.createElement('div',null,'Nenhum MCP configurado'),R.createElement('pre',{style:{fontSize:9,color:'#999',marginTop:8,textAlign:'left',whiteSpace:'pre-wrap',wordBreak:'break-all'}},dbg))
+                    :R.createElement('div',{className:'navri-mcp-list-panel'},cards)
+            );
+        }
+    };
+    W.ID = 'navri-mcp-panel';
+    W.LABEL = 'MCP Inspector';
+    __dec_mcp([(0,inversify_1.postConstruct)()], W.prototype, "mcpInit", void 0);
+    W = __dec_mcp([(0,inversify_1.injectable)()], W);
+    return W;
+})() : null;
+
+var NavriMcpPanelContribution = (NavriMcpPanelWidget) ? (function(){
+    var C = class NavriMcpPanelContribution extends browser_1.AbstractViewContribution {
+        constructor() { super({widgetId:'navri-mcp-panel',widgetName:'MCP Inspector',defaultWidgetOptions:{area:'left',rank:450},toggleCommandId:'navri.mcpPanel.toggle'}); }
+        onStart() {
+            // Expose shell.openerService globally — shell is injected by AbstractViewContribution
+            try { if(this.shell && this.shell.openerService) window.__navriOpenerService = this.shell.openerService; } catch(e) {}
+        }
+    };
+    C = __dec_mcp([(0,inversify_1.injectable)()], C);
+    return C;
+})() : null;
+// ─────────────────────────────────────────────────────────────────────────────
+
 exports["default"] = new inversify_1.ContainerModule(bind => {
     bind(navri_agent_builder_service_1.NavriAgentBuilderService).toSelf().inSingletonScope();
     (0, browser_1.bindViewContribution)(bind, navri_agent_builder_contribution_1.NavriAgentBuilderContribution);
@@ -949,6 +1159,25 @@ exports["default"] = new inversify_1.ContainerModule(bind => {
         id: navri_agent_builder_widget_1.NavriAgentBuilderWidget.ID,
         createWidget: () => context.container.get(navri_agent_builder_widget_1.NavriAgentBuilderWidget)
     })).inSingletonScope();
+    // Expose CommandService + PreferenceService + OpenerService globally for MCP Inspector
+    bind(browser_1.FrontendApplicationContribution).toDynamicValue(function(context) {
+        return {
+            onStart: async function() {
+                try { window.__navriCommandService = context.container.get(browser_1.CommandService); } catch(e) {}
+                try { window.__navriPreferenceService = context.container.get(browser_1.PreferenceService); } catch(e) {}
+                try { window.__navriOpenerService = context.container.get(browser_1.OpenerService); } catch(e) {}
+            }
+        };
+    }).inSingletonScope();
+    // MCP Inspector (guarded — only registers if widget/contribution loaded correctly)
+    if (NavriMcpPanelWidget && NavriMcpPanelContribution) {
+        try {
+            (0, browser_1.bindViewContribution)(bind, NavriMcpPanelContribution);
+            bind(browser_1.FrontendApplicationContribution).toService(NavriMcpPanelContribution);
+            bind(NavriMcpPanelWidget).toSelf();
+            bind(browser_1.WidgetFactory).toDynamicValue(function(context){ return {id:'navri-mcp-panel',createWidget:function(){return context.container.get(NavriMcpPanelWidget);}};}).inSingletonScope();
+        } catch(e) { console.warn('[navri-mcp] panel registration failed:', e); }
+    }
 });
 
 

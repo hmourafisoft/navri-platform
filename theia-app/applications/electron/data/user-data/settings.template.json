@@ -1,0 +1,133 @@
+{
+  "ai.mcp.apiBaseUrl": "http://localhost:5000",
+  "ai-features.AiEnable.enableAI": true,
+  "ai-features.anthropicCustom.customAnthropicModels": [
+    {
+      "id": "azure-claude-opus-4-6",
+      "model": "claude-opus-4-6",
+      "url": "https://<SEU_RECURSO>.services.ai.azure.com/anthropic",
+      "apiKey": "<SUA_CHAVE_API_AZURE>",
+      "useCaching": false,
+      "reasoningApi": null
+    },
+    {
+      "id": "azure-claude-sonnet-4-6",
+      "model": "claude-sonnet-4-6",
+      "url": "https://<SEU_RECURSO>.services.ai.azure.com/anthropic",
+      "apiKey": "<SUA_CHAVE_API_AZURE>",
+      "useCaching": false,
+      "reasoningApi": null
+    },
+    {
+      "id": "azure-claude-haiku-4-5",
+      "model": "claude-haiku-4-5",
+      "url": "https://<SEU_RECURSO>.services.ai.azure.com/anthropic",
+      "apiKey": "<SUA_CHAVE_API_AZURE>",
+      "useCaching": false,
+      "reasoningApi": null
+    }
+  ],
+  "ai-features.languageModelAliases": {
+    "default/code": {
+      "selectedModel": "azure-claude-sonnet-4-6"
+    },
+    "default/universal": {
+      "selectedModel": "azure-claude-sonnet-4-6"
+    },
+    "default/code-completion": {
+      "selectedModel": "azure-claude-haiku-4-5"
+    },
+    "default/summarize": {
+      "selectedModel": "azure-claude-haiku-4-5"
+    }
+  },
+  "ai-features.mcp.mcpServers": {
+    "sentinela-sqlserver": {
+      "command": "node",
+      "args": [
+        "<CAMINHO_ABSOLUTO>/backend/mcp-sqlserver-sentinela/server.js"
+      ],
+      "autostart": true
+    },
+    "cvp-datadiscovery": {
+      "command": "node",
+      "args": [
+        "<CAMINHO_ABSOLUTO>/backend/mcp-datadiscovery/server.js"
+      ],
+      "autostart": true
+    },
+    "cvp-permanencia": {
+      "command": "node",
+      "args": [
+        "<CAMINHO_ABSOLUTO>/backend/mcp-permanencia/server.js"
+      ],
+      "autostart": true
+    }
+  },
+  "ai-features.chat.defaultChatAgent": "CVPOrchestrator",
+  "ai-features.agentSettings": {
+    "CVPOrchestrator": {
+      "genericCapabilitySelections": {
+        "agentDelegation": [
+          "VendasAgent",
+          "Sentinela",
+          "DataDiscovery",
+          "PermanenciaAgent"
+        ],
+        "mcpFunctions": [],
+        "functions": [],
+        "promptFragments": []
+      }
+    },
+    "VendasAgent": {
+      "genericCapabilitySelections": {
+        "mcpFunctions": [
+          "mcp_sentinela-sqlserver_query_sql",
+          "mcp_sentinela-sqlserver_list_tables",
+          "mcp_sentinela-sqlserver_list_columns",
+          "mcp_sentinela-sqlserver_search_tables"
+        ]
+      }
+    },
+    "Sentinela": {
+      "genericCapabilitySelections": {
+        "mcpFunctions": [
+          "mcp_sentinela-sqlserver_query_sql",
+          "mcp_sentinela-sqlserver_execute_sql",
+          "mcp_sentinela-sqlserver_list_tables",
+          "mcp_sentinela-sqlserver_list_columns",
+          "mcp_sentinela-sqlserver_list_databases",
+          "mcp_sentinela-sqlserver_search_tables"
+        ]
+      }
+    },
+    "DataDiscovery": {
+      "genericCapabilitySelections": {
+        "mcpFunctions": [
+          "mcp_cvp-datadiscovery_list_servers",
+          "mcp_cvp-datadiscovery_explore_databases",
+          "mcp_cvp-datadiscovery_explore_schemas",
+          "mcp_cvp-datadiscovery_explore_tables",
+          "mcp_cvp-datadiscovery_explore_columns",
+          "mcp_cvp-datadiscovery_search_objects",
+          "mcp_cvp-datadiscovery_sample_data",
+          "mcp_cvp-datadiscovery_get_object_definition",
+          "mcp_cvp-datadiscovery_query_sql",
+          "mcp_cvp-datadiscovery_discover_relationships"
+        ]
+      }
+    },
+    "PermanenciaAgent": {
+      "genericCapabilitySelections": {
+        "mcpFunctions": [
+          "mcp_cvp-permanencia_kpis_permanencia",
+          "mcp_cvp-permanencia_piramide_permanencia",
+          "mcp_cvp-permanencia_cohort_permanencia",
+          "mcp_cvp-permanencia_cancelamentos_diarios",
+          "mcp_cvp-permanencia_impacto_faturamento_ano"
+        ]
+      }
+    }
+  },
+  "workbench.colorTheme": "dark"
+}
