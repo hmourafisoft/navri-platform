@@ -111,13 +111,23 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
-var __importStar = (this && this.__importStar) || function (mod) {
-    if (mod && mod.__esModule) return mod;
-    var result = {};
-    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
-    __setModuleDefault(result, mod);
-    return result;
-};
+var __importStar = (this && this.__importStar) || (function () {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function (o) {
+            var ar = [];
+            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function (mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        __setModuleDefault(result, mod);
+        return result;
+    };
+})();
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.IconContribution = void 0;
 const os = __importStar(__webpack_require__(/*! os */ "os"));
@@ -140,10 +150,10 @@ let IconContribution = class IconContribution {
         }
     }
 };
-IconContribution = __decorate([
+exports.IconContribution = IconContribution;
+exports.IconContribution = IconContribution = __decorate([
     (0, inversify_1.injectable)()
 ], IconContribution);
-exports.IconContribution = IconContribution;
 
 
 /***/ },
@@ -276,7 +286,7 @@ let TheiaUpdaterImpl = class TheiaUpdaterImpl {
     constructor() {
         this.clients = [];
         this.settings = {
-            checkForUpdates: false, // CVP: auto-update desabilitado — plataforma corporativa gerenciada
+            checkForUpdates: true,
             checkInterval: 60,
             channel: 'stable'
         };
@@ -338,7 +348,17 @@ let TheiaUpdaterImpl = class TheiaUpdaterImpl {
         autoUpdater.logger.info('Downloading update');
         this.cancellationToken = new builder_util_runtime_1.CancellationToken();
         autoUpdater.downloadUpdate(this.cancellationToken);
-        // CVP: phone-home removido — sem telemetria externa
+        // record download stat, ignore errors
+        fs.mkdtemp(path.join(os.tmpdir(), 'updater-'))
+            .then(tmpDir => {
+            const file = fs.createWriteStream(path.join(tmpDir, 'update'));
+            http.get('https://www.eclipse.org/downloads/download.php?file=/theia/update&r=1', response => {
+                response.pipe(file);
+                file.on('finish', () => {
+                    file.close();
+                });
+            });
+        });
     }
     onStart(application) {
     }
@@ -491,7 +511,7 @@ process.env.LC_NUMERIC = 'C';
     const { app } = __webpack_require__(/*! electron */ "electron");
 
     const config = {
-    "applicationName": "CVP AgentHub",
+    "applicationName": "CVP Agent Studio",
     "defaultTheme": {
         "light": "light",
         "dark": "dark"
@@ -512,7 +532,8 @@ process.env.LC_NUMERIC = 'C';
     "reloadOnReconnect": true,
     "uriScheme": "theia",
     "preferences": {
-        "toolbar.showToolbar": true
+        "toolbar.showToolbar": true,
+        "updates.checkForUpdates": false
     }
 };
     const isSingleInstance = true;

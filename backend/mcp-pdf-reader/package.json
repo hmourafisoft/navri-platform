@@ -1,0 +1,9 @@
+{
+  "name": "mcp-pdf-reader",
+  "version": "1.0.0",
+  "description": "MCP Server — Leitura e extração de texto de arquivos PDF",
+  "main": "server.js",
+  "dependencies": {
+    "pdf-parse": "^1.1.1"
+  }
+}

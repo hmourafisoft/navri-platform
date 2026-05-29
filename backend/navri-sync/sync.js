@@ -196,32 +196,54 @@ async function syncAgentes(capabilities) {
   const existingIds = new Set(existingAgents.map(a => a.id));
 
   let adicionados = 0;
+  let atualizados = 0;
   for (const ag of agentes) {
-    const id     = ag.codAge ?? ag.CodAge;
-    const prompt = ag.txtPromptAge ?? ag.TxtPromptAge;
+    const id      = ag.codAge    ?? ag.CodAge;
+    const prompt  = ag.txtPromptAge ?? ag.TxtPromptAge;
+    const versao  = ag.nomVersaoAge ?? ag.NomVersaoAge ?? '';
 
-    if (!id || existingIds.has(id) || !prompt) continue;
+    if (!id || !prompt) continue;
 
-    existingAgents.push({
-      id,
-      name:        ag.nomAge    ?? ag.NomAge    ?? id,
-      description: ag.desAge    ?? ag.DesAge    ?? '',
-      defaultLLM:  ag.codModeloAge ?? ag.CodModeloAge ?? 'default/universal',
-      showInChat:  true,
-      prompt,
-    });
-    existingIds.add(id);
-    adicionados++;
-    console.log(`  ✓  Agente ${id} adicionado ao customAgents.yml`);
+    if (existingIds.has(id)) {
+      // Agente existente: atualiza prompt e metadados se versão mudou
+      const idx = existingAgents.findIndex(a => a.id === id);
+      if (idx !== -1 && versao && existingAgents[idx]._version !== versao) {
+        existingAgents[idx] = {
+          ...existingAgents[idx],
+          name:        ag.nomAge    ?? ag.NomAge    ?? id,
+          description: ag.desAge    ?? ag.DesAge    ?? existingAgents[idx].description ?? '',
+          defaultLLM:  ag.codModeloAge ?? ag.CodModeloAge ?? existingAgents[idx].defaultLLM ?? 'default/universal',
+          prompt,
+          _version: versao,
+        };
+        atualizados++;
+        console.log(`  ↑  Agente ${id} atualizado → v${versao}`);
+      }
+    } else {
+      existingAgents.push({
+        id,
+        name:        ag.nomAge    ?? ag.NomAge    ?? id,
+        description: ag.desAge    ?? ag.DesAge    ?? '',
+        defaultLLM:  ag.codModeloAge ?? ag.CodModeloAge ?? 'default/universal',
+        showInChat:  true,
+        prompt,
+        ...(versao ? { _version: versao } : {}),
+      });
+      existingIds.add(id);
+      adicionados++;
+      console.log(`  ✓  Agente ${id} adicionado ao customAgents.yml`);
+    }
   }
 
-  if (adicionados > 0) {
-    // Preserva formatação: dump com bloco literal para os prompts
+  if (adicionados > 0 || atualizados > 0) {
     const yml = yaml.dump(existingAgents, { lineWidth: -1, noRefs: true });
     fs.writeFileSync(AGENTS_YML, yml, 'utf8');
   }
 
-  console.log(`  ${adicionados > 0 ? adicionados + ' novo(s) agente(s) adicionado(s)' : 'Nenhum agente novo'}`);
+  const resumo = [];
+  if (adicionados > 0) resumo.push(`${adicionados} novo(s)`);
+  if (atualizados > 0) resumo.push(`${atualizados} atualizado(s)`);
+  console.log(`  ${resumo.length > 0 ? resumo.join(', ') + ' agente(s)' : 'Nenhuma alteração em agentes'}`);
   return agentes;
 }
 
@@ -294,11 +316,32 @@ async function main() {
     const novoAgentSettings = buildAgentSettings(agentes, capabilities);
     const existingAgentSettings = settings['ai-features.agentSettings'] || {};
 
-    // Merge: existentes + novos do backend (não sobrescreve configuração manual)
+    // Merge: para agentes do backend, atualiza mcpFunctions (adiciona novas, não remove existentes)
+    // Preserva configurações manuais (agentDelegation, functions, promptFragments)
     for (const [id, cfg] of Object.entries(novoAgentSettings)) {
       if (!existingAgentSettings[id]) {
+        // Agente novo: adiciona completo
         existingAgentSettings[id] = cfg;
         console.log(`  ✓  agentSettings[${id}] configurado (${cfg.genericCapabilitySelections.mcpFunctions.length} tools)`);
+      } else {
+        // Agente existente: merge de mcpFunctions (adiciona novas sem remover manuais)
+        const existing = existingAgentSettings[id].genericCapabilitySelections || {};
+        const existingFns = new Set(existing.mcpFunctions || []);
+        const newFns = cfg.genericCapabilitySelections.mcpFunctions || [];
+        let added = 0;
+        for (const fn of newFns) {
+          if (!existingFns.has(fn)) {
+            existingFns.add(fn);
+            added++;
+          }
+        }
+        existingAgentSettings[id].genericCapabilitySelections = {
+          ...existing,
+          mcpFunctions: Array.from(existingFns),
+        };
+        if (added > 0) {
+          console.log(`  ↑  agentSettings[${id}] atualizado (+${added} tools)`);
+        }
       }
     }
     settings['ai-features.agentSettings'] = existingAgentSettings;

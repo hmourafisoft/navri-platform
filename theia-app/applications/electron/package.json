@@ -132,7 +132,8 @@
     "theia-ide-product-ext": "1.71.100",
     "theia-ide-updater-ext": "1.71.100",
     "navri-agentic-panel": "0.1.0",
-    "navri-agent-builder": "0.1.0"
+    "navri-agent-builder": "0.1.0",
+    "navri-dashboard-studio": "0.1.0"
   },
   "devDependencies": {
     "@theia/bundle-plugin": "1.72.0-next.20",

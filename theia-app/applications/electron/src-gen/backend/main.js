@@ -321,6 +321,10 @@ globalThis.extensionInfo = [
     {
         "name": "navri-agent-builder",
         "version": "0.1.0"
+    },
+    {
+        "name": "navri-dashboard-studio",
+        "version": "0.1.0"
     }
 ];
 

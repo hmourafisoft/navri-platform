@@ -183,15 +183,33 @@ var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (
 }) : function(o, v) {
     o["default"] = v;
 });
-var __importStar = (this && this.__importStar) || function (mod) {
-    if (mod && mod.__esModule) return mod;
-    var result = {};
-    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
-    __setModuleDefault(result, mod);
-    return result;
-};
+var __importStar = (this && this.__importStar) || (function () {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function (o) {
+            var ar = [];
+            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function (mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        __setModuleDefault(result, mod);
+        return result;
+    };
+})();
 Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.renderDownloads = exports.renderCollaboration = exports.renderDocumentation = exports.renderSourceCode = exports.renderTickets = exports.renderSupport = exports.renderExtendingCustomizing = exports.renderWhatIs = exports.renderProductName = void 0;
+exports.renderProductName = renderProductName;
+exports.renderWhatIs = renderWhatIs;
+exports.renderExtendingCustomizing = renderExtendingCustomizing;
+exports.renderSupport = renderSupport;
+exports.renderTickets = renderTickets;
+exports.renderSourceCode = renderSourceCode;
+exports.renderDocumentation = renderDocumentation;
+exports.renderCollaboration = renderCollaboration;
+exports.renderDownloads = renderDownloads;
 const React = __importStar(__webpack_require__(/*! react */ "../../node_modules/react/index.js"));
 const theia_ide_config_1 = __webpack_require__(/*! ./theia-ide-config */ "../../theia-extensions/product/lib/browser/theia-ide-config.js");
 function renderProductName() {
@@ -202,74 +220,57 @@ function renderProductName() {
         React.createElement("span", { className: "gs-blue-header" }, "AgentHub"),
         suffix);
 }
-exports.renderProductName = renderProductName;
 function BrowserLink(props) {
     return React.createElement("a", { role: 'button', tabIndex: 0, href: props.url, target: '_blank' }, props.text);
 }
 function renderWhatIs(windowService) {
     return React.createElement("div", { className: 'gs-section' },
-        React.createElement("h3", { className: 'gs-section-header' }, "O que \u00e9 o CVP Agent Studio?"),
-        React.createElement("div", null,
-            "O CVP Agent Studio \u00e9 a plataforma ag\u00eantica da CAIXA Vida e Previd\u00eancia, projetada para permitir que \u00e1reas de neg\u00f3cio criem e gerenciem seus pr\u00f3prios agentes de IA sem necessidade de conhecimento t\u00e9cnico aprofundado."),
+        React.createElement("h3", { className: 'gs-section-header' }, "O que \u00E9 o CVP Agent Studio?"),
+        React.createElement("div", null, "O CVP Agent Studio \u00E9 a plataforma ag\u00EAntica da CAIXA Vida e Previd\u00EAncia, projetada para permitir que \u00E1reas de neg\u00F3cio criem e gerenciem seus pr\u00F3prios agentes de IA sem necessidade de conhecimento t\u00E9cnico aprofundado."),
         React.createElement("div", null,
             "A plataforma opera em modo ",
             React.createElement("strong", null, "Local First"),
-            ", garantindo que todo o processamento e os dados permane\u00e7am dentro do ambiente seguro da CVP, sem depend\u00eancia de controle externo."));
+            ", garantindo que todo o processamento e os dados permane\u00E7am dentro do ambiente seguro da CVP, sem depend\u00EAncia de controle externo."));
 }
-exports.renderWhatIs = renderWhatIs;
 function renderExtendingCustomizing(windowService) {
     return React.createElement("div", { className: 'gs-section' },
         React.createElement("h3", { className: 'gs-section-header' }, "Criando Agentes e Skills"),
         React.createElement("div", null,
             "Utilize o ",
             React.createElement("strong", null, "Agent Builder"),
-            " para criar agentes personalizados para sua \u00e1rea de neg\u00f3cio. Cada agente pode ter skills, ferramentas e fontes de dados associadas, tudo configur\u00e1vel atrav\u00e9s de uma interface intuitiva."),
-        React.createElement("div", null,
-            "As skills s\u00e3o blocos reutiliz\u00e1veis de l\u00f3gica que podem ser combinados para criar fluxos de trabalho automatizados adaptados \u00e0s necessidades da CVP."));
+            " para criar agentes personalizados para sua \u00E1rea de neg\u00F3cio. Cada agente pode ter skills, ferramentas e fontes de dados associadas, tudo configur\u00E1vel atrav\u00E9s de uma interface intuitiva."),
+        React.createElement("div", null, "As skills s\u00E3o blocos reutiliz\u00E1veis de l\u00F3gica que podem ser combinados para criar fluxos de trabalho automatizados adaptados \u00E0s necessidades da CVP."));
 }
-exports.renderExtendingCustomizing = renderExtendingCustomizing;
 function renderSupport(windowService) {
     return React.createElement("div", { className: 'gs-section' },
         React.createElement("h3", { className: 'gs-section-header' }, "Suporte"),
-        React.createElement("div", null,
-            "Para suporte t\u00e9cnico ou d\u00favidas sobre o CVP Agent Studio, entre em contato com a equipe de tecnologia da CAIXA Vida e Previd\u00eancia atrav\u00e9s dos canais internos de atendimento."));
+        React.createElement("div", null, "Para suporte t\u00E9cnico ou d\u00FAvidas sobre o CVP Agent Studio, entre em contato com a equipe de tecnologia da CAIXA Vida e Previd\u00EAncia atrav\u00E9s dos canais internos de atendimento."));
 }
-exports.renderSupport = renderSupport;
 function renderTickets(windowService) {
     return React.createElement("div", { className: 'gs-section' },
         React.createElement("h3", { className: 'gs-section-header' }, "Reportar Problemas"),
-        React.createElement("div", null,
-            "Para reportar bugs ou solicitar novas funcionalidades no CVP Agent Studio, utilize o sistema interno de chamados da CVP ou contate a equipe de desenvolvimento."));
+        React.createElement("div", null, "Para reportar bugs ou solicitar novas funcionalidades no CVP Agent Studio, utilize o sistema interno de chamados da CVP ou contate a equipe de desenvolvimento."));
 }
-exports.renderTickets = renderTickets;
 function renderSourceCode(windowService) {
     return React.createElement("div", { className: 'gs-section' },
         React.createElement("h3", { className: 'gs-section-header' }, "Plataforma"),
-        React.createElement("div", null,
-            "O CVP Agent Studio \u00e9 constru\u00eddo sobre o framework CVP Agentic Workspace, uma plataforma open source para cria\u00e7\u00e3o de workspaces ag\u00eanticos."));
+        React.createElement("div", null, "O CVP Agent Studio \u00E9 constru\u00EDdo sobre o framework Navri Agentic Workspace, uma plataforma open source para cria\u00E7\u00E3o de workspaces ag\u00EAnticos."));
 }
-exports.renderSourceCode = renderSourceCode;
 function renderDocumentation(windowService) {
     return React.createElement("div", { className: 'gs-section' },
-        React.createElement("h3", { className: 'gs-section-header' }, "Documenta\u00e7\u00e3o"),
-        React.createElement("div", null,
-            "Consulte a documenta\u00e7\u00e3o interna da CVP para aprender a criar agentes, configurar skills e integrar fontes de dados ao CVP Agent Studio."));
+        React.createElement("h3", { className: 'gs-section-header' }, "Documenta\u00E7\u00E3o"),
+        React.createElement("div", null, "Consulte a documenta\u00E7\u00E3o interna da CVP para aprender a criar agentes, configurar skills e integrar fontes de dados ao CVP Agent Studio."));
 }
-exports.renderDocumentation = renderDocumentation;
 function renderCollaboration(windowService) {
     return React.createElement("div", { className: 'gs-section' },
-        React.createElement("h3", { className: 'gs-section-header' }, "Colabora\u00e7\u00e3o"),
-        React.createElement("div", null,
-            "O CVP Agent Studio permite que m\u00faltiplas \u00e1reas de neg\u00f3cio colaborem na cria\u00e7\u00e3o e compartilhamento de agentes e skills dentro do ambiente seguro da CVP."));
+        React.createElement("h3", { className: 'gs-section-header' }, "Colabora\u00E7\u00E3o"),
+        React.createElement("div", null, "O CVP Agent Studio permite que m\u00FAltiplas \u00E1reas de neg\u00F3cio colaborem na cria\u00E7\u00E3o e compartilhamento de agentes e skills dentro do ambiente seguro da CVP."));
 }
-exports.renderCollaboration = renderCollaboration;
 function renderDownloads() {
     return React.createElement("div", { className: 'gs-section' },
-        React.createElement("h3", { className: 'gs-section-header' }, "Atualiza\u00e7\u00f5es"),
-        React.createElement("div", { className: 'gs-action-container' },
-            "O CVP Agent Studio \u00e9 atualizado pela equipe de tecnologia da CAIXA Vida e Previd\u00eancia. As atualiza\u00e7\u00f5es s\u00e3o distribu\u00eddas atrav\u00e9s dos canais internos de TI."));
+        React.createElement("h3", { className: 'gs-section-header' }, "Atualiza\u00E7\u00F5es"),
+        React.createElement("div", { className: 'gs-action-container' }, "O CVP Agent Studio \u00E9 atualizado pela equipe de tecnologia da CAIXA Vida e Previd\u00EAncia. As atualiza\u00E7\u00F5es s\u00E3o distribu\u00EDdas atrav\u00E9s dos canais internos de TI."));
 }
-exports.renderDownloads = renderDownloads;
 
 
 /***/ },
@@ -311,13 +312,23 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
-var __importStar = (this && this.__importStar) || function (mod) {
-    if (mod && mod.__esModule) return mod;
-    var result = {};
-    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
-    __setModuleDefault(result, mod);
-    return result;
-};
+var __importStar = (this && this.__importStar) || (function () {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function (o) {
+            var ar = [];
+            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function (mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        __setModuleDefault(result, mod);
+        return result;
+    };
+})();
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
@@ -375,6 +386,7 @@ let TheiaIDEAboutDialog = class TheiaIDEAboutDialog extends about_dialog_1.About
             React.createElement("p", { className: 'gs-sub-header' }, 'VS Code API Version: ' + this.vscodeApiVersion));
     }
 };
+exports.TheiaIDEAboutDialog = TheiaIDEAboutDialog;
 __decorate([
     (0, inversify_1.inject)(vsx_environment_1.VSXEnvironment),
     __metadata("design:type", Object)
@@ -383,12 +395,11 @@ __decorate([
     (0, inversify_1.inject)(window_service_1.WindowService),
     __metadata("design:type", Object)
 ], TheiaIDEAboutDialog.prototype, "windowService", void 0);
-TheiaIDEAboutDialog = __decorate([
+exports.TheiaIDEAboutDialog = TheiaIDEAboutDialog = __decorate([
     (0, inversify_1.injectable)(),
     __param(0, (0, inversify_1.inject)(about_dialog_1.AboutDialogProps)),
     __metadata("design:paramtypes", [about_dialog_1.AboutDialogProps])
 ], TheiaIDEAboutDialog);
-exports.TheiaIDEAboutDialog = TheiaIDEAboutDialog;
 
 
 /***/ },
@@ -409,7 +420,8 @@ exports.TheiaIDEAboutDialog = TheiaIDEAboutDialog;
  * SPDX-License-Identifier: MIT
  ********************************************************************************/
 Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.applyBranding = exports.getBrandingVariant = void 0;
+exports.getBrandingVariant = getBrandingVariant;
+exports.applyBranding = applyBranding;
 const frontend_application_config_provider_1 = __webpack_require__(/*! @theia/core/lib/browser/frontend-application-config-provider */ "../../node_modules/@theia/core/lib/browser/frontend-application-config-provider.js");
 function getBrandingVariant() {
     var _a;
@@ -421,14 +433,12 @@ function getBrandingVariant() {
         return 'stable';
     }
 }
-exports.getBrandingVariant = getBrandingVariant;
 function applyBranding() {
     const variant = getBrandingVariant();
     if (variant !== 'stable') {
         document.body.setAttribute('data-theia-branding', variant);
     }
 }
-exports.applyBranding = applyBranding;
 
 
 /***/ },
@@ -457,7 +467,6 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-var TheiaIDEContribution_1;
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.TheiaIDEContribution = exports.TheiaIDECommands = exports.TheiaIDEMenus = void 0;
 const inversify_1 = __webpack_require__(/*! @theia/core/shared/inversify */ "../../node_modules/@theia/core/shared/inversify/index.js");
@@ -466,7 +475,7 @@ const window_service_1 = __webpack_require__(/*! @theia/core/lib/browser/window/
 var TheiaIDEMenus;
 (function (TheiaIDEMenus) {
     TheiaIDEMenus.THEIA_IDE_HELP = [...common_frontend_contribution_1.CommonMenus.HELP, 'theia-ide'];
-})(TheiaIDEMenus = exports.TheiaIDEMenus || (exports.TheiaIDEMenus = {}));
+})(TheiaIDEMenus || (exports.TheiaIDEMenus = TheiaIDEMenus = {}));
 var TheiaIDECommands;
 (function (TheiaIDECommands) {
     TheiaIDECommands.CATEGORY = 'CVP Agent Studio';
@@ -478,16 +487,16 @@ var TheiaIDECommands;
     TheiaIDECommands.DOCUMENTATION = {
         id: 'theia-ide:documentation',
         category: TheiaIDECommands.CATEGORY,
-        label: 'Documenta\u00e7\u00e3o'
+        label: 'Documentação'
     };
-})(TheiaIDECommands = exports.TheiaIDECommands || (exports.TheiaIDECommands = {}));
-let TheiaIDEContribution = TheiaIDEContribution_1 = class TheiaIDEContribution {
+})(TheiaIDECommands || (exports.TheiaIDECommands = TheiaIDECommands = {}));
+let TheiaIDEContribution = class TheiaIDEContribution {
     registerCommands(commandRegistry) {
         commandRegistry.registerCommand(TheiaIDECommands.REPORT_ISSUE, {
-            execute: () => {}
+            execute: () => { }
         });
         commandRegistry.registerCommand(TheiaIDECommands.DOCUMENTATION, {
-            execute: () => {}
+            execute: () => { }
         });
     }
     registerMenus(menus) {
@@ -503,16 +512,17 @@ let TheiaIDEContribution = TheiaIDEContribution_1 = class TheiaIDEContribution {
         });
     }
 };
-TheiaIDEContribution.REPORT_ISSUE_URL = ''; // CVP: URLs externas removidas
-TheiaIDEContribution.DOCUMENTATION_URL = ''; // CVP: URLs externas removidas
+exports.TheiaIDEContribution = TheiaIDEContribution;
+// CVP: URLs externas removidas — contato via canais internos CVP
+TheiaIDEContribution.REPORT_ISSUE_URL = '';
+TheiaIDEContribution.DOCUMENTATION_URL = '';
 __decorate([
     (0, inversify_1.inject)(window_service_1.WindowService),
     __metadata("design:type", Object)
 ], TheiaIDEContribution.prototype, "windowService", void 0);
-TheiaIDEContribution = TheiaIDEContribution_1 = __decorate([
+exports.TheiaIDEContribution = TheiaIDEContribution = __decorate([
     (0, inversify_1.injectable)()
 ], TheiaIDEContribution);
-exports.TheiaIDEContribution = TheiaIDEContribution;
 
 
 /***/ },
@@ -601,13 +611,23 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
-var __importStar = (this && this.__importStar) || function (mod) {
-    if (mod && mod.__esModule) return mod;
-    var result = {};
-    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
-    __setModuleDefault(result, mod);
-    return result;
-};
+var __importStar = (this && this.__importStar) || (function () {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function (o) {
+            var ar = [];
+            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function (mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        __setModuleDefault(result, mod);
+        return result;
+    };
+})();
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
@@ -686,13 +706,10 @@ let TheiaIDEGettingStartedWidget = class TheiaIDEGettingStartedWidget extends ge
             React.createElement("p", { className: 'gs-sub-header' }, 'VS Code API Version: ' + this.vscodeApiVersion));
     }
     renderAIBanner() {
-        const framework = super.renderAIBanner();
-        if (React.isValidElement(framework)) {
-            return React.cloneElement(framework, { className: 'gs-section' });
-        }
-        return framework;
+        return null;
     }
 };
+exports.TheiaIDEGettingStartedWidget = TheiaIDEGettingStartedWidget;
 __decorate([
     (0, inversify_1.inject)(vsx_environment_1.VSXEnvironment),
     __metadata("design:type", Object)
@@ -705,10 +722,9 @@ __decorate([
     (0, inversify_1.inject)(common_1.PreferenceService),
     __metadata("design:type", Object)
 ], TheiaIDEGettingStartedWidget.prototype, "preferenceService", void 0);
-TheiaIDEGettingStartedWidget = __decorate([
+exports.TheiaIDEGettingStartedWidget = TheiaIDEGettingStartedWidget = __decorate([
     (0, inversify_1.injectable)()
 ], TheiaIDEGettingStartedWidget);
-exports.TheiaIDEGettingStartedWidget = TheiaIDEGettingStartedWidget;
 
 
 /***/ },
@@ -748,7 +764,7 @@ var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js
   \*************************************************************************/
 (module, __unused_webpack_exports, __webpack_require__) {
 
-module.exports = __webpack_require__.p + "cdc2a1a9818406d4e137..png";
+module.exports = __webpack_require__.p + "25d50f10e9894de0fb44..png";
 
 /***/ },
 
@@ -758,7 +774,7 @@ module.exports = __webpack_require__.p + "cdc2a1a9818406d4e137..png";
   \********************************************************************/
 (module, __unused_webpack_exports, __webpack_require__) {
 
-module.exports = __webpack_require__.p + "4b09793670a9e49aadd4..png";
+module.exports = __webpack_require__.p + "25d50f10e9894de0fb44..png";
 
 /***/ },
 
@@ -768,7 +784,7 @@ module.exports = __webpack_require__.p + "4b09793670a9e49aadd4..png";
   \**************************************************************************/
 (module, __unused_webpack_exports, __webpack_require__) {
 
-module.exports = __webpack_require__.p + "dfcabdabaea15b3245e6..png";
+module.exports = __webpack_require__.p + "25d50f10e9894de0fb44..png";
 
 /***/ },
 
@@ -778,7 +794,7 @@ module.exports = __webpack_require__.p + "dfcabdabaea15b3245e6..png";
   \*********************************************************************/
 (module, __unused_webpack_exports, __webpack_require__) {
 
-module.exports = __webpack_require__.p + "4a0a1cb05ae43ef5682f..png";
+module.exports = __webpack_require__.p + "25d50f10e9894de0fb44..png";
 
 /***/ }
 

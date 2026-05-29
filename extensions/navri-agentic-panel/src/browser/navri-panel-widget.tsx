@@ -363,8 +363,8 @@ export class NavriArtifactWidget extends BaseWidget {
         setTimeout(() => this._draw(), 50);
     }
 
-    protected onResize(msg: import('@lumino/messaging').Message): void {
-        super.onResize(msg);
+    protected onResize(msg: import('@theia/core/shared/@lumino/messaging').Message): void {
+        super.onResize(msg as any);
         this._draw();
     }
 

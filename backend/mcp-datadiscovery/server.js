@@ -6,12 +6,41 @@
  */
 
 const path = require('path');
+const http  = require('http');
+const https = require('https');
 const THEIA_MODULES = path.resolve(__dirname, '../../theia-app/node_modules');
 
 const { McpServer } = require(path.join(THEIA_MODULES, '@modelcontextprotocol/sdk/dist/cjs/server/mcp.js'));
 const { StdioServerTransport } = require(path.join(THEIA_MODULES, '@modelcontextprotocol/sdk/dist/cjs/server/stdio.js'));
 const { z } = require(path.join(THEIA_MODULES, 'zod'));
 const { execSync } = require('child_process');
+
+const API_BASE = process.env.NAVRI_API_BASE || 'http://servicosstdev.caixavidaeprevidencia.intranet';
+
+function fetchJson(url, timeoutMs = 8000) {
+  return new Promise((resolve, reject) => {
+    const mod = url.startsWith('https') ? https : http;
+    const req = mod.get(url, { timeout: timeoutMs }, res => {
+      let body = '';
+      res.on('data', d => body += d);
+      res.on('end', () => {
+        try { resolve(JSON.parse(body)); }
+        catch (e) { reject(new Error(`JSON inválido: ${e.message}`)); }
+      });
+    });
+    req.on('error', reject);
+    req.on('timeout', () => { req.destroy(); reject(new Error(`Timeout: ${url}`)); });
+  });
+}
+
+// Extrai array de qualquer wrapper de resposta da API CVP
+function unwrap(data) {
+  if (Array.isArray(data)) return data;
+  if (data?.entidade) return Array.isArray(data.entidade) ? data.entidade : [data.entidade];
+  if (data?.Entidade) return Array.isArray(data.Entidade) ? data.Entidade : [data.Entidade];
+  if (data?.data)     return Array.isArray(data.data)     ? data.data     : [data.data];
+  return [];
+}
 
 // ─── Catálogo de Servidores CVP ──────────────────────────────────────────────
 const CVP_SERVERS = [
@@ -46,6 +75,10 @@ function buildConnectionString(host, port) {
 
 // ─── SQL Execution (read-only) ───────────────────────────────────────────────
 function runSql(sql, host, port, database = 'master') {
+  const ts = new Date().toISOString();
+  const preview = sql.replace(/\s+/g, ' ').trim().slice(0, 120);
+  process.stderr.write(`[${ts}] [datadiscovery] QUERY → ${host}/${database}: ${preview}${sql.length > 120 ? '…' : ''}\n`);
+
   const connStr = buildConnectionString(host, port);
   const escapedSql = sql
     .replace(/\\/g, '\\\\')
@@ -71,16 +104,26 @@ function runSql(sql, host, port, database = 'master') {
       `powershell.exe -NoProfile -NonInteractive -Command "${ps}"`,
       { encoding: 'utf8', timeout: 35000, maxBuffer: 10 * 1024 * 1024 }
     );
+    const rows = (() => { try { const p = JSON.parse(result.trim()); return Array.isArray(p) ? p.length : 1; } catch { return '?'; } })();
+    process.stderr.write(`[${ts}] [datadiscovery] OK — ${rows} linha(s)\n`);
     return { success: true, data: result.trim() };
   } catch (err) {
-    return { success: false, error: (err.stderr || err.message || String(err)).trim() };
+    const msg = (err.stderr || err.message || String(err)).trim();
+    process.stderr.write(`[${ts}] [datadiscovery] ERRO — ${msg.slice(0, 200)}\n`);
+    return { success: false, error: msg };
   }
 }
 
 function resolveServer(serverId) {
+  // 1. Tenta pelo ID catalogado
   const srv = CVP_SERVERS.find(s => s.id === serverId);
-  if (!srv) return null;
-  return srv;
+  if (srv) return srv;
+  // 2. Fallback: aceita "host" ou "host:porta" livre (ex: VMWINDEV019\SRODEV ou VMWINDEV019\SRODEV:1433)
+  const match = serverId.match(/^([^:]+?)(?::(\d+))?$/);
+  if (match) {
+    return { id: serverId, host: match[1], port: match[2] ? parseInt(match[2]) : null, description: 'Servidor ad-hoc', protocol: 'sqlserver' };
+  }
+  return null;
 }
 
 function formatError(serverId, err) {
@@ -90,25 +133,104 @@ function formatError(serverId, err) {
 // ─── MCP Server ──────────────────────────────────────────────────────────────
 const server = new McpServer({
   name:    'cvp-datadiscovery',
-  version: '1.0.0',
+  version: '1.1.0',
 });
 
 // Tool: list_servers
 server.registerTool(
   'list_servers',
   {
-    description: 'Lista todos os servidores SQL Server CVP conhecidos com seus IDs, hosts, portas e descrições de domínio. Use como ponto de partida para qualquer exploração.',
+    description: `Lista todos os servidores SQL Server CVP disponíveis para exploração.
+IMPORTANTE: sempre use o campo "connection_host" (e não o "id") ao referenciar servidores — é o valor correto para conexão e para criar Data Functions.
+Exemplo correto: server_id = "SQL14\\DMCVP"   ← connection_host
+Exemplo errado:  server_id = "SQL14_DMCVP"    ← id interno, não use para conexão
+A lista é obtida em tempo real da API de Data Discovery (com fallback para catálogo local).`,
     inputSchema: {},
   },
   async () => {
+    const ts = new Date().toISOString();
+    process.stderr.write(`[${ts}] [datadiscovery] TOOL: list_servers\n`);
+
+    // Tenta buscar servidores da API de runs (sempre atualizado)
+    try {
+      const data = await fetchJson(`${API_BASE}/api/sentinela/data-discovery/runs`);
+      const runs = unwrap(data);
+
+      if (runs.length > 0) {
+        // API retorna: { id, nome, servidorInstancia, status, executadoPor, ... }
+        // Agrupa por "nome" mantendo o run com status "Concluída" (se houver)
+        const byNome = {};
+        for (const run of runs) {
+          const nome     = run.nome ?? run.Nome;
+          const instancia = run.servidorInstancia ?? run.ServidorInstancia;
+          const status   = run.status ?? run.Status ?? '';
+          if (!nome || !instancia) continue;
+          // Prefere run Concluída; se já tem um Concluída, não sobrescreve
+          if (!byNome[nome] || (status === 'Concluída' && byNome[nome].status !== 'Concluída')) {
+            byNome[nome] = { ...run, status };
+          }
+        }
+
+        const servers = [];
+        for (const [nome, run] of Object.entries(byNome)) {
+          const instancia = (run.servidorInstancia ?? run.ServidorInstancia ?? '').trim();
+          if (!instancia) continue;
+
+          // Porta usa vírgula no formato SQL Server: HOST,PORTA
+          // Se o trecho após a vírgula NÃO for numérico, é dado sujo — ignora a vírgula
+          let cleanHost = instancia;
+          let apiPort   = null;
+          const commaIdx = instancia.lastIndexOf(',');
+          if (commaIdx > -1) {
+            const afterComma = instancia.slice(commaIdx + 1).trim();
+            if (/^\d+$/.test(afterComma)) {
+              cleanHost = instancia.slice(0, commaIdx).trim();
+              apiPort   = parseInt(afterComma);
+            } else {
+              cleanHost = instancia.slice(0, commaIdx).trim(); // remove sufixo inválido
+            }
+          }
+
+          // Cruza com catálogo local para normalizar case e obter description
+          const catalogEntry = CVP_SERVERS.find(s =>
+            s.host.toLowerCase() === cleanHost.toLowerCase()
+          );
+
+          servers.push({
+            connection_host: catalogEntry?.host ?? cleanHost,  // ← USE ESTE como server_id
+            port:            apiPort ?? catalogEntry?.port ?? 1433,
+            nome:            nome.trim().replace(/,+$/, ''),    // sanitiza nome
+            description:     catalogEntry?.description ?? '',
+            last_run_status: run.status,
+          });
+        }
+
+        // Ordena: Concluída primeiro, depois alfabético
+        servers.sort((a, b) => {
+          if (a.last_run_status === 'Concluída' && b.last_run_status !== 'Concluída') return -1;
+          if (b.last_run_status === 'Concluída' && a.last_run_status !== 'Concluída') return 1;
+          return a.nome.localeCompare(b.nome);
+        });
+
+        if (servers.length > 0) {
+          process.stderr.write(`[${ts}] [datadiscovery] list_servers: ${servers.length} servidores via API\n`);
+          const note = '// IMPORTANTE: use o campo "connection_host" como server_id em todas as outras ferramentas.\n';
+          return { content: [{ type: 'text', text: note + JSON.stringify(servers, null, 2) }] };
+        }
+      }
+    } catch (e) {
+      process.stderr.write(`[${ts}] [datadiscovery] list_servers: API indisponível (${e.message}), usando catálogo local\n`);
+    }
+
+    // Fallback: catálogo local hardcoded
     const rows = CVP_SERVERS.map(s => ({
-      id:          s.id,
-      host:        s.host,
-      port:        s.port || 1433,
-      description: s.description,
-      protocol:    s.protocol,
+      connection_host: s.host,   // ← USE ESTE para server_id em todas as tools
+      port:            s.port || 1433,
+      description:     s.description,
+      _catalog_id:     s.id,     // apenas referência interna
     }));
-    return { content: [{ type: 'text', text: JSON.stringify(rows, null, 2) }] };
+    const note = '// IMPORTANTE: use "connection_host" como server_id em todas as outras ferramentas.\n// (fonte: catálogo local — API indisponível)\n';
+    return { content: [{ type: 'text', text: note + JSON.stringify(rows, null, 2) }] };
   }
 );
 
@@ -118,7 +240,7 @@ server.registerTool(
   {
     description: 'Lista todos os bancos de dados disponíveis em um servidor CVP.',
     inputSchema: {
-      server_id: z.string().describe('ID do servidor (use list_servers para ver os IDs disponíveis)'),
+      server_id: z.string().describe('Use o valor "connection_host" retornado por list_servers (ex: "SQL14\\DMCVP", "ISQLCVP02"). Para servidores ad-hoc, passe o host diretamente (ex: "VMWINDEV019\\SRODEV")'),
     },
   },
   async ({ server_id }) => {
@@ -140,7 +262,7 @@ server.registerTool(
   {
     description: 'Lista os schemas disponíveis em um banco de dados de um servidor CVP.',
     inputSchema: {
-      server_id: z.string().describe('ID do servidor'),
+      server_id: z.string().describe('Use o valor "connection_host" retornado por list_servers (ex: "SQL14\\DMCVP", "ISQLCVP02"). Para servidores ad-hoc, passe o host diretamente (ex: "VMWINDEV019\\SRODEV")'),
       database:  z.string().describe('Nome do banco de dados'),
     },
   },
@@ -163,7 +285,7 @@ server.registerTool(
   {
     description: 'Lista tabelas e views de um banco/schema em um servidor CVP. Pode filtrar por palavra-chave no nome. Use limit e offset para paginar em bancos grandes.',
     inputSchema: {
-      server_id: z.string().describe('ID do servidor'),
+      server_id: z.string().describe('Use o valor "connection_host" retornado por list_servers (ex: "SQL14\\DMCVP", "ISQLCVP02"). Para servidores ad-hoc, passe o host diretamente (ex: "VMWINDEV019\\SRODEV")'),
       database:  z.string().describe('Nome do banco de dados'),
       schema:    z.string().optional().describe('Schema (padrão: dbo)'),
       keyword:   z.string().optional().describe('Filtro opcional por palavra-chave no nome do objeto'),
@@ -205,7 +327,7 @@ server.registerTool(
   {
     description: 'Lista as colunas de uma tabela ou view específica com tipos, nullable e tamanhos.',
     inputSchema: {
-      server_id:  z.string().describe('ID do servidor'),
+      server_id:  z.string().describe('Use o valor "connection_host" retornado por list_servers (ex: "SQL14\\DMCVP", "ISQLCVP02"). Para servidores ad-hoc, passe o host diretamente (ex: "VMWINDEV019\\SRODEV")'),
       database:   z.string().describe('Nome do banco de dados'),
       table_name: z.string().describe('Nome da tabela ou view'),
       schema:     z.string().optional().describe('Schema (padrão: dbo)'),
@@ -229,7 +351,7 @@ server.registerTool(
   {
     description: 'Busca tabelas, views, procedures e functions por palavra-chave em todos os schemas de um banco. Útil para descobrir onde ficam os dados de um domínio de negócio.',
     inputSchema: {
-      server_id: z.string().describe('ID do servidor'),
+      server_id: z.string().describe('Use o valor "connection_host" retornado por list_servers (ex: "SQL14\\DMCVP", "ISQLCVP02"). Para servidores ad-hoc, passe o host diretamente (ex: "VMWINDEV019\\SRODEV")'),
       database:  z.string().describe('Nome do banco de dados'),
       keyword:   z.string().describe('Palavra-chave para buscar (ex: VENDA, APOLICE, CLIENTE, PAGAMENTO)'),
     },
@@ -259,7 +381,7 @@ server.registerTool(
   {
     description: 'Retorna uma amostra de dados (TOP 20 linhas) de uma tabela ou view. Use para entender o conteúdo e formato dos dados. SOMENTE LEITURA.',
     inputSchema: {
-      server_id:  z.string().describe('ID do servidor'),
+      server_id:  z.string().describe('Use o valor "connection_host" retornado por list_servers (ex: "SQL14\\DMCVP", "ISQLCVP02"). Para servidores ad-hoc, passe o host diretamente (ex: "VMWINDEV019\\SRODEV")'),
       database:   z.string().describe('Nome do banco de dados'),
       table_name: z.string().describe('Nome da tabela ou view'),
       schema:     z.string().optional().describe('Schema (padrão: dbo)'),
@@ -285,7 +407,7 @@ server.registerTool(
   {
     description: 'Retorna o SQL de criação de uma view, procedure ou function (OBJECT_DEFINITION). Útil para entender a lógica de negócio encapsulada num objeto.',
     inputSchema: {
-      server_id:   z.string().describe('ID do servidor'),
+      server_id:   z.string().describe('Use o valor "connection_host" retornado por list_servers (ex: "SQL14\\DMCVP", "ISQLCVP02"). Para servidores ad-hoc, passe o host diretamente (ex: "VMWINDEV019\\SRODEV")'),
       database:    z.string().describe('Nome do banco de dados'),
       object_name: z.string().describe('Nome do objeto (view, procedure, function)'),
       schema:      z.string().optional().describe('Schema (padrão: dbo)'),
@@ -309,7 +431,7 @@ server.registerTool(
   {
     description: 'Executa uma query SELECT livre em qualquer servidor/banco CVP. Use para exploração avançada quando as outras ferramentas não forem suficientes. SOMENTE SELECT — qualquer outro comando será rejeitado.',
     inputSchema: {
-      server_id: z.string().describe('ID do servidor (use list_servers para ver os IDs disponíveis)'),
+      server_id: z.string().describe('Use o valor "connection_host" retornado por list_servers (ex: "SQL14\\DMCVP", "ISQLCVP02"). Para servidores ad-hoc, passe o host diretamente (ex: "VMWINDEV019\\SRODEV")'),
       database:  z.string().describe('Nome do banco de dados'),
       sql:       z.string().describe('Query SELECT a executar — somente leitura'),
     },
@@ -343,7 +465,7 @@ Funciona em 2 passos internos:
 Retorna uma lista de grupos de tabelas relacionadas com score de confiança.
 Use min_score para filtrar (0.0 a 1.0 — padrão 0.5). Use schema para restringir o escopo.`,
     inputSchema: {
-      server_id:  z.string().describe('ID do servidor'),
+      server_id:  z.string().describe('Use o valor "connection_host" retornado por list_servers (ex: "SQL14\\DMCVP", "ISQLCVP02"). Para servidores ad-hoc, passe o host diretamente (ex: "VMWINDEV019\\SRODEV")'),
       database:   z.string().describe('Nome do banco de dados'),
       schema:     z.string().optional().describe('Schema (padrão: dbo)'),
       min_score:  z.number().optional().describe('Score mínimo de confiança 0.0–1.0 (padrão: 0.5)'),

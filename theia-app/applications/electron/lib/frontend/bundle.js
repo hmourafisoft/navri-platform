@@ -43781,7 +43781,7 @@ var DefaultTheme;
 var FrontendApplicationConfig;
 (function (FrontendApplicationConfig) {
     FrontendApplicationConfig.DEFAULT = {
-        applicationName: 'CVP Agent Studio',
+        applicationName: 'Eclipse Theia',
         defaultTheme: { light: 'light', dark: 'dark' },
         defaultIconTheme: 'theia-file-icons',
         electron: ElectronFrontendApplicationConfig.DEFAULT,
@@ -51071,7 +51071,7 @@ exports.frontendApplicationModule = new inversify_1.ContainerModule((bind, _unbi
         return provider.createProxy(application_protocol_1.applicationPath);
     }).inSingletonScope();
     bind(about_dialog_1.AboutDialog).toSelf().inSingletonScope();
-    bind(about_dialog_1.AboutDialogProps).toConstantValue({ title: 'CVP Agent Studio' });
+    bind(about_dialog_1.AboutDialogProps).toConstantValue({ title: 'Theia' });
     bind(env_variables_1.EnvVariablesServer).toDynamicValue(ctx => {
         const connection = ctx.container.get(messaging_1.WebSocketConnectionProvider);
         return connection.createProxy(env_variables_1.envVariablesPath);
@@ -67920,25 +67920,25 @@ class BuiltinThemeProvider {
     static { this.darkTheme = {
         id: 'dark',
         type: 'dark',
-        label: 'Dark (CVP Agent Studio)',
+        label: 'Dark (Theia)',
         editorTheme: 'dark-theia' // loaded in /packages/monaco/src/browser/textmate/monaco-theme-registry.ts
     }; }
     static { this.lightTheme = {
         id: 'light',
         type: 'light',
-        label: 'Light (CVP Agent Studio)',
+        label: 'Light (Theia)',
         editorTheme: 'light-theia' // loaded in /packages/monaco/src/browser/textmate/monaco-theme-registry.ts
     }; }
     static { this.hcTheme = {
         id: 'hc-theia',
         type: 'hc',
-        label: 'High Contrast (CVP Agent Studio)',
+        label: 'High Contrast (Theia)',
         editorTheme: 'hc-theia' // loaded in /packages/monaco/src/browser/textmate/monaco-theme-registry.ts
     }; }
     static { this.hcLightTheme = {
         id: 'hc-theia-light',
         type: 'hcLight',
-        label: 'High Contrast Light (CVP Agent Studio)',
+        label: 'High Contrast Light (Theia)',
         editorTheme: 'hc-theia-light' // loaded in /packages/monaco/src/browser/textmate/monaco-theme-registry.ts
     }; }
     static { this.themes = [
@@ -78536,7 +78536,7 @@ exports.corePreferenceSchema = {
         'workbench.colorTheme': {
             type: 'string',
             enum: ['dark', 'light', 'hc-theia'],
-            enumItemLabels: ['Dark (CVP Agent Studio)', 'Light (CVP Agent Studio)', 'High Contrast (CVP Agent Studio)'],
+            enumItemLabels: ['Dark (Theia)', 'Light (Theia)', 'High Contrast (Theia)'],
             default: 'light',
             description: nls_1.nls.localizeByDefault('Specifies the color theme used in the workbench when {0} is not enabled.', '`#window.autoDetectColorScheme#`')
         },
@@ -463509,7 +463509,8 @@ FrontendApplicationConfigProvider.set({
     "reloadOnReconnect": true,
     "uriScheme": "theia",
     "preferences": {
-        "toolbar.showToolbar": true
+        "toolbar.showToolbar": true,
+        "updates.checkForUpdates": false
     }
 });
 
@@ -463655,6 +463656,7 @@ module.exports = (async () => {
         await load(container, Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_theia_core_lib_electron-browser_menu_electron-main-menu-factory_js"), __webpack_require__.e("vendors-node_modules_vscode-uri_lib_esm_index_js"), __webpack_require__.e("theia-extensions_updater_lib_electron-browser_theia-updater-frontend-module_js")]).then(__webpack_require__.bind(__webpack_require__, /*! theia-ide-updater-ext/lib/electron-browser/theia-updater-frontend-module */ "../../theia-extensions/updater/lib/electron-browser/theia-updater-frontend-module.js")));
         await load(container, __webpack_require__.e(/*! import() */ "extensions_navri-agentic-panel_lib_browser_navri-frontend-module_js").then(__webpack_require__.bind(__webpack_require__, /*! navri-agentic-panel/lib/browser/navri-frontend-module */ "../../../extensions/navri-agentic-panel/lib/browser/navri-frontend-module.js")));
         await load(container, __webpack_require__.e(/*! import() */ "extensions_navri-agent-builder_lib_browser_navri-agent-builder-frontend-module_js").then(__webpack_require__.bind(__webpack_require__, /*! navri-agent-builder/lib/browser/navri-agent-builder-frontend-module */ "../../../extensions/navri-agent-builder/lib/browser/navri-agent-builder-frontend-module.js")));
+        await load(container, __webpack_require__.e(/*! import() */ "extensions_navri-dashboard-studio_lib_browser_navri-dashboard-studio-frontend-module_js").then(__webpack_require__.bind(__webpack_require__, /*! navri-dashboard-studio/lib/browser/navri-dashboard-studio-frontend-module */ "../../../extensions/navri-dashboard-studio/lib/browser/navri-dashboard-studio-frontend-module.js")));
         
         MonacoInit.init(container);
         ;

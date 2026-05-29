@@ -30,7 +30,7 @@ process.env.LC_NUMERIC = 'C';
     const { app } = require('electron');
 
     const config = {
-    "applicationName": "CVP AgentHub",
+    "applicationName": "CVP Agent Studio",
     "defaultTheme": {
         "light": "light",
         "dark": "dark"
@@ -51,7 +51,8 @@ process.env.LC_NUMERIC = 'C';
     "reloadOnReconnect": true,
     "uriScheme": "theia",
     "preferences": {
-        "toolbar.showToolbar": true
+        "toolbar.showToolbar": true,
+        "updates.checkForUpdates": false
     }
 };
     const isSingleInstance = true;
